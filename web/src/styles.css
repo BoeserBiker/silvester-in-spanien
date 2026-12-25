@@ -683,6 +683,31 @@ svg {
   font-size: 0.85rem;
 }
 
+.tp__map-panel {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.tp__map-panel:empty {
+  display: none;
+}
+
+.tp__map-title {
+  margin: 0.25rem 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tp__map-item {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
 .tp-day-chip,
 .tp-segment__item {
   position: relative;

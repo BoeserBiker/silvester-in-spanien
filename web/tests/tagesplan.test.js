@@ -313,19 +313,15 @@ test('Tagesplan: Standard ohne Karten-Links (Entscheidung 3b/5a), aus per Overri
   }
 });
 
-test('Tagesplan: je Ort-Eintrag OSM-Kartenvorschau mit Pin über dem Badge', async () => {
+test('Tagesplan: je Ort-Eintrag OSM-Kartenvorschau in der linken Spalte', async () => {
   const env = createEnv();
   const view = await mount(env);
 
-  const slot = view.element.querySelector('.tp-slot');
-  const map = slot.querySelector('.tp-map');
-  const badges = slot.querySelector('.tp-badges');
+  const panel = view.element.querySelector('.tp__sidebar .tp__map-panel');
+  assert.ok(panel, 'Kartenbereich fehlt in der linken Spalte');
+  const map = panel.querySelector('.tp-map');
   assert.ok(map, 'Kartenvorschau fehlt am ersten Ort');
-  assert.ok(badges, 'Badge fehlt');
-  assert.ok(
-    map.compareDocumentPosition(badges) & window.Node.DOCUMENT_POSITION_FOLLOWING,
-    'Karte steht nicht über dem Badge',
-  );
+  assert.equal(view.element.querySelector('.tp-slot .tp-map'), null, 'Karte steht noch im Zeitblock');
 
   const frame = map.querySelector('iframe');
   assert.ok(frame, 'OSM-iframe fehlt');
@@ -358,10 +354,10 @@ test('Tagesplan: 26 Orte-Einträge – je Ort eine Kartenfläche mit genau einem
       const places = slots.filter((slot) => slot.mapsUrl);
       placeSlots += places.length;
 
-      const maps = view.element.querySelectorAll('.tp-slot .tp-map');
+      const maps = view.element.querySelectorAll('.tp__map-panel .tp-map');
       assert.equal(maps.length, places.length, `${dayIndex}/${optionIndex}: Karte für jeden Ort`);
       assert.equal(
-        view.element.querySelectorAll('.tp-slot .tp-map iframe').length,
+        view.element.querySelectorAll('.tp__map-panel .tp-map iframe').length,
         places.length,
         `${dayIndex}/${optionIndex}: genau ein Iframe pro Ort`,
       );
@@ -391,14 +387,14 @@ test('Tagesplan: unsichere Orte tragen die Kennzeichnung „ungefähre Lage“',
   // 31.12. Option 3: Wochenmarkt (Calle Las Palmas) + Reparación (Av. del Puerto 113)
   selectDay(view, 2);
   selectOption(view, 2);
-  const uncertainMaps = [...view.element.querySelectorAll('.tp-slot .tp-map')];
+  const uncertainMaps = [...view.element.querySelectorAll('.tp__map-panel .tp-map')];
   assert.equal(uncertainMaps.length, 2, 'Erwartet: Wochenmarkt + Reparación');
   assert.ok(uncertainMaps.every((map) => map.querySelector('.tp-map__approx')), 'Unsicherheitskennzeichnung fehlt');
 
   // 29.12. Option 1: Hotel + Casa el Huertano – keine Unsicherheitskennzeichnung
   selectDay(view, 0);
   selectOption(view, 0);
-  const calmMaps = [...view.element.querySelectorAll('.tp-slot .tp-map')];
+  const calmMaps = [...view.element.querySelectorAll('.tp__map-panel .tp-map')];
   assert.ok(calmMaps.length > 0, 'Kartenflächen fehlen');
   assert.ok(calmMaps.every((map) => !map.querySelector('.tp-map__approx')), 'Falsche Unsicherheitskennzeichnung');
 
@@ -427,7 +423,7 @@ test('Tagesplan: fehlende Koordinaten zeigen Hinweis statt leerer Karte', async 
   ];
   const view = await mount(createEnv(), { days: custom, weatherDays: custom, mapLoadTimeoutMs: 1000 });
 
-  const maps = view.element.querySelectorAll('.tp-slot .tp-map');
+  const maps = view.element.querySelectorAll('.tp__map-panel .tp-map');
   assert.equal(maps.length, 1, 'Nur der Ort mit mapsUrl darf eine Kartenfläche haben');
   assert.equal(maps[0].querySelector('iframe'), null, 'Trotzdem iframe vorhanden');
   assert.match(maps[0].querySelector('.tp-map__fallback').textContent, /Koordinaten.*fehlen/);

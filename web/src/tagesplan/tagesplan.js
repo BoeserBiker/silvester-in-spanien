@@ -148,17 +148,6 @@ function buildSlot(label, slot, { evening = false, links = false, loadTimeoutMs 
     body.append(el('p', 'tp-slot__activity', slot?.activity || '—'));
   }
 
-  if (isPlaceSlot(slot)) {
-    body.append(createMapPreview({
-      lat: slot.lat,
-      lon: slot.lon,
-      label: slotLabel(slot),
-      note: slot.mapNote,
-      approximate: slot.mapApproximate === true,
-      loadTimeoutMs,
-    }));
-  }
-
   wrap.append(slotTime(slot), body);
 
   const badges = el('div', 'tp-badges');
@@ -287,6 +276,7 @@ export function createTagesplan({
   let optionInputs = [];
   let optionStars = [];
   let optionDetail = null;
+  let mapPanel = null;
 
   const checklistInputs = [];
   let noteElement = null;
@@ -346,10 +336,13 @@ export function createTagesplan({
     dayGroup.append(label);
     dayInputs.push(input);
   }
+  mapPanel = el('div', 'tp__map-panel');
+  mapPanel.setAttribute('aria-label', 'Karte der Orte');
   sidebar.append(
     el('p', 'tp__days-label', 'Reisetag'),
     dayGroup,
     el('p', 'tp__side-note', 'Optionen und Favoriten bleiben in diesem Browser gespeichert.'),
+    mapPanel,
   );
 
   const main = el('div', 'tp__main');
@@ -480,7 +473,38 @@ export function createTagesplan({
     if (!optionDetail) return;
     disposeMapPreviews(optionDetail);
     optionDetail.replaceChildren(buildOptionDetail(option, links, loadTimeoutMs));
+    renderSidebarMaps(option, loadTimeoutMs);
   }
+
+  /** Zeigt die Karten der Orte der gewählten Option in der linken Spalte. */
+  function renderSidebarMaps(option, loadTimeoutMs = 10_000) {
+    if (!mapPanel) return;
+    disposeMapPreviews(mapPanel);
+    const places = [
+      ['Vormittag', option?.morning],
+      ['Nachmittag', option?.afternoon],
+      ['Abend', option?.evening],
+    ].filter(([, slot]) => isPlaceSlot(slot));
+    if (places.length === 0) {
+      mapPanel.replaceChildren();
+      return;
+    }
+    const maps = places.map(([label, slot]) => {
+      const figure = el('div', 'tp__map-item');
+      figure.append(el('p', 'tp-slot__label', label));
+      figure.append(createMapPreview({
+        lat: slot.lat,
+        lon: slot.lon,
+        label: slotLabel(slot),
+        note: slot.mapNote,
+        approximate: slot.mapApproximate === true,
+        loadTimeoutMs,
+      }));
+      return figure;
+    });
+    mapPanel.replaceChildren(el('p', 'tp__map-title', 'Karte'), ...maps);
+  }
+
 
   function renderPlan() {
     if (!activeDay) {

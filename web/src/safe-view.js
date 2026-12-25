@@ -37,7 +37,15 @@ function meta(text) {
 
 function list(items) {
   const node = el('ul', 'safe__list');
-  for (const item of items) node.append(el('li', '', item));
+  for (const item of items) {
+    if (item instanceof Node) {
+      const li = el('li');
+      li.append(item);
+      node.append(li);
+    } else {
+      node.append(el('li', '', item));
+    }
+  }
   return node;
 }
 
@@ -180,13 +188,13 @@ function remindersCard(data) {
   if (reminders.length === 0) return card('Reminder');
 
   const items = reminders.map((entry) => {
-    const li = el('li');
-    li.append(el('strong', '', entry.title));
-    li.append(el('br'));
-    li.append(meta(`${formatDate(entry.date)}${entry.time ? ` · ${entry.time}` : ''}`));
-    li.append(el('br'));
-    li.append(el('span', '', entry.text));
-    return li;
+    const item = el('div');
+    item.append(el('strong', '', entry.title));
+    item.append(el('br'));
+    item.append(meta(`${formatDate(entry.date)}${entry.time ? ` · ${entry.time}` : ''}`));
+    item.append(el('br'));
+    item.append(el('span', '', entry.text));
+    return item;
   });
 
   return card('Reminder & Vorbereitung', list(items));
