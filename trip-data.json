@@ -1,0 +1,656 @@
+{
+  "meta": {
+    "title": "Alicante & San Pedro del Pinatar — Tagespläne 29.12.2026–04.01.2027",
+    "source": "pflichtenheft-san-pedro-pwa-v1.6.md (V1.6, verifiziert 25.12.2026)",
+    "base": { "hotel": "Hotel Lodomar Spa & Talasoterapia", "hotelAddress": "Calle Río Bidasoa, 1, 30740 San Pedro del Pinatar", "lat": 37.8358, "lon": -0.7891 },
+    "notes": "Öffnungszeiten/Termine/Events gemäß Abschnitt 3.6 des Pflichtenhefts; nicht im Pflichtenheft belegte Details mit 'ungeprüft' markiert. Keine Buchungs-/PNR-Daten in dieser Datei."
+  },
+  "days": [
+    {
+      "date": "2026-12-29",
+      "weekday": "Dienstag",
+      "title": "Ankunft & erste Orientierung (Check-in ab 14:00)",
+      "holidayNote": "Regulärer Dienstag. Ankunft ALC 10:50, Transfer ~84 km/~55 Min (Taxi/Uber oder Privattransfer empfohlen). Check-in ab 14:00. Belén Viviente 16:00–19:00 (Parkplatz Emilio Castelar); Feria de Navidad 10:30–14:00 & 17:00–20:30.",
+      "weatherFallback": { "tempMaxC": 17, "tempMinC": 7, "condition": "Sonnig bis leicht bewölkt" },
+      "options": [
+        {
+          "id": "opt-1",
+          "label": "Ankommen & Promenade",
+          "summary": "Transfer vom Flughafen, Check-in, erster Spaziergang an der Promenade und Weihnachtsdorf, Abendessen um die Ecke.",
+          "morning": {
+            "time": "10:50 – 14:00",
+            "activity": "Ankunft ALC 10:50, Transfer zum Hotel Lodomar (~55 Min), Gepäckabgabe, Check-in ab 14:00",
+            "walkDistanceKm": 0.3,
+            "mapsUrl": "https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar"
+          },
+          "afternoon": {
+            "time": "16:00 – 19:00",
+            "activity": "Spaziergang Promenade Lo Pagán & Weihnachtsdorf (Feria de Navidad, Plaza de la Constitución, bis 17:00–20:30), optional Belén Viviente (16:00–19:00)",
+            "walkDistanceKm": 1.8
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante Casa el Huertano",
+            "address": "San Pedro del Pinatar (ca. 250 m vom Hotel)",
+            "walkDistanceKm": 0.25,
+            "note": "Kürzester Weg zum Abendessen; exakte Adresse im Pflichtenheft nicht angegeben (ungeprüft)",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Casa+el+Huertano+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Hotel & Thalasso-Spa Lodomar",
+            "description": "Bei Regen nach dem Check-in direkt den beheizten Salinen-Pool/Thalasso-Parcours im Hotel nutzen (Vorab-Reservierung reservas@lodomar.com empfohlen) statt Promenadenspaziergang."
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": "Ankommen & Lebende Krippe",
+          "summary": "Nach dem Check-in ruhig ankommen und am Abend die Lebende Krippe (Belén Viviente) besuchen.",
+          "morning": {
+            "time": "10:50 – 14:00",
+            "activity": "Ankunft ALC 10:50, Transfer zum Hotel (~55 Min), Check-in ab 14:00",
+            "walkDistanceKm": 0.3,
+            "mapsUrl": "https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar"
+          },
+          "afternoon": {
+            "time": "15:30 – 17:00",
+            "activity": "Ruhige Ankunftszeit: Kaffee im Hotel, kurzer Bummel zum Treffen der Freunde (Wohnung ca. 300 m)",
+            "walkDistanceKm": 0.3
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Vista del Mar Lo Pagán",
+            "address": "Lo Pagán (ca. 900 m vom Hotel)",
+            "walkDistanceKm": 0.9,
+            "note": "Vorab oder danach Belén Viviente am Parkplatz Emilio Castelar (16:00–19:00, ca. 1,4 km von der Promenade); exakte Adresse/Vista del Mar ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Vista+del+Mar+Lo+Pagan"
+          },
+          "badWeatherFallback": {
+            "title": "Abendessen um die Ecke (Casa el Huertano)",
+            "description": "Bei Regen auf die Lebende Krippe verzichten und stattdessen ~250 m entfernt im Casa el Huertano essen; Rückweg kurz."
+          }
+        },
+        {
+          "id": "opt-3",
+          "label": "Ankommen & Wellness",
+          "summary": "Nach dem Check-in im Hotel-Spa entspannen und abends im La Terracica essen.",
+          "morning": {
+            "time": "10:50 – 14:00",
+            "activity": "Ankunft ALC 10:50, Transfer zum Hotel (~55 Min), Check-in ab 14:00",
+            "walkDistanceKm": 0.3,
+            "mapsUrl": "https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar"
+          },
+          "afternoon": {
+            "time": "15:00 – 18:00",
+            "activity": "Thalasso-Spa &. beheizter Salinen-Pool im Hotel Lodomar (regulär geöffnet über den Jahreswechsel; Vorab-Reservierung empfohlen)",
+            "walkDistanceKm": 0.0
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante La Terracica",
+            "address": "San Pedro del Pinatar (ca. 1,5 km vom Hotel)",
+            "walkDistanceKm": 1.5,
+            "note": "Auch 31.12./01.01. geöffnet (laut Pflichtenheft); exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Spa & Zimmerabend",
+            "description": "Bei Regen einfach länger im Spa bleiben und abends per kurzem Weg (<1,5 km) oder Taxi zum La Terracica; alternativ kurzer Liefer-/Fußweg-Option näher."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "weekday": "Mittwoch",
+      "title": "Salinen, Flamingos & Zwei-Meere-Radtour",
+      "holidayNote": "Regulärer Mittwoch. Belén Viviente 16:00–19:00 (Parkplatz Emilio Castelar); Feria de Navidad 10:30–14:00 & 17:00–20:30.",
+      "weatherFallback": { "tempMaxC": 18, "tempMinC": 8, "condition": "Sonnig bis leicht bewölkt" },
+      "options": [
+        {
+          "id": "opt-1",
+          "label": "Aktiv & Fahrrad",
+          "summary": "Zwei-Meere-Radtour entlang der Salinen & mediterranes Abendessen.",
+          "morning": {
+            "time": "10:00 – 13:00",
+            "activity": "Fahrradausleihe bei Tienda Bicicletas Mar Menor (Av. del Puerto 109, City-E-Bikes ca. 15–20 €) & flache Zwei-Meere-Runde (13,4 km, 11 hm) vorbei an Molino de Quintín bis Playa Punta de Algas",
+            "walkDistanceKm": 0.9,
+            "bikeDistanceKm": 13.4,
+            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar"
+          },
+          "afternoon": {
+            "time": "15:30 – 18:00",
+            "activity": "Kaffee an der Promenade Lo Pagán, Besuch bei Freunden (300 m) & Abstecher zur Lebenden Krippe (Belén Viviente, Emilio Castelar)",
+            "walkDistanceKm": 1.8
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Angru Restaurante",
+            "address": "Calle Víctor Pradera 7, San Pedro del Pinatar",
+            "walkDistanceKm": 2.0,
+            "note": "Moderne mediterrane Küche (Reservierung empfohlen); am 01.01. geschlossen (laut Pflichtenheft)",
+            "mapsUrl": "https://maps.google.com/?q=Angru+Restaurante+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Thalasso-Spa & Einkaufszentrum Dos Mares",
+            "description": "Vormittags Thermal-Parcours im Hotel Lodomar Spa, nachmittags Einkaufsbummel im überdachten CC Dos Mares (kurzes Taxi, ca. 2,5 km)."
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": "Genuss & Weihnachtsdorf",
+          "summary": "Gemütlicher Vormittag an der Promenade, nachmittags Feria und Lebende Krippe, abends tapas.",
+          "morning": {
+            "time": "10:30 – 12:30",
+            "activity": "Spaziergang an der Promenade Lo Pagán mit Blick aufs Mar Menor (flach, max. ~2 km)",
+            "walkDistanceKm": 2.0
+          },
+          "afternoon": {
+            "time": "16:00 – 19:00",
+            "activity": "Weihnachtsdorf/ Feria de Navidad (Plaza de la Constitución, 17:00–20:30) & Lebende Krippe Belén Viviente (16:00–19:00)",
+            "walkDistanceKm": 1.4
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante El Rubio 360º",
+            "address": "San Pedro del Pinatar (ca. 1,7 km vom Hotel)",
+            "walkDistanceKm": 1.7,
+            "note": "Tapas/Raum mit Aussicht; exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+El+Rubio+360+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "CC Dos Mares & Freunde",
+            "description": "Bei Regen stattdessen überdachter Einkaufsbummel im CC Dos Mares (kurzes Taxi, ca. 2,5 km) oder geselliger Nachmittag bei den Freunden (300 m)."
+          }
+        },
+        {
+          "id": "opt-3",
+          "label": "Natur & Wellness",
+          "summary": "Morgens Salinen-Spaziergang mit Flamingos, nachmittags Spa, abends venezolanisch.",
+          "morning": {
+            "time": "10:00 – 12:00",
+            "activity": "Spaziergang am Rand der Salinas (Flamingos/Molino de la Calcetera); flach & windgeschützt (ca. 2 km)",
+            "walkDistanceKm": 2.0
+          },
+          "afternoon": {
+            "time": "15:00 – 18:00",
+            "activity": "Erholung im Thalasso-Spa &. beheizten Salinen-Pool des Hotels (Vorab-Reservierung empfohlen)",
+            "walkDistanceKm": 0.0
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante Venezuela",
+            "address": "San Pedro del Pinatar (ca. 1,6 km vom Hotel)",
+            "walkDistanceKm": 1.6,
+            "note": "Exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Venezuela+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Spa den ganzen Tag",
+            "description": "Bei Regen den Salinen-Spaziergang streichen und Vormittag + Nachmittag im Hotel-Spa verbringen; abends kurzer Weg zum Restaurant."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "weekday": "Donnerstag",
+      "title": "Silvester: Markt, Mittags-Silvester & 8er-Party",
+      "holidayNote": "Silvester (Nochevieja). Viele Geschäfte/Restaurants mittags oft nur bis 16/18 Uhr; La Terracica geöffnet. Abend in allen Optionen fix: organisierte 8-Personen-Party, fußläufig, kein Transfer.",
+      "weatherFallback": { "tempMaxC": 15, "tempMinC": 6, "condition": "Leicht frischer (14–16 °C), sonnig bis locker bewölkt" },
+      "options": [
+        {
+          "id": "opt-1",
+          "label": "Markt & Mittags-Silvester",
+          "summary": "Wochenmarkt am Morgen (12 Glückstrauben!), Mittags-Silvester auf der Plaza, abends 8er-Party.",
+          "morning": {
+            "time": "08:00 – 12:00",
+            "activity": "Wochenmarkt Lo Pagán (Calle Las Palmas, ca. 1,4 km): frisches Obst, Käse, Oliven & 12 Uvas de la suerte kaufen; ab 12:00 Nochevieja Infantil auf der Plaza de la Constitución (Musik, Cotillón, Süßigkeiten)",
+            "walkDistanceKm": 1.4,
+            "mapsUrl": "https://maps.google.com/?q=Calle+Las+Palmas+Lo+Pagan"
+          },
+          "afternoon": {
+            "time": "14:00 – 17:00",
+            "activity": "Siesta/Ruhe im Hotel, 12 Uvas & Cava bereitlegen; optional kurzer Spaziergang (~1 km)",
+            "walkDistanceKm": 1.0
+          },
+          "evening": {
+            "time": "21:00",
+            "venue": "Organisierte 8-Personen-Silvesterparty",
+            "address": "Fußläufig erreichbar, kein Transfer nötig (Treffpunkt/Checkliste über App-Notizfeld)",
+            "walkDistanceKm": 0.3,
+            "note": "Fixpunkt laut Pflichtenheft; 12 Uvas de la suerte um Mitternacht einplanen (Tradition)",
+            "mapsUrl": null
+          },
+          "badWeatherFallback": {
+            "title": "Party fußläufig, Notfall-Fahrgemeinschaft",
+            "description": "Da die Party fußläufig und ohne Transfer geplant ist, bei Regen/Sturm winddichte Jacke & Schal; falls nötig kurze Fahrgemeinschaft mit den Freunden (300 m) als Rückfallebene."
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": "Markt & ruhige Promenade",
+          "summary": "Morgens Markt, mittags-silvester, nachmittags ruhige Promenade & Siesta, abends 8er-Party.",
+          "morning": {
+            "time": "08:00 – 12:00",
+            "activity": "Wochenmarkt Lo Pagán besuchen, 12 Uvas de la suerte besorgen; anschließend Nochevieja Infantil (ab 12:00, Plaza de la Constitución)",
+            "walkDistanceKm": 1.4,
+            "mapsUrl": "https://maps.google.com/?q=Calle+Las+Palmas+Lo+Pagan"
+          },
+          "afternoon": {
+            "time": "13:30 – 16:30",
+            "activity": "Ruhige Promenaden-Runde am Mar Menor & Kaffee; danach Siesta vor der Party",
+            "walkDistanceKm": 1.8
+          },
+          "evening": {
+            "time": "21:00",
+            "venue": "Organisierte 8-Personen-Silvesterparty",
+            "address": "Fußläufig erreichbar, kein Transfer nötig (Treffpunkt/Checkliste über App-Notizfeld)",
+            "walkDistanceKm": 0.3,
+            "note": "Fixpunkt laut Pflichtenheft; 12 Uvas de la suerte um Mitternacht",
+            "mapsUrl": null
+          },
+          "badWeatherFallback": {
+            "title": "Spa am Nachmittag statt Promenade",
+            "description": "Bei Regen statt Promenade den beheizten Salinen-Pool/Thalasso-Parcours im Hotel nutzen; Party bleibt fußläufig erreichbar."
+          }
+        },
+        {
+          "id": "opt-3",
+          "label": "Markt & kurze Radrunde",
+          "summary": "Morgens Markt, mittags-silvester, nachmittags kurze Radrunde, abends 8er-Party.",
+          "morning": {
+            "time": "08:00 – 12:00",
+            "activity": "Wochenmarkt Lo Pagán (08:00–14:00) & 12 Uvas de la suerte kaufen; Nochevieja Infantil ab 12:00 auf der Plaza de la Constitución",
+            "walkDistanceKm": 1.4,
+            "mapsUrl": "https://maps.google.com/?q=Calle+Las+Palmas+Lo+Pagan"
+          },
+          "afternoon": {
+            "time": "15:00 – 17:00",
+            "activity": "Kurze flache Fahrradrunde entlang der Salinas (z. B. ab Reparación y Alquiler de Bicicletas, Av. del Puerto 113, ca. 850 m)",
+            "walkDistanceKm": 0.85,
+            "bikeDistanceKm": 8.0,
+            "mapsUrl": "https://maps.google.com/?q=Reparacion+y+Alquiler+de+Bicicletas+Avenida+del+Puerto+113+San+Pedro+del+Pinatar"
+          },
+          "evening": {
+            "time": "21:00",
+            "venue": "Organisierte 8-Personen-Silvesterparty",
+            "address": "Fußläufig erreichbar, kein Transfer nötig (Treffpunkt/Checkliste über App-Notizfeld)",
+            "walkDistanceKm": 0.3,
+            "note": "Fixpunkt laut Pflichtenheft; 12 Uvas de la suerte um Mitternacht",
+            "mapsUrl": null
+          },
+          "badWeatherFallback": {
+            "title": "Spa statt Radrunde",
+            "description": "Bei Wind/Regen die Radrunde streichen und nachmittags in den Hotel-Spa (beheizter Salinen-Pool); Party weiterhin fußläufig."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "weekday": "Freitag",
+      "title": "Neujahr: ruhig ankommen & Wellness",
+      "holidayNote": "Neujahr (Feiertag): viele Geschäfte & einige Restaurants geschlossen. La Terracica geöffnet; Angru Restaurante am 01.01. geschlossen (laut Pflichtenheft). Spa-Zeiten vorab reservieren (reservas@lodomar.com).",
+      "weatherFallback": { "tempMaxC": 15, "tempMinC": 6, "condition": "Leicht frischer (14–16 °C), sonnig bis locker bewölkt" },
+      "options": [
+        {
+          "id": "opt-1",
+          "label": "Ruhiger Neujahrsspaziergang & Spa",
+          "summary": "Gemütlicher Strandspaziergang am Vormittag, Spa am Nachmittag, Abendessen im offenen La Terracica.",
+          "morning": {
+            "time": "11:00 – 13:00",
+            "activity": "Ruhiger Spaziergang an der Promenade/Strand von Lo Pagán (flach, max. ~2 km)",
+            "walkDistanceKm": 2.0
+          },
+          "afternoon": {
+            "time": "15:00 – 18:00",
+            "activity": "Thalasso-Spa &. beheizter Salinen-Pool im Hotel Lodomar (Vorab-Reservierung empfohlen, besonders am 01.01.)",
+            "walkDistanceKm": 0.0
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante La Terracica",
+            "address": "San Pedro del Pinatar (ca. 1,5 km vom Hotel)",
+            "walkDistanceKm": 1.5,
+            "note": "Am 01.01. geöffnet (laut Pflichtenheft); exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Spa & Zimmerruhe",
+            "description": "Bei Regen den Strandspaziergang streichen, ganztägig Spa/Thalasso nutzen; Abendessen im geöffneten La Terracica (kurzer Weg/Taxi)."
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": "Natur & Mar Menor",
+          "summary": "Naturtag an Salinen und Mar Menor ohne Ladenstress, abends im offenen La Terracica.",
+          "morning": {
+            "time": "11:00 – 13:00",
+            "activity": "Spaziergang entlang der Salinas (Flamingos, Molino de la Calcetera), ruhige Naturrunde (~2 km)",
+            "walkDistanceKm": 2.0
+          },
+          "afternoon": {
+            "time": "15:30 – 18:00",
+            "activity": "Kaffee an der Promenade Lo Pagán (Öffnung an Feiertag ungeprüft) & Besuch bei Freunden (300 m)",
+            "walkDistanceKm": 1.0
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante La Terracica",
+            "address": "San Pedro del Pinatar (ca. 1,5 km vom Hotel)",
+            "walkDistanceKm": 1.5,
+            "note": "Am 01.01. geöffnet (laut Pflichtenheft); auf geschlossene Lokale geprüft — Angru ist geschlossen",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Freunde & Spa",
+            "description": "Bei Regen geselliger Nachmittag in der Wohnung der Freunde (300 m) oder im Hotel-Spa; Abendessen im La Terracica."
+          }
+        },
+        {
+          "id": "opt-3",
+          "label": "Genuss & kurzer Halbtagsausflug",
+          "summary": "Morgens kurze Radtour, nachmittags Spa, abends venezolanisch (Öffnung ungeprüft, Terracica als Reserve).",
+          "morning": {
+            "time": "10:30 – 12:30",
+            "activity": "Fahrradausleihe bei Tienda Bicicletas Mar Menor (Av. del Puerto 109, ca. 900 m) & kurze flache Runde entlang Mar Menor/ Salinen (~8 km)",
+            "walkDistanceKm": 0.9,
+            "bikeDistanceKm": 8.0,
+            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar"
+          },
+          "afternoon": {
+            "time": "15:00 – 18:00",
+            "activity": "Thalasso-Spa &. beheizter Salinen-Pool im Hotel",
+            "walkDistanceKm": 0.0
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante Venezuela",
+            "address": "San Pedro del Pinatar (ca. 1,6 km vom Hotel)",
+            "walkDistanceKm": 1.6,
+            "note": "Neujahrs-Öffnung UNGEPRÜFT — bei geschlossen auf La Terracica (geöffnet) ausweichen",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Venezuela+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Spa ganztags",
+            "description": "Bei Regen Radtour streichen, ganztags Spa/Thalasso; Abendessen im geöffneten La Terracica als sichere Wahl."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "weekday": "Samstag",
+      "title": "Riesen-Roscón, Marktstimmung & Feria",
+      "holidayNote": "Regulärer Samstag. Feria de Navidad läuft bis 05.01. (10:30–14:00 & 17:00–20:30). Highlight: Riesen-Roscón (Roscón gigante) mit heißer Schokolade am Nachmittag in Lo Pagán.",
+      "weatherFallback": { "tempMaxC": 18, "tempMinC": 8, "condition": "Sonnig bis leicht bewölkt" },
+      "options": [
+        {
+          "id": "opt-1",
+          "label": "Radtour & Riesen-Roscón",
+          "summary": "Morgens Radtour, nachmittags Roscón gigante mit heißer Schokolade, abends Gastronomie.",
+          "morning": {
+            "time": "10:00 – 12:30",
+            "activity": "Fahrradausleihe bei Tienda Bicicletas Mar Menor (ca. 900 m) & Zwei-Meere-Runde (13,4 km, 11 hm) oder kürzere Salinas-Runde",
+            "walkDistanceKm": 0.9,
+            "bikeDistanceKm": 13.4,
+            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar"
+          },
+          "afternoon": {
+            "time": "16:00 – 18:00",
+            "activity": "Roscón gigante mit heißer Schokolade in Lo Pagán (traditionelle Verteilung am Nachmittag) & danach Feria de Navidad (17:00–20:30)",
+            "walkDistanceKm": 1.4
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante El Rubio 360º",
+            "address": "San Pedro del Pinatar (ca. 1,7 km vom Hotel)",
+            "walkDistanceKm": 1.7,
+            "note": "Exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+El+Rubio+360+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Spa & Roscón zum Mitnehmen",
+            "description": "Bei Regen nachmittags ins Hotel-Spa; Roscón heißer Schokolade ggf. zum Mitnehmen/passenden verregneten Stopp, statt Radtour Wellness."
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": "Promenade & Roscón",
+          "summary": "Gemütlicher Vormittag, Roscón-Nachmittag und Feria, abends am Meer.",
+          "morning": {
+            "time": "10:30 – 12:30",
+            "activity": "Spaziergang Promenade Lo Pagán mit Blick aufs Mar Menor (~2 km)",
+            "walkDistanceKm": 2.0
+          },
+          "afternoon": {
+            "time": "16:00 – 18:30",
+            "activity": "Roscón gigante mit heißer Schokolade in Lo Pagán & Feria de Navidad (Weihnachtsdorf) auf der Plaza de la Constitución",
+            "walkDistanceKm": 1.4
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Vista del Mar Lo Pagán",
+            "address": "Lo Pagán (ca. 900 m vom Hotel)",
+            "walkDistanceKm": 0.9,
+            "note": "Exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Vista+del+Mar+Lo+Pagan"
+          },
+          "badWeatherFallback": {
+            "title": "CC Dos Mares & Roscón zum Mitnehmen",
+            "description": "Bei Regen stattdessen Einkaufsbummel im überdachten CC Dos Mares (kurzes Taxi, ca. 2,5 km); Roscón/heiße Schokolade trotzdem kurz abholen oder verschieben."
+          }
+        },
+        {
+          "id": "opt-3",
+          "label": "Natur & Roscón (Entspannung)",
+          "summary": "Morgens Strand/Salinen, nachmittags Roscón & Feria, abends venezolanisch.",
+          "morning": {
+            "time": "10:30 – 12:30",
+            "activity": "Spaziergang Strand/Salinas (Flamingos), ruhige Naturrunde (~2 km)",
+            "walkDistanceKm": 2.0
+          },
+          "afternoon": {
+            "time": "16:00 – 18:00",
+            "activity": "Roscón gigante mit heißer Schokolade in Lo Pagán, danach Feria de Navidad & Weihnachtsdorf",
+            "walkDistanceKm": 1.4
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante Venezuela",
+            "address": "San Pedro del Pinatar (ca. 1,6 km vom Hotel)",
+            "walkDistanceKm": 1.6,
+            "note": "Exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Venezuela+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Spa & Freunde",
+            "description": "Bei Regen Naturrunde streichen und nachmittags ins Hotel-Spa oder zu den Freunden (300 m); Roscón-/Feria-Besuch wetterabhängig kürzen."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "weekday": "Sonntag",
+      "title": "Lebende Krippe, Feria-Abschluss & Entspannung",
+      "holidayNote": "Regulärer Sonntag. Belén Viviente am Parkplatz Emilio Castelar: 10:30–13:30 & 16:00–19:00. Feria de Navidad läuft (letzte Tage, bis 05.01., 10:30–14:00 & 17:00–20:30).",
+      "weatherFallback": { "tempMaxC": 18, "tempMinC": 8, "condition": "Sonnig bis leicht bewölkt" },
+      "options": [
+        {
+          "id": "opt-1",
+          "label": "Belén Viviente & Radtour",
+          "summary": "Morgens Lebende Krippe, nachmittags kurze Radtour oder Feria, abends um die Ecke.",
+          "morning": {
+            "time": "10:30 – 13:30",
+            "activity": "Belén Viviente (Lebende Krippe) am Parkplatz Emilio Castelar (10:30–13:30) & Weihnachtsdorf/Feria",
+            "walkDistanceKm": 1.4
+          },
+          "afternoon": {
+            "time": "15:30 – 18:00",
+            "activity": "Kurze flache Radrunde entlang Mar Menor/Salinas (Verleih z. B. Tienda Bicicletas Mar Menor, ca. 900 m) oder Sauna/Spa",
+            "walkDistanceKm": 0.9,
+            "bikeDistanceKm": 8.0,
+            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar"
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante Casa el Huertano",
+            "address": "San Pedro del Pinatar (ca. 250 m vom Hotel)",
+            "walkDistanceKm": 0.25,
+            "note": "Vor der frühen Abreise am 04.01. gemütlich & nah; exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Casa+el+Huertano+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Spa & CC Dos Mares",
+            "description": "Bei Regen Radtour streichen; statt Krippe (teils im Freien) nachmittags Thalasso-Spa oder überdachtes CC Dos Mares."
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": "Natur & Salinen-Rundweg",
+          "summary": "Morgens Naturrunde, nachmittags Belén Viviente & Feria, abends La Terracica.",
+          "morning": {
+            "time": "10:30 – 12:30",
+            "activity": "Spaziergang entlang der Salinas (Flamingos, Windmühlen) — ruhige Runde (~2 km)",
+            "walkDistanceKm": 2.0
+          },
+          "afternoon": {
+            "time": "16:00 – 19:00",
+            "activity": "Belén Viviente (16:00–19:00, Parkplatz Emilio Castelar) & Feria de Navidad (17:00–20:30) auf der Plaza de la Constitución",
+            "walkDistanceKm": 1.4
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante La Terracica",
+            "address": "San Pedro del Pinatar (ca. 1,5 km vom Hotel)",
+            "walkDistanceKm": 1.5,
+            "note": "Exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Spa & Freunde",
+            "description": "Bei Regen Naturrunde streichen; alternativ Hotel-Spa oder geselliger Nachmittag bei den Freunden (300 m); Belén Viviente wetterabhängig kürzen."
+          }
+        },
+        {
+          "id": "opt-3",
+          "label": "Wellness & Weihnachtsdorf",
+          "summary": "Morgens Spa, nachmittags Krippe & Feria-Abschluss, abends Gastronomie.",
+          "morning": {
+            "time": "10:30 – 13:00",
+            "activity": "Thalasso-Spa &. beheizter Salinen-Pool im Hotel (Vorab-Reservierung empfohlen)",
+            "walkDistanceKm": 0.0
+          },
+          "afternoon": {
+            "time": "16:00 – 19:00",
+            "activity": "Belén Viviente (16:00–19:00) &. Feria de Navidad (Weihnachtsdorf, Abschlusstage) auf der Plaza de la Constitución",
+            "walkDistanceKm": 1.4
+          },
+          "evening": {
+            "time": "19:30",
+            "venue": "Restaurante El Rubio 360º",
+            "address": "San Pedro del Pinatar (ca. 1,7 km vom Hotel)",
+            "walkDistanceKm": 1.7,
+            "note": "Exakte Adresse ungeprüft",
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+El+Rubio+360+San+Pedro+del+Pinatar"
+          },
+          "badWeatherFallback": {
+            "title": "Spa & Zimmerruhe",
+            "description": "Bei Regen auch den Nachmittag im Spa/Zimmer verbringen; Krippe/Feria entfallen, abends kurzer Weg zum Abendessen."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "weekday": "Montag",
+      "title": "Früher Rückflugtag (Abflug ALC 09:35)",
+      "holidayNote": "Rückflug, Abflug ALC 09:35. Gepäck spätestens 08:35 abgegeben (60-Min-Bag-Drop-Regel). Transferabholung am Hotel 06:30 fest vorbestellt. Tag endet früh; Ankunft NRN 12:20.",
+      "weatherFallback": { "tempMaxC": 16, "tempMinC": 7, "condition": "Früh kühl (5–10 °C), sonnig bis leicht bewölkt" },
+      "options": [
+        {
+          "id": "opt-1",
+          "label": "Komfortabel mit vorbestelltem Transfer",
+          "summary": "Vorbestellter Privattransfer 06:30, entspannter Weg zum Flughafen, rechtzeitiger Bag-Drop.",
+          "morning": {
+            "time": "05:45 – 06:30",
+            "activity": "Früh aufstehen, Check-out vorbereiten, vorbestellter Privattransfer: Abholung Hotel 06:30 Uhr (ca. 84 km, ~55 Min) zum Flughafen ALC",
+            "walkDistanceKm": 0.0
+          },
+          "afternoon": {
+            "time": "08:35 – 12:20",
+            "activity": "Bag-Drop bis spätestens 08:35, Abflug 09:35, Ankunft Weeze (NRN) 12:20 — Tag früh beendet",
+            "walkDistanceKm": 0.0
+          },
+          "evening": {
+            "time": null,
+            "venue": "Zuhause / Anreise abgeschlossen",
+            "address": "—",
+            "walkDistanceKm": 0.0,
+            "note": "Kein Abendprogramm an diesem Tag (früher Rückflug; Plan endet früh am Tag)",
+            "mapsUrl": null
+          },
+          "badWeatherFallback": {
+            "title": "Transfer-Puffer & sicherer Weg",
+            "description": "Bei Regen/Nebel: Transfer mit etwas Puffer (z. B. ca. 06:15) vorsehen, Gepäck wasserdicht, direkt zum Flughafen ohne Zwischenstopp — die 08:35-Bag-Drop-Frist bleibt maßgeblich."
+          }
+        },
+        {
+          "id": "opt-2",
+          "label": "Taxi/Uber als Rückfallebene",
+          "summary": "Selbst organisiertes Taxi/Uber (sonst gleich schnell), Rückfallebene zum vorbestellten Transfer.",
+          "morning": {
+            "time": "05:45 – 06:30",
+            "activity": "Früh aufstehen; Taxi/Uber ab Hotel (spontane Fahrten früh morgens in San Pedro del Pinatar eher rar — vorbestellter Transfer wird empfohlen), Abfahrt ca. 06:30",
+            "walkDistanceKm": 0.0
+          },
+          "afternoon": {
+            "time": "08:35 – 12:20",
+            "activity": "Bag-Drop bis 08:35, Abflug 09:35, Ankunft Weeze (NRN) 12:20",
+            "walkDistanceKm": 0.0
+          },
+          "evening": {
+            "time": null,
+            "venue": "Zuhause / Anreise abgeschlossen",
+            "address": "—",
+            "walkDistanceKm": 0.0,
+            "note": "Kein Abendprogramm; Tag endet früh",
+            "mapsUrl": null
+          },
+          "badWeatherFallback": {
+            "title": "Vorbestellter Transfer als Sicherheit",
+            "description": "Bei Regen/Sturm oder ausbleibendem Uber: auf den vorbestellten Privattransfer (06:30) zurückgreifen, damit die 08:35-Frist sicher eingehalten wird."
+          }
+        },
+        {
+          "id": "opt-3",
+          "label": "Extra-Puffer für entspannten Start",
+          "summary": "Sehr frühe Abfahrt mit Puffer, ruhiger Check-in am Flughafen, Tag stressfrei beenden.",
+          "morning": {
+            "time": "05:30 – 06:15",
+            "activity": "Früher Start: Abholung mit Puffer (ca. 06:00–06:15 statt 06:30), damit genug Zeit am ALC für Bag-Drop (bis 08:35) und Boarding bleibt",
+            "walkDistanceKm": 0.0
+          },
+          "afternoon": {
+            "time": "08:35 – 12:20",
+            "activity": "Entspannt Bag-Drop & Sicherheitskontrolle, Abflug 09:35, Ankunft Weeze (NRN) 12:20",
+            "walkDistanceKm": 0.0
+          },
+          "evening": {
+            "time": null,
+            "venue": "Zuhause / Anreise abgeschlossen",
+            "address": "—",
+            "walkDistanceKm": 0.0,
+            "note": "Kein Abendprogramm; Tag endet früh",
+            "mapsUrl": null
+          },
+          "badWeatherFallback": {
+            "title": "Noch früherer Puffer",
+            "description": "Bei Regen/Nebel zusätzlich 15 Min. einplanen und direkt zum Flughafen; Gepäck wasserdicht, Frist 08:35 als harte Grenze beachten."
+          }
+        }
+      ]
+    }
+  ]
+}

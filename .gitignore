@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Node / Build
+node_modules/
+dist/
+.vite/
+
+# Sensordaten / Schlüssel
+.env
+*.key
+*.pem
+
+# Lokale Projekt- und Buchungsdokumente
+pflichtenheft-*.md
+phase1-freigabe.md
