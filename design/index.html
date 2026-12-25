@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design-Index · Reiseführer-PWA San Pedro del Pinatar</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg-canvas); color: var(--ink-primary); font-family: var(--font-sans); line-height: var(--leading-normal); overflow-x: hidden; }
+  main { padding: var(--space-5); max-width: var(--container-desktop); margin: 0 auto; display: grid; gap: var(--space-6); }
+  h1 { font-family: var(--font-display); font-size: var(--text-2xl); margin: 0; }
+  h2 { font-family: var(--font-display); font-size: var(--text-xl); margin: 0 0 var(--space-3); }
+  .meta { color: var(--ink-secondary); font-size: var(--text-sm); }
+  .btn { display: inline-flex; align-items: center; min-height: var(--touch-min); min-width: var(--touch-min); padding: 10px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--ink-primary); font: inherit; font-weight: 700; cursor: pointer; }
+  .btn:focus-visible, a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  a { color: var(--accent-primary-ink); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .frames { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  .frame-wrap { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-4); min-width: 0; }
+  .frame-wrap p { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--ink-secondary); }
+  iframe { display: block; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-canvas); max-width: 100%; }
+  .f375 { width: 375px; height: 812px; }
+  .f430 { width: 430px; height: 932px; }
+  .f1280 { width: 1280px; height: 900px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .tbl th, .tbl td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+  .tbl td:last-child { overflow-wrap: anywhere; }
+  .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-4); min-width: 0; }
+  ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: var(--text-sm); }
+  code { font-family: var(--font-mono); font-size: .9em; }
+  .open-q { color: var(--status-warn-ink); }
+  @media (min-width: 900px) {
+    .frames { grid-template-columns: auto auto; justify-content: start; }
+  }
+</style>
+</head>
+<body data-theme="light">
+<script>
+  // Theme-Vorschau: setzt die Iframes auf ?theme=light|dark
+  // Review-Fix: Skript lief vor den Iframes (Elemente noch nicht im DOM) → erst nach DOMContentLoaded ausführen
+  document.addEventListener('DOMContentLoaded', function () {
+    var t = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';
+    ['fr375', 'fr430', 'fr1280'].forEach(function (id) {
+      document.getElementById(id).src = 'screens.html?theme=' + t;
+    });
+    document.body.setAttribute('data-theme', t);
+  });
+</script>
+<main id="top">
+
+  <header class="card" style="display:grid;gap:var(--space-3)">
+    <div class="meta">Design-Index · Phase 2 · Pflichtenheft V1.6</div>
+    <h1>Reiseführer-PWA „Alicante &amp; San Pedro del Pinatar“ – UI-Konzept</h1>
+    <p class="meta">Ein Einstieg für alle Artefakte: Tokens, Flussdiagramm, Screens und Viewport-Prüfung. Keine Produktivcode-Änderungen.</p>
+    <nav class="row" aria-label="Design-Artefakte">
+      <a class="btn" href="screens.html">Screens (eigenständig)</a>
+      <a class="btn" href="tokens.css">Tokens (tokens.css)</a>
+      <a class="btn" href="assets/flow-diagram.svg">Informationsarchitektur (SVG)</a>
+      <a class="btn" href="README.md">README</a>
+    </nav>
+    <div class="row" role="group" aria-label="Theme-Vorschau">
+      <span class="meta">Vorschau:</span>
+      <a class="btn" href="index.html?theme=light" id="theme-light">Light</a>
+      <a class="btn" href="index.html?theme=dark" id="theme-dark">Dark</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-frames">
+    <h2 id="h-frames">Viewport-Prüfung (Pflichtenheft 5.1)</h2>
+    <p class="meta">Jeder Viewport ist ein eigener Rahmen mit den Screens 01–08. Die Prüfung auf Horizontal-Scroll erfolgt per Skript (siehe Status-Tabelle unten).</p>
+    <div class="frames">
+      <div class="frame-wrap">
+        <p>iPhone 12 mini · 375 × 812</p>
+        <iframe class="f375" title="Screens bei 375 × 812" src="screens.html?theme=light" id="fr375"></iframe>
+      </div>
+      <div class="frame-wrap">
+        <p>iPhone 16 Plus · 430 × 932</p>
+        <iframe class="f430" title="Screens bei 430 × 932" src="screens.html?theme=light" id="fr430"></iframe>
+      </div>
+      <div class="frame-wrap">
+        <p>Desktop · 1280 × 900</p>
+        <iframe class="f1280" title="Screens bei 1280 × 900" src="screens.html?theme=light" id="fr1280"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-cov">
+    <h2 id="h-cov">Abdeckung der Pflicht-Controls</h2>
+    <table class="tbl">
+      <thead><tr><th>Anforderung (Pflichtenheft)</th><th>Umsetzung im Entwurf</th></tr></thead>
+      <tbody>
+        <tr><td>3.1 Cockpit &amp; Live-Reminder</td><td>Screen 02</td></tr>
+        <tr><td>3.1 Taxi-Card (Vollbild, Spanisch)</td><td>Screen 03 · Schließen-Button ≥ 44 px</td></tr>
+        <tr><td>3.2 Tages-Wetter (Icon, °C, Regen %, Wind, Sonnenzeiten, Tipp)</td><td>Screen 05 · Werte als „—“ markiert, wo nicht belegt</td></tr>
+        <tr><td>3.2 Offline-Cache &amp; Zeitstempel</td><td>Screen 05 (Zustände) · Tokens für Stand-Hinweis</td></tr>
+        <tr><td>3.3 3 Optionen pro Tag (Segmented Control)</td><td>Screen 04 · Segmented Control 3 × gleich breit</td></tr>
+        <tr><td>3.3 Schlechtwetter-Hervorhebung ≥ 50 %</td><td>Screen 04 · Zustand „hervorgehoben“</td></tr>
+        <tr><td>3.4 POIs, Räder, Restaurants, Badges ≤ 3 km</td><td>Screen 08</td></tr>
+        <tr><td>3.5 Checklisten &amp; Notizfeld</td><td>Screen 07</td></tr>
+        <tr><td>4 Key-Gate &amp; Magic-Link</td><td>Screen 01</td></tr>
+        <tr><td>4 iOS-Install-Banner</td><td>Screen 06</td></tr>
+        <tr><td>5.1 Safe Areas (env(safe-area-inset-*))</td><td>tokens.css · body-Padding im Screen</td></tr>
+        <tr><td>5.1 Touch ≥ 44 × 44 px</td><td>Alle Buttons/Segmente/Tabs mit min-height 44 px</td></tr>
+        <tr><td>5.2 Dark &amp; Light Mode</td><td>tokens.css (data-theme) · Vorschau über Links oben</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" aria-labelledby="h-status">
+    <h2 id="h-status">Review-Status je Anforderung (Pflichtenheft 3.1–3.5, 5.1)</h2>
+    <p class="meta">Stand Phase-2-Review. Vollständige Befunde: <a href="../docs/design-review.md">docs/design-review.md</a>. Legende: ✅ abgedeckt · 🟡 teilweise · ⛔ offen (nicht im Entwurf).</p>
+    <table class="tbl">
+      <thead><tr><th>Anforderung</th><th>Status</th><th>Hinweis</th></tr></thead>
+      <tbody>
+        <tr><td>3.1 Safe-Bereich (Flug, Codes, Check-in, Notfallkontakte)</td><td>🟡</td><td>Platzhalter (Screen 02). Notfallkontakte nicht im Pflichtenheft belegt → offen.</td></tr>
+        <tr><td>3.1 Taxi-Card Vollbild + Text</td><td>✅</td><td>Screen 03, Text wortgleich zum Pflichtenheft.</td></tr>
+        <tr><td>3.1 Live-Reminder (Check-in, Transfer, Spa, Feiertage)</td><td>✅</td><td>Screen 02.</td></tr>
+        <tr><td>3.2 Wetterleiste pro Tag (Icon, °C, Regen %, Wind, Sonne, Tipp)</td><td>🟡</td><td>Screen 05 zeigt nur 29.12.; Wetterzeile in Tageskarte 30.12. ergänzt. Regen/Wind/Sonne ohne Quelle → „—“.</td></tr>
+        <tr><td>3.2 Schlechtwetter-Hervorhebung ≥ 50 %</td><td>🟡</td><td>Zustand als Beispiel. Wind-Schwelle offen (O9, Freigabe Jörg).</td></tr>
+        <tr><td>3.3 Segmented Control 3 Optionen, Pflichtstruktur</td><td>✅</td><td>Screen 04 (Beispiel 30.12.). Für alle 21 Optionen: Daten-Umsetzung in Phase 2 Code.</td></tr>
+        <tr><td>3.3 Favorit je Tag (lokal)</td><td>🟡</td><td>Button ergänzt, Zustandslogik offen.</td></tr>
+        <tr><td>3.3 Umschalten über 7 Reisetage</td><td>⛔</td><td>Nur Badges in Screen 02; keine Tageswechsel-UI.</td></tr>
+        <tr><td>3.4 POIs mit ≤ 3 km-Badge, Räder, Restaurants</td><td>🟡</td><td>Badges ergänzt. mapsUrl-Link fehlt (Koordinaten zu prüfen, F-07).</td></tr>
+        <tr><td>3.5 Checklisten vor Abreise / Koffer / Vor Ort</td><td>✅</td><td>Screen 07 vollständig ergänzt. Abhaken lokal = Code-Thema.</td></tr>
+        <tr><td>3.5 Notiz- &amp; Treffpunkt-Feld</td><td>✅</td><td>Screen 07.</td></tr>
+        <tr><td>5.1 iPhone 12 mini 375 px (kein Overflow, 44 px, 3er-Segment)</td><td>✅</td><td>Simulierte Breite geprüft (siehe Review).</td></tr>
+        <tr><td>5.1 iPhone 16 Plus 430 px</td><td>✅</td><td>Simulierte Breite geprüft.</td></tr>
+        <tr><td>5.1 Desktop ≥ 1280 px, max. 1100 px</td><td>✅</td><td>Fix: Breitenbegrenzung war wirkungslos. Zwei-Spalten-Layout nur in Screen 08.</td></tr>
+        <tr><td>5.1 Safe Areas (env()), Bottom-Nav</td><td>🟡</td><td>Variablen vorhanden, nur mit 0-px-Fallback geprüft. Bottom-Nav statisch, nicht fixiert.</td></tr>
+        <tr><td>5.1 Enter im Key-Gate, Focus, Hover</td><td>🟡</td><td>Enter jetzt über Formular. Hover-Zustände fehlen.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" aria-labelledby="h-open">
+    <h2 id="h-open">Annahmen &amp; offene Punkte</h2>
+    <ul class="open-q">
+      <li>Die Wetterwerte sind Fallback-Werte aus <code>trip-data.json</code>. Regen %, Wind und Sonnenzeiten sind nicht belegt und bleiben als „—“.</li>
+      <li>Adressen von Venezuela, La Terracica, El Rubio, Casa el Huertano und Vista del Mar sind im Pflichtenheft nicht belegt und bleiben „ungeprüft“.</li>
+      <li>Schriftarten: Systemschriften (Avenir Next / Iowan Old Style) werden ohne Web-Font geladen. Auf Geräten ohne diese Schriften fallen sie auf Systemfonts zurück.</li>
+      <li>Visuelle Designrichtung „Costa Cálida Salina“ ist ein Vorschlag und braucht Freigabe durch Jörg.</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>

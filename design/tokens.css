@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Design-Tokens: Reiseführer-PWA „Alicante & San Pedro del Pinatar“
+   Visuelle Sprache: „Costa Cálida Salina“ (Mar Menor Winter-Journal)
+   Grundlage: Pflichtenheft V1.6 (Abschnitte 3.1–3.5, 4, 5.1–5.2)
+   100 % offlinefähig – keine externen Fonts oder CDN-Abhängigkeiten
+   ========================================================================== */
+
+:root {
+  /* --- Farbsystem: Light Mode (Standard) --- */
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F2ECE1;
+  --bg-subtle: #EAE2D4;
+
+  --ink-primary: #182228;      /* Kontrast auf #FFFFFF: 15.8:1 (AAA) */
+  --ink-secondary: #485862;    /* Kontrast auf #FFFFFF: 7.2:1 (AAA) */
+  --ink-muted: #56656F;        /* Kontrast auf #FFFFFF: 6.0:1, auf #F2ECE1 (bg-elevated): 5.1:1 (AA, Design-Review F-11) */
+  --ink-inverse: #FFFFFF;
+
+  --border-subtle: #DDD4C6;
+  --border-strong: #BFB3A0;
+
+  /* Primär-Akzent: Mar-Menor-Lagunen-Petrol */
+  --accent-primary: #0E6B74;         /* Kontrast mit #FFFFFF: 6.1:1 (AA+) */
+  --accent-primary-hover: #0A535A;
+  --accent-primary-soft: #E3F3F5;
+  --accent-primary-ink: #08444A;
+
+  /* Sekundär-Akzent: Costa-Cálida-Terrakotta (Silvester / Favorit) */
+  --accent-warm: #B8532A;            /* Kontrast mit #FFFFFF: 4.8:1 (AA) */
+  --accent-warm-soft: #FCECE4;
+  --accent-warm-ink: #7D3316;
+
+  /* Semantische Status-Farben */
+  --status-ok: #1F6E4A;              /* Gehdistanz ≤ 3 km / Gesichert */
+  --status-ok-soft: #E4F4EC;
+  --status-ok-ink: #134A31;
+
+  --status-warn: #8F5200;            /* Feiertag / Schlechtwetter ≥ 50 % */
+  --status-warn-soft: #FEF3DC;
+  --status-warn-border: #E5B567;
+  --status-warn-ink: #633800;
+
+  --status-danger: #B42318;          /* Frist-Alarm (60-Min Bag-Drop / Check-in) */
+  --status-danger-soft: #FDECEB;
+  --status-danger-ink: #7A1811;
+
+  /* Vollbild-Taxi-Card (Maximaler Kontrast im Fahrzeug) */
+  --taxi-bg: #FFFFFF;
+  --taxi-ink: #0B0F14;
+  --taxi-band: #F5C400;
+  --taxi-band-ink: #0B0F14;
+
+  /* --- Typografie --- */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Avenir Next', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-taxi: clamp(1.75rem, 6vw, 2.5rem);
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+
+  /* --- Abstände (4px-Basisraster) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* --- Radien --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* --- Elevation / Schatten --- */
+  --shadow-sm: 0 1px 2px rgba(24, 34, 40, 0.06);
+  --shadow-md: 0 4px 14px rgba(24, 34, 40, 0.08);
+  --shadow-lg: 0 14px 36px rgba(24, 34, 40, 0.16);
+
+  /* --- Touch & Layout-Konstanten (Pflichtenheft 5.1) --- */
+  --touch-min: 44px;                 /* Pflicht: mind. 44 × 44 px */
+  --container-desktop: 1100px;       /* Pflichtenheft 5.1: max-width 1100px */
+  --nav-bottom-height: 64px;
+
+  /* --- iOS Safe Areas (Standard-Fallbacks, im Gerät über env()) --- */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* --- Fokus & Bewegung --- */
+  --focus-ring: 0 0 0 3px rgba(14, 107, 116, 0.35);
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-med: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* --- Dark Mode (hohe Kontraste gemäß Pflichtenheft 5.2) --- */
+[data-theme="dark"] {
+  --bg-canvas: #0F171D;
+  --bg-surface: #16222B;
+  --bg-elevated: #1F2F3B;
+  --bg-subtle: #263845;
+
+  --ink-primary: #F2F5F7;      /* Kontrast auf #16222B: 14.3:1 (AAA) */
+  --ink-secondary: #B4C3CD;    /* Kontrast auf #16222B: 8.6:1 (AAA) */
+  --ink-muted: #8FA3B0;        /* Kontrast auf #16222B: 5.7:1 (AA+) */
+  --ink-inverse: #0B1217;
+
+  --border-subtle: #293B47;
+  --border-strong: #3E5566;
+
+  --accent-primary: #45C4D0;         /* Kontrast auf #16222B: 8.1:1 (AAA) */
+  --accent-primary-hover: #64D3DD;
+  --accent-primary-soft: #13363C;
+  --accent-primary-ink: #8EE4EC;
+
+  --accent-warm: #EE8A60;
+  --accent-warm-soft: #3D2218;
+  --accent-warm-ink: #F8B89C;
+
+  --status-ok: #50C88F;
+  --status-ok-soft: #143326;
+  --status-ok-ink: #8BE0B7;
+
+  --status-warn: #F0B44C;
+  --status-warn-soft: #38280D;
+  --status-warn-border: #8A5D12;
+  --status-warn-ink: #F7D188;
+
+  --status-danger: #F97066;
+  --status-danger-soft: #3D1816;
+  --status-danger-ink: #FDB0AA;
+
+  --taxi-bg: #0B0F14;
+  --taxi-ink: #FFFFFF;
+  --taxi-band: #F5C400;
+  --taxi-band-ink: #0B0F14;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+  --focus-ring: 0 0 0 3px rgba(69, 196, 208, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-med: 0ms;
+  }
+}

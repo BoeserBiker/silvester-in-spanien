@@ -77,7 +77,7 @@ test('UI: online-Daten, Werte, Stand und Quelle', async () => {
   const first = element.querySelector('.weather-day');
   assert.match(first.textContent, /Di\., 29\.12\./);
   assert.match(first.textContent, /Klar/);
-  assert.match(first.textContent, /20 ° \/ 5 °/);
+  assert.match(first.textContent, /Max 20 ° \/ Min 5 °/);
   assert.equal(factValue(first, 'Regen'), '10 %');
   assert.equal(factValue(first, 'Wind'), '10 km/h');
   assert.equal(factValue(first, 'Sonnenaufgang'), '08:17');
@@ -114,7 +114,7 @@ test('UI: Fallback aus weatherFallback zeigt — für Regen/Wind', async () => {
 
   const first = element.querySelector('.weather-day');
   assert.match(first.textContent, /Sonnig bis leicht bewölkt/);
-  assert.match(first.textContent, /17 ° \/ 7 °/);
+  assert.match(first.textContent, /Max 17 ° \/ Min 7 °/);
   assert.equal(factValue(first, 'Regen'), '—');
   assert.equal(factValue(first, 'Wind'), '—');
   assert.equal(factValue(first, 'Sonnenaufgang'), '—');
@@ -160,7 +160,7 @@ test('UI: Tageskarte mit Gewitter und beiden Schlechtwetter-Gründen', () => {
   assert.match(item.textContent, /Gewitter/);
   assert.match(item.textContent, /Regenwahrscheinlichkeit ≥ 50 %/);
   assert.match(item.textContent, /Wind ≥ 30 km\/h/);
-  assert.match(item.textContent, /12 ° \/ 4 °/);
+  assert.match(item.textContent, /Max 12 ° \/ Min 4 °/);
   assert.equal(item.dataset.weatherDate, '2026-12-31');
 });
 
@@ -169,8 +169,8 @@ test('UI: fehlende Werte werden als — angezeigt, ohne Schlechtwetter-Fehlurtei
 
   assert.equal(item.dataset.badWeather, 'false');
   assert.equal(item.querySelector('.weather-day__warning'), null);
-  // Temperaturen fehlen -> „— / —“
-  assert.match(item.textContent, /— \/ —/);
+  // Temperaturen fehlen -> „Max — / Min —“
+  assert.match(item.textContent, /Max — \/ Min —/);
   assert.equal(factValue(item, 'Regen'), '—');
   assert.equal(factValue(item, 'Wind'), '—');
 });

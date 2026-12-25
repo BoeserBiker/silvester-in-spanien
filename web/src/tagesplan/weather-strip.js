@@ -63,9 +63,9 @@ export function renderWeatherStrip(day, { thresholds = DEFAULT_BAD_WEATHER, date
 
   const temps = el('span', 'tp-weather__temps');
   temps.append(
-    el('strong', '', formatTemp(weather?.tempMaxC)),
+    el('strong', '', `Max ${formatTemp(weather?.tempMaxC)}`),
     document.createTextNode(' / '),
-    el('span', '', formatTemp(weather?.tempMinC)),
+    el('strong', '', `Min ${formatTemp(weather?.tempMinC)}`),
   );
 
   main.append(icon, condition, temps);

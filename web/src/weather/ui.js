@@ -78,9 +78,9 @@ export function renderWeatherDay(day, { thresholds = DEFAULT_BAD_WEATHER, now } 
 
   const temps = el('p', 'weather-day__temps');
   temps.append(
-    el('strong', '', formatTemp(day?.tempMaxC)),
+    el('strong', '', `Max ${formatTemp(day?.tempMaxC)}`),
     document.createTextNode(' / '),
-    el('span', '', formatTemp(day?.tempMinC)),
+    el('strong', '', `Min ${formatTemp(day?.tempMinC)}`),
   );
   item.append(temps);
 

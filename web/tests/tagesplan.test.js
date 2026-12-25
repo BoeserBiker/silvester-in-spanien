@@ -227,7 +227,7 @@ test('Tagesplan: Wetterleiste zeigt Fallback — und Schlechtwetter-Hervorhebung
   const env = createEnv();
   const view = await mount(env);
   assert.match(text(view, '.tp-weather'), /Sonnig bis leicht bewölkt/);
-  assert.match(text(view, '.tp-weather'), /17 ° \/ 7 °/);
+  assert.match(text(view, '.tp-weather'), /Max 17 ° \/ Min 7 °/);
   assert.match(text(view, '.tp-weather'), /Regen—/);
   assert.equal(view.element.querySelector('.tp-weather').dataset.badWeather, 'false');
   assert.equal(view.element.querySelector('.tp-day').classList.contains('tp-day--bad'), false);

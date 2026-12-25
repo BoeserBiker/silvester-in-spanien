@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" role="img" aria-labelledby="title desc">
+  <title id="title">Informationsarchitektur und Nutzerfluss – Reiseführer-PWA San Pedro del Pinatar</title>
+  <desc id="desc">Flussdiagramm vom Key-Gate und Magic-Link über das iOS-Install-Banner zum Reise-Cockpit, zur Tageskarte mit 3 Optionen, zur Vollbild-Taxi-Card, zu Checklisten/Notizen und zu POIs inklusive Offline-Wetter-Cache.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#485862" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E6B74" />
+    </marker>
+    <style>
+      .bg { fill: #FAF7F2; }
+      .card { fill: #FFFFFF; stroke: #BFB3A0; stroke-width: 1.5; rx: 12; }
+      .card-accent { fill: #E3F3F5; stroke: #0E6B74; stroke-width: 2; rx: 12; }
+      .card-warm { fill: #FCECE4; stroke: #B8532A; stroke-width: 1.5; rx: 12; }
+      .card-taxi { fill: #182228; stroke: #F5C400; stroke-width: 2.5; rx: 12; }
+      .card-dashed { fill: #F2ECE1; stroke: #62727C; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 10; }
+      .h { font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; font-weight: 700; fill: #182228; }
+      .h-inv { font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+      .s { font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11.5px; fill: #485862; }
+      .s-inv { font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11.5px; fill: #D9E2E8; }
+      .tag { font-family: 'SF Mono', Menlo, monospace; font-size: 10px; font-weight: 700; fill: #08444A; }
+      .tag-taxi { font-family: 'SF Mono', Menlo, monospace; font-size: 10px; font-weight: 700; fill: #F5C400; }
+      .line { fill: none; stroke: #485862; stroke-width: 1.8; marker-end: url(#arrow); }
+      .line-accent { fill: none; stroke: #0E6B74; stroke-width: 2.2; marker-end: url(#arrow-accent); }
+      .lbl { font-family: 'Avenir Next', -apple-system, sans-serif; font-size: 11px; font-weight: 600; fill: #485862; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1080" height="560" rx="16" />
+
+  <!-- Kopfzeile -->
+  <text x="32" y="38" style="font-family: Georgia, serif; font-size: 20px; font-weight: 700; fill: #182228;">Informationsarchitektur &amp; Nutzerfluss (PWA San Pedro del Pinatar)</text>
+  <text x="32" y="58" class="s">Pflichtenheft V1.6 (3.1–3.5, 4, 5.1) · Offline-First · Mobile Bottom-Nav &amp; Desktop 2-Spalten-Layout</text>
+
+  <!-- 1. Einstieg / Key-Gate -->
+  <rect class="card-accent" x="32" y="96" width="215" height="128" />
+  <text x="48" y="118" class="tag">SCR-01 · KEY-GATE (4)</text>
+  <text x="48" y="138" class="h">Sperrbildschirm</text>
+  <text x="48" y="157" class="s">• Manuelle Eingabe + Enter</text>
+  <text x="48" y="174" class="s">• Magic-Link #key=… Auto-Unlock</text>
+  <text x="48" y="191" class="s">• history.replaceState Bereinigung</text>
+  <text x="48" y="208" class="s">• PBKDF2 + AES-GCM lokal</text>
+
+  <!-- iOS Install-Banner -->
+  <rect class="card-warm" x="32" y="268" width="215" height="96" />
+  <text x="48" y="290" class="tag" style="fill:#7D3316;">SCR-06 · iOS BANNER (4)</text>
+  <text x="48" y="310" class="h">Home-Screen-Hinweis</text>
+  <text x="48" y="329" class="s">Nur im Safari-Browser-Modus</text>
+  <text x="48" y="346" class="s">7-Tage-Cache-Schutz · 44px Close</text>
+
+  <!-- Offline / Daten-Schicht -->
+  <rect class="card-dashed" x="32" y="408" width="215" height="118" />
+  <text x="48" y="430" class="tag">OFFLINE &amp; DATEN (3.2 / 5.2)</text>
+  <text x="48" y="450" class="h">Service Worker &amp; Cache</text>
+  <text x="48" y="469" class="s">• trip.enc.json (lokal entschlüsselt)</text>
+  <text x="48" y="486" class="s">• Open-Meteo API + Zeitstempel</text>
+  <text x="48" y="503" class="s">• weatherFallback bei Offline-Start</text>
+
+  <!-- 2. Reise-Cockpit (Zentrale Drehscheibe) -->
+  <rect class="card-accent" x="312" y="96" width="240" height="172" />
+  <text x="328" y="118" class="tag">SCR-02 · COCKPIT (3.1)</text>
+  <text x="328" y="138" class="h">Reise-Cockpit (Start)</text>
+  <text x="328" y="158" class="s">• Live-Reminder (24h Check-in,</text>
+  <text x="328" y="174" class="s">  60-Min Bag-Drop, 06:30 Transfer)</text>
+  <text x="328" y="191" class="s">• Heutiges Wetter-Kompakt-Widget</text>
+  <text x="328" y="208" class="s">• Safe-Bereich (Platzhalter-Demo)</text>
+  <text x="328" y="225" class="s">• 7-Tage-Schnellwahl (29.12–04.01)</text>
+  <text x="328" y="242" class="s">• Prominenter 1-Klick Taxi-Button</text>
+
+  <!-- 3. Vollbild Taxi-Card -->
+  <rect class="card-taxi" x="312" y="316" width="240" height="118" />
+  <text x="328" y="338" class="tag-taxi">SCR-03 · VOLLBILD (3.1)</text>
+  <text x="328" y="358" class="h-inv">Spanische Taxi-Card</text>
+  <text x="328" y="377" class="s-inv">„Por favor, lléveme al Hotel Lodomar…“</text>
+  <text x="328" y="394" class="s-inv">Maximaler Kontrast · Große Typo</text>
+  <text x="328" y="411" class="s-inv">1-Klick öffnen &amp; schließen (44×44px)</text>
+
+  <!-- 4. Tageskarte & 3 Options -->
+  <rect class="card" x="628" y="96" width="420" height="172" />
+  <text x="644" y="118" class="tag">SCR-04 · TAGESKARTE + 3 OPTIONS (3.2 / 3.3)</text>
+  <text x="644" y="138" class="h">Tageskarte (7 Tage × 3 Alternativen)</text>
+  <text x="644" y="158" class="s">• Kompakte Wetterleiste oben (Icon, °C, Regen %, Wind, Sonne, Tipp)</text>
+  <text x="644" y="175" class="s">• Segmented Control: [ Option 1 | Option 2 | Option 3 ] (375px-stabil)</text>
+  <text x="644" y="192" class="s">• Favorit-Markierung pro Tag (lokal gespeichert)</text>
+  <text x="644" y="209" class="s">• Vormittag / Nachmittag / Abendessen + Badges „≤ 3 km“ &amp; Maps-Link</text>
+  <text x="644" y="226" class="s">• Schlechtwetter-Fallback: automatisch hervorgehoben bei Regen ≥ 50 %</text>
+  <text x="644" y="243" class="s">• 31.12. Silvester-Fixpunkt: 8-Personen-Party (fußläufig, kein Transfer)</text>
+
+  <!-- 5. Checklisten & Notizen -->
+  <rect class="card" x="628" y="302" width="200" height="132" />
+  <text x="644" y="324" class="tag">SCR-07 · LISTEN (3.5)</text>
+  <text x="644" y="344" class="h">Checklisten &amp; Notizen</text>
+  <text x="644" y="363" class="s">• Vor Abreise (Fristen)</text>
+  <text x="644" y="380" class="s">• Koffer &amp; Kleidung</text>
+  <text x="644" y="397" class="s">• Vor Ort (12 Uvas, Cava)</text>
+  <text x="644" y="414" class="s">• Notiz: 8er-Party &amp; Freunde</text>
+
+  <!-- 6. POIs, Räder & Restaurants -->
+  <rect class="card" x="848" y="302" width="200" height="132" />
+  <text x="864" y="324" class="tag">SCR-08 · ORTE (3.4)</text>
+  <text x="864" y="344" class="h">Räder &amp; Restaurants</text>
+  <text x="864" y="363" class="s">• 4 Fahrradverleihe + WhatsApp</text>
+  <text x="864" y="380" class="s">• 6 Restaurants (≤ 3 km)</text>
+  <text x="864" y="397" class="s">• 31.12./01.01. Status-Badges</text>
+  <text x="864" y="414" class="s">• „ungeprüft“-Kennzeichnung</text>
+
+  <!-- Navigation Leiste Hinweis -->
+  <rect class="card-dashed" x="312" y="468" width="736" height="58" />
+  <text x="328" y="492" class="h">Navigation: Mobil = 4-Tab Bottom-Bar (Cockpit · Tage · Orte · Listen) mit Safe-Area-Bottom · Desktop = 2-Spalten-Layout (max. 1100 px)</text>
+  <text x="328" y="512" class="s">Alle interaktiven Ziele ≥ 44 × 44 px · Light &amp; Dark Mode · Tastaturfokus &amp; Enter-Bedienung auf Desktop</text>
+
+  <!-- Pfeile -->
+  <path class="line-accent" d="M 247 160 L 310 160" />
+  <text x="255" y="150" class="lbl">Unlock</text>
+
+  <path class="line" d="M 247 316 L 284 316 L 284 220 L 310 220" />
+  <path class="line" d="M 247 466 L 296 466 L 296 250 L 310 250" />
+
+  <path class="line-accent" d="M 552 175 L 626 175" />
+  <text x="560" y="165" class="lbl">Tag wählen</text>
+
+  <path class="line-accent" d="M 432 268 L 432 314" />
+  <text x="442" y="296" class="lbl">1-Klick Vollbild</text>
+
+  <path class="line" d="M 552 230 L 590 230 L 590 368 L 626 368" />
+  <path class="line" d="M 728 268 L 728 300" />
+  <path class="line" d="M 948 268 L 948 300" />
+</svg>
