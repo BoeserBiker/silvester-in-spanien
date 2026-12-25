@@ -1,0 +1,20 @@
+{
+  "name": "silvester-in-spanien-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Build-Skelett der Reiseführer-PWA „Silvester in Spanien“ (Phase 2)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node tests/build-check.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "verify": "npm run test && npm run build"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

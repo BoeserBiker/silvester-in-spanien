@@ -1,0 +1,130 @@
+/* Basis-Styling des Skeletts.
+ *
+ * Die UI-Phase 2 ersetzt oder erweitert diese Datei; hier stehen nur die
+ * Offline-fähigen Grundlagen (Tokens, Safe Areas, Fokus, reduzierte Bewegung).
+ * Es werden keine externen Fonts oder CDN-Ressourcen geladen.
+ */
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #faf7f2;
+  --bg-surface: #ffffff;
+  --ink-primary: #182228;
+  --ink-secondary: #485862;
+  --border-subtle: #ddd4c6;
+  --accent-primary: #0e6b74;
+  --accent-primary-ink: #08444a;
+  --accent-primary-soft: #e3f3f5;
+  --radius: 14px;
+  --gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: #10171a;
+    --bg-surface: #182228;
+    --ink-primary: #f2efe9;
+    --ink-secondary: #b9c4c9;
+    --border-subtle: #2c3a3f;
+    --accent-primary: #4fb3bc;
+    --accent-primary-ink: #082226;
+    --accent-primary-soft: #1b3337;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.app {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+
+.app__header {
+  padding-block: clamp(1.5rem, 6vw, 3rem) var(--gap);
+}
+
+.app__eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent-primary-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.app__card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: var(--gap);
+}
+
+.app__card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.app__card p {
+  margin: 0 0 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.app__note {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.app__footer {
+  margin-top: var(--gap);
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

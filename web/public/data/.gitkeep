@@ -1,0 +1,4 @@
+# Dieses Verzeichnis gehört für die Verschlüsselung (Phase 2: t_28143124).
+# Hier liegt das verschlüsselte Datenpaket (z. B. trip.enc.json); Klartext
+# (trip-data.json mit Buchungsdaten) gehört nicht öffentlich ins Repo.
+.placeholder
