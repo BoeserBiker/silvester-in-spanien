@@ -2,11 +2,13 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveBase } from '../config/base.js';
+import { GENERIC_PATTERNS, loadSensitiveMarkers } from './markers.mjs';
 
 const webDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(webDirectory, '..');
 const distDirectory = path.join(projectRoot, 'dist');
 const base = resolveBase(process.env.PWA_BASE);
+const sensitiveMarkers = await loadSensitiveMarkers();
 
 const failures = [];
 const textExtensions = new Set(['.html', '.js', '.css', '.json', '.webmanifest', '.svg', '.txt', '.md']);
@@ -118,6 +120,18 @@ try {
     check(await exists(url.replace(/^\.\//, '')), `service-worker.js precacht fehlende Datei: ${url}`);
   }
 
+  const dataFile = 'data/trip.enc.json';
+  check(await exists(dataFile), 'dist/data/trip.enc.json fehlt (verschlüsseltes Datenpaket).');
+  if (await exists(dataFile)) {
+    const data = JSON.parse(await readFile(path.join(distDirectory, dataFile), 'utf8'));
+    check(data.format === 'silvester-safe-v1', 'trip.enc.json hat ein unbekanntes Format.');
+    check(Number(data.kdf?.iterations) >= 100_000, 'trip.enc.json hat zu wenige PBKDF2-Iterationen.');
+    check(Buffer.from(data.kdf?.salt ?? '', 'base64').length === 16, 'trip.enc.json: Salt ist nicht 16 Byte.');
+    check(Buffer.from(data.cipher?.iv ?? '', 'base64').length === 12, 'trip.enc.json: IV ist nicht 12 Byte.');
+    check(Buffer.from(data.cipher?.authTag ?? '', 'base64').length === 16, 'trip.enc.json: Auth-Tag ist nicht 16 Byte.');
+    check(Buffer.from(data.ciphertext ?? '', 'base64').length > 0, 'trip.enc.json: Ciphertext ist leer.');
+  }
+
   allFiles = await walk(distDirectory);
   check(allFiles.some((file) => file.endsWith('.js')), 'dist enthält kein JavaScript.');
   check(allFiles.some((file) => file.endsWith('.css')), 'dist enthält kein CSS.');
@@ -125,13 +139,15 @@ try {
   const maps = allFiles.filter((file) => file.endsWith('.map'));
   check(maps.length === 0, `Sourcemaps im Build: ${maps.join(', ')}`);
 
-  const sensitiveMarkers = ['F3CLTM', 'EXP-2568632605', '73553735440828'];
   for (const file of allFiles) {
     const extension = path.extname(file).toLowerCase();
     if (!textExtensions.has(extension)) continue;
     const content = await readFile(file, 'utf8');
     for (const marker of sensitiveMarkers) {
-      check(!content.includes(marker), `Klartext-Buchungsdaten im Build gefunden (${marker}) in ${path.relative(distDirectory, file)}`);
+      check(!content.includes(marker), `Klartext-Buchungsmarker im Build gefunden in ${path.relative(distDirectory, file)}`);
+    }
+    for (const { name, pattern } of GENERIC_PATTERNS) {
+      check(!pattern.test(content), `${name} im Build gefunden in ${path.relative(distDirectory, file)}`);
     }
   }
 

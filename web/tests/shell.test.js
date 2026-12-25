@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { GENERIC_PATTERNS, loadSensitiveMarkers } from './markers.mjs';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const sensitiveMarkers = await loadSensitiveMarkers();
 
 test('HTML-Grundgerüst ist pwa- und deutschsprachig', () => {
   assert.match(html, /<html lang="de">/);
@@ -21,7 +23,10 @@ test('Manifest und Icons folgen dem Base-Path-Platzhalter', () => {
 
 test('Keine externen Ressourcen und keine Secrets im HTML', () => {
   assert.ok(!/(?:src|href)="https?:\/\//.test(html), 'Externe Ressourcen im index.html.');
-  for (const marker of ['F3CLTM', 'EXP-2568632605', '73553735440828', 'password', 'BEGIN PRIVATE KEY']) {
-    assert.ok(!html.includes(marker), `Sensibel-Marker im index.html: ${marker}`);
+  for (const marker of [...sensitiveMarkers, 'password', 'BEGIN PRIVATE KEY']) {
+    assert.ok(!html.includes(marker), 'Sensibel-Marker im index.html.');
+  }
+  for (const { name, pattern } of GENERIC_PATTERNS) {
+    assert.ok(!pattern.test(html), `${name} im index.html.`);
   }
 });

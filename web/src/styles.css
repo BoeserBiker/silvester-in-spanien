@@ -1,7 +1,7 @@
-/* Basis-Styling des Skeletts.
+/* Basis-Styling der PWA.
  *
- * Die UI-Phase 2 ersetzt oder erweitert diese Datei; hier stehen nur die
- * Offline-fähigen Grundlagen (Tokens, Safe Areas, Fokus, reduzierte Bewegung).
+ * Offline-fähige Grundlagen (Tokens, Safe Areas, Fokus, reduzierte Bewegung)
+ * plus die Phase-2-Komponenten für Key-Gate und Safe-Bereich.
  * Es werden keine externen Fonts oder CDN-Ressourcen geladen.
  */
 
@@ -15,6 +15,7 @@
   --accent-primary: #0e6b74;
   --accent-primary-ink: #08444a;
   --accent-primary-soft: #e3f3f5;
+  --error: #b3261e;
   --radius: 14px;
   --gap: clamp(1rem, 2.5vw, 1.5rem);
 }
@@ -30,6 +31,7 @@
     --accent-primary: #4fb3bc;
     --accent-primary-ink: #082226;
     --accent-primary-soft: #1b3337;
+    --error: #ffb4ab;
   }
 }
 
@@ -111,6 +113,269 @@ svg {
   margin-top: var(--gap);
   color: var(--ink-secondary);
   font-size: 0.85rem;
+}
+
+/* Key-Gate & Safe-Bereich (Phase 2) */
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gate {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 34rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding:
+    max(1.5rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.gate__lock {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.gate__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 6vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.gate__intro {
+  margin: 0 0 0.5rem;
+  color: var(--ink-secondary);
+}
+
+.gate__form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.gate__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.gate__hint,
+.gate__status,
+.gate__note {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+.gate__error {
+  margin: 0;
+  color: var(--error);
+  font-weight: 600;
+}
+
+.gate__note--muted {
+  font-size: 0.82rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.btn--ghost {
+  background: transparent;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-primary {
+    color: #082226;
+  }
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: var(--gap);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.card > * + * {
+  margin-top: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  font-size: 0.8rem;
+}
+
+.badge-ok {
+  color: var(--accent-primary-ink);
+  border-color: currentColor;
+  background: var(--accent-primary-soft);
+}
+
+.safe-view {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+
+.safe__dates {
+  margin: 0.25rem 0 0;
+  color: var(--ink-secondary);
+}
+
+.safe__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.safe__head-text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.safe__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+}
+
+.safe__note {
+  margin: 0 0 1rem;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+.safe__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.safe__toolbar .safe__note {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.safe__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.safe__flight {
+  margin: 0;
+  font-weight: 600;
+}
+
+.safe__meta {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+}
+
+.safe__option {
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+}
+
+.safe__list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.safe__list li + li {
+  margin-top: 0.4rem;
+}
+
+.safe__emergency {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+}
+
+.safe__emergency-label {
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+.safe__emergency-number {
+  font-size: 1.4rem;
+}
+
+.safe__lock {
+  flex: 0 0 auto;
 }
 
 :focus-visible {

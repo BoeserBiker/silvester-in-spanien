@@ -47,6 +47,9 @@ jobs:
       - name: Run automated tests
         run: npm test
         working-directory: web
+      - name: Klartext-Guard
+        run: npm run guard:plaintext
+        working-directory: web
       - name: Build PWA
         run: npm run build
         working-directory: web

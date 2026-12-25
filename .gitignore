@@ -10,6 +10,8 @@ dist/
 .env
 *.key
 *.pem
+sensitive-data.json
+web/tests/sensitive-markers.json
 
 # Lokale Projekt- und Buchungsdokumente
 pflichtenheft-*.md
