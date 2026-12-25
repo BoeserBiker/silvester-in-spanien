@@ -2,6 +2,7 @@ import './styles.css';
 import { registerServiceWorker } from './sw-registration.js';
 import { mountKeyGate } from './key-gate.js';
 import { renderSafeView } from './safe-view.js';
+import { mountWeather } from './weather/ui.js';
 
 /**
  * Öffentlicher Einstiegspunkt.
@@ -28,7 +29,14 @@ function createApp() {
         app.replaceChildren(message);
         return;
       }
-      app.replaceChildren(renderSafeView(data));
+      const view = renderSafeView(data);
+      app.replaceChildren(view);
+
+      const days = Array.isArray(data.days) ? data.days : [];
+      const weather = mountWeather(view, days);
+      const footer = view.querySelector('.app__footer');
+      if (footer) view.insertBefore(weather.element, footer);
+      else view.append(weather.element);
     },
   });
 }

@@ -135,6 +135,8 @@ const createHarness = ({ responses = responsesFor(), online = true } = {}) => {
     caches,
     fetch: fetchMock,
     Request: RequestPolyfill,
+    Response,
+    Headers,
     URL,
     AbortController,
     setTimeout,
@@ -262,4 +264,115 @@ test('POST und Cross-Origin-Requests werden nicht abgefangen', async () => {
     await harness.dispatchFetch('https://other.example.test/asset.js'),
     undefined,
   );
+});
+const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=37.8358&longitude=-0.7891';
+const WEATHER_CACHE = 'silvester-weather-runtime-v2';
+const WEATHER_META_CACHE = 'silvester-weather-meta-v2';
+
+const weatherResponse = (body) => new Response(body, {
+  headers: { 'content-type': 'application/json' },
+});
+
+const putWeatherCache = async (harness, body, cachedAt = Date.now()) => {
+  await harness.caches.open(WEATHER_CACHE).then((cache) => cache.put(new Request(WEATHER_URL), weatherResponse(body)));
+  await harness.caches.open(WEATHER_META_CACHE).then((cache) => cache.put(
+    new Request(WEATHER_URL),
+    new Response(JSON.stringify({ cachedAt }), { headers: { 'content-type': 'application/json' } }),
+  ));
+};
+
+const readWeatherCache = async (harness) => {
+  const cache = await harness.caches.open(WEATHER_CACHE);
+  return cache.match(new Request(WEATHER_URL));
+};
+
+test('Wetter-API: erste Anfrage wird gecacht und offline geliefert', async () => {
+  const harness = createHarness({
+    responses: {
+      ...responsesFor(),
+      [WEATHER_URL]: weatherResponse('{"daily":{"time":["2026-12-29"]}}'),
+    },
+  });
+  await harness.runEvent('install');
+
+  const online = await harness.dispatchFetch(WEATHER_URL);
+  assert.equal(online.status, 200);
+  assert.equal(await online.text(), '{"daily":{"time":["2026-12-29"]}}');
+  assert.ok((await harness.cacheKeys(WEATHER_CACHE)).includes(WEATHER_URL), 'Wetter nicht gecacht');
+
+  harness.setOnline(false);
+  const offline = await harness.dispatchFetch(WEATHER_URL);
+  assert.equal(offline.status, 200);
+  assert.equal(await offline.text(), '{"daily":{"time":["2026-12-29"]}}');
+});
+
+test('Wetter-API: veralteter Cache wird offline noch geliefert', async () => {
+  const harness = createHarness({
+    responses: {
+      ...responsesFor(),
+      [WEATHER_URL]: weatherResponse('{"fresh":true}'),
+    },
+  });
+  await harness.runEvent('install');
+
+  await harness.dispatchFetch(WEATHER_URL);
+  await putWeatherCache(harness, '{"stale":true}', Date.now() - 4 * 60 * 60 * 1000);
+
+  harness.setOnline(false);
+  const offline = await harness.dispatchFetch(WEATHER_URL);
+
+  assert.equal(offline.status, 200);
+  assert.equal(await offline.text(), '{"stale":true}');
+});
+
+test('Wetter-API: frischer Cache wird sofort geliefert (SWR) und im Hintergrund aktualisiert', async () => {
+  let revalidations = 0;
+  const harness = createHarness({
+    responses: {
+      ...responsesFor(),
+      [WEATHER_URL]: () => {
+        revalidations += 1;
+        return weatherResponse('{"updated":true}');
+      },
+    },
+  });
+  await harness.runEvent('install');
+  await putWeatherCache(harness, '{"old":true}', Date.now());
+
+  const response = await harness.dispatchFetch(WEATHER_URL);
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), '{"old":true}', 'SWR sollte sofort den Stand liefern');
+
+  await new Promise((resolve) => setTimeout(resolve, 30));
+
+  assert.equal(revalidations, 1, 'Hintergrundaktualisierung fehlt');
+  const updated = await readWeatherCache(harness);
+  assert.equal(await updated.text(), '{"updated":true}');
+});
+
+test('Wetter-API: ohne Cache und offline lehnt ab', async () => {
+  const harness = createHarness({
+    responses: {
+      ...responsesFor(),
+      [WEATHER_URL]: weatherResponse('{"online":true}'),
+    },
+  });
+  await harness.runEvent('install');
+  harness.setOnline(false);
+
+  await assert.rejects(harness.dispatchFetch(WEATHER_URL));
+});
+
+test('Activate behält Wetter-Caches und räumt nur alte Versionen', async () => {
+  const harness = createHarness();
+  await harness.caches.open(WEATHER_CACHE);
+  await harness.caches.open(WEATHER_META_CACHE);
+  await harness.caches.open('silvester-weather-runtime-v1');
+
+  await harness.runEvent('activate');
+
+  const names = await harness.caches.keys();
+  assert.ok(names.includes(WEATHER_CACHE));
+  assert.ok(names.includes(WEATHER_META_CACHE));
+  assert.ok(!names.includes('silvester-weather-runtime-v1'), 'alte Wetter-Version wurde nicht gelöscht');
 });

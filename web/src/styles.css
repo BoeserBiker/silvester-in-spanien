@@ -378,6 +378,140 @@ svg {
   flex: 0 0 auto;
 }
 
+/* Wetter-Modul (Phase 2) */
+
+.weather {
+  margin-top: 1rem;
+}
+
+.weather__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.weather__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.weather__stand {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+.weather__source {
+  margin-left: 0.4rem;
+}
+
+.weather__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weather-day {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+}
+
+.weather-day--bad {
+  border-color: var(--error);
+  box-shadow: inset 4px 0 0 var(--error);
+}
+
+.weather-day__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.weather-day__date {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.weather-day--bad .weather-day__date {
+  color: var(--error);
+}
+
+.weather-day__condition {
+  margin: 0.45rem 0 0;
+}
+
+.weather-day__icon {
+  margin-right: 0.2rem;
+}
+
+.weather-day__temps {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+}
+
+.weather-day__temps strong {
+  font-size: 1.35rem;
+}
+
+.weather-day__facts {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+}
+
+.weather-day__fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.weather-day__fact-value {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.weather-day__warning {
+  margin: 0.5rem 0 0;
+  padding: 0.4rem 0.5rem;
+  color: var(--error);
+  border: 1px solid var(--error);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.weather-day__tip {
+  margin: 0.5rem 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+}
+
+.badge--bad {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.weather__note {
+  margin: 0.75rem 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+}
+
 :focus-visible {
   outline: 3px solid var(--accent-primary);
   outline-offset: 2px;

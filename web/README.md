@@ -54,6 +54,44 @@ npm run preview           # Vorschau des produktions-Builds
   `sensitive-data.json` nicht versioniert, `trip.enc.json` versioniert,
   keine Klartext-Buchungsdaten.
 
+## Wetter-Modul & Offline-Cache (Phase 2)
+
+- **Quelle:** Open-Meteo, schlüsselfrei, ohne API-Key. `src/weather/forecast.js`
+  baut `...?latitude=37.8358&longitude=-0.7891&daily=...&timezone=Europe/Madrid&forecast_days=16`
+  (16 Tage, weil 01.01.–04.01. mehr als 7 Tage vorausliegen) mit allen sieben
+  Pflichtfeldern. `forecast_days=7` würde ab 31.12. abbrechen.
+- **Cache:** IndexedDB (`silvester-weather`, Store `forecasts`, Key `forecast`) mit
+  `fetchedAt`/`expiresAt`, TTL 3 h. Fällt IndexedDB aus (Private Mode/Blockade),
+  wird ein In-Memory-Cache genutzt; der Service verhält sich dann im Lauf gleich.
+  `src/weather/cache.js`.
+- **Fallback:** `weatherFallback` aus `trip-data.json` (Temperatur/Condition) pro Tag,
+  wenn kein API-Tag vorliegt (z. B. Vergangenheit oder Lücke in der Antwort).
+  `src/weather/weather.js` (`buildFallbackDays`, `mergeWeatherDays`).
+- **Status:** `online` (Fetch + Cache-Schreib), `cached` (gültiger Cache),
+  `offline-cache` (Netzfehler, alter Cache, stale), `fallback` (nur weatherFallback),
+  `error` (keine Daten). Die UI zeigt „Stand: heute, 08:30 Uhr“ (Europe/Madrid) bzw.
+  „Fallback aus den Reisedaten“; fehlende Werte werden als „—“ angezeigt, nie als 0.
+- **Schlechtwetter:** Regenwahrscheinlichkeit ≥ 50 % oder Wind ≥ 30 km/h
+  (O9-Vorschlag; das Pflichtenheft beziffert die Windschwelle nicht) → Karte mit
+  Badge `Schlechtwetter`, Warnung und `data-bad-weather="true"`. Dazu ein
+  kompakter Kleidungstipp (`clothingTip`).
+- **Service Worker:** Open-Meteo-Antworten (nur `/v1/forecast`) werden im Laufzeit-Cache
+  gehalten (Stale-While-Revalidate, 3 h, Zeitstempel im separaten Meta-Cache), nicht
+  precached. Offline ist auch ein älterer Wetter-Cache möglich; die App-Ebene
+  (IndexedDB) bleibt für die 3-h-Frische maßgeblich.
+- **UI:** `src/main.js` mountet nach dem Unlock `src/weather/ui.js` in den Safe-Bereich
+  (Wetterkarte vor dem Footer). `renderWeatherDay(day)` ist für die Tageskarten der
+  Tagesplan-UI wiederverwendbar; `mountWeather(host, days, { service, store, fetchImpl })`
+  dient der Integration/Tests. Alle Texte werden über `textContent` gesetzt.
+- **Kein API-Key / Fehler:** Typisierte `WeatherError`
+  (`NETWORK`/`TIMEOUT`/`HTTP_STATUS`/`INVALID_RESPONSE`). Der Service wirft für
+  Netz-/Cache-Probleme nicht, sondern liefert einen Status; die UI zeigt einen
+  klaren Zustand. Fehler enthalten keine Geheimnisse (der Client hat keinen Key).
+- **Tests:** `tests/weather-forecast.test.js`, `weather-cache.test.js` (inkl. Fake-
+  IndexedDB), `weather-service.test.js`, `weather-ui.test.js` (jsdom) und die
+  Wetter-Fälle in `service-worker.test.js` (SWR/Offline/Activate). `npm test`:
+  76 Tests grün.
+
 ## Aufbau
 
 - `index.html` – Einstiegspunkt, Metadaten, Base-Path-Platzhalter `%BASE_URL%`.
@@ -61,6 +99,12 @@ npm run preview           # Vorschau des produktions-Builds
   Key-Gate-Integration und Service-Worker-Registrierung.
 - `src/key-gate.js` – Sperrbildschirm, Magic-Link, `history.replaceState`.
 - `src/safe-view.js` – Rendern der entschlüsselten Daten (`textContent` nur).
+- `src/weather/forecast.js` – key-freie Open-Meteo-URL, Fetch (Timeout/Abbruch),
+  Normalisierung der sieben Tagesfelder.
+- `src/weather/cache.js` – IndexedDB-Store (mit In-Memory-Fallback) und TTL-Konstante.
+- `src/weather/weather.js` – Service (online/cache/offline/fallback/error), Merge mit
+  `weatherFallback`, Schlechtwetter-Schwellen, Formate („Stand: …“).
+- `src/weather/ui.js` – Wetterleiste/Tageskarten (accessible, kein innerHTML).
 - `src/crypto/safe-crypto.js` – PBKDF2/AES-GCM und URL-Hash-Helfer
   (Browser/Node).
 - `scripts/encrypt-data.mjs` – CLI für die Verschlüsselung.

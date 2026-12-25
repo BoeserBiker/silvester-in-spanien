@@ -15,6 +15,14 @@ const RUNTIME_CACHE = 'silvester-runtime-v2';
 const NETWORK_TIMEOUT_MS = 3000;
 const BUILD_MANIFEST_URL = './asset-manifest.json';
 
+const WEATHER_API_ORIGIN = 'https://api.open-meteo.com';
+const WEATHER_PATH_PREFIX = '/v1/forecast';
+const WEATHER_CACHE = 'silvester-weather-runtime-v2';
+const WEATHER_META_CACHE = 'silvester-weather-meta-v2';
+const WEATHER_CACHE_TTL_MS = 3 * 60 * 60 * 1000;
+
+const KEEP_CACHE_NAMES = new Set([SHELL_CACHE, RUNTIME_CACHE, WEATHER_CACHE, WEATHER_META_CACHE]);
+
 const REQUIRED_PRECACHE_URLS = [
   './',
   './index.html',
@@ -48,6 +56,13 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Wetter-API: Laufzeit-Cache mit Stale-While-Revalidate (3 h), kein Precache.
+  if (url.origin === WEATHER_API_ORIGIN && url.pathname.startsWith(WEATHER_PATH_PREFIX)) {
+    event.respondWith(handleWeatherRequest(request));
+    return;
+  }
+
   const scope = new URL(self.registration.scope);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(scope.pathname)) return;
 
@@ -65,7 +80,7 @@ async function activate() {
   const keys = await caches.keys();
   await Promise.all(
     keys
-      .filter((name) => name.startsWith('silvester-') && name !== SHELL_CACHE && name !== RUNTIME_CACHE)
+      .filter((name) => name.startsWith('silvester-') && !KEEP_CACHE_NAMES.has(name))
       .map((name) => caches.delete(name)),
   );
   await self.clients.claim();
@@ -140,6 +155,66 @@ async function precacheBuildEntries(shell) {
   collect(entryKey);
 
   await precacheUrls(shell, [...assets].map((file) => `./${file}`), 'Build-Assets');
+}
+
+async function readWeatherMeta(metaCache, request) {
+  const response = await metaCache.match(request);
+  if (!response) return null;
+  try {
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+async function writeWeatherMeta(metaCache, request, cachedAt) {
+  const body = JSON.stringify({ cachedAt });
+  await metaCache.put(request, new Response(body, {
+    headers: { 'content-type': 'application/json' },
+  }));
+}
+
+async function revalidateWeather(request, cache, metaCache) {
+  try {
+    const response = await fetchWithTimeout(request);
+    if (response.ok) {
+      await cachePut(cache, request, response);
+      await writeWeatherMeta(metaCache, request, Date.now());
+    }
+  } catch (error) {
+    // Der Hintergrund-Refresh darf die laufende Antwort nicht verwerfen.
+    console.warn('Service Worker: Wetter-Hintergrundaktualisierung fehlgeschlagen.', error);
+  }
+}
+
+async function handleWeatherRequest(request) {
+  const cache = await caches.open(WEATHER_CACHE);
+  const metaCache = await caches.open(WEATHER_META_CACHE);
+  const cached = await cache.match(request);
+  const meta = cached ? await readWeatherMeta(metaCache, request) : null;
+  const cachedAt = meta?.cachedAt ?? null;
+  const isFresh = cached !== null
+    && cachedAt !== null
+    && Date.now() - cachedAt <= WEATHER_CACHE_TTL_MS;
+
+  if (isFresh) {
+    // Stale-while-revalidate: sofort antworten, im Hintergrund aktualisieren.
+    void revalidateWeather(request, cache, metaCache);
+    return cached;
+  }
+
+  try {
+    const response = await fetchWithTimeout(request);
+    if (response.ok) {
+      await cachePut(cache, request, response);
+      await writeWeatherMeta(metaCache, request, Date.now());
+    }
+    return response;
+  } catch (error) {
+    // Offline-Fallback: auch ein älterer Wetter-Cache ist besser als kein Wetter.
+    if (cached) return cached;
+    throw error;
+  }
 }
 
 async function handleRequest(request) {
