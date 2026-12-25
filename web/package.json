@@ -9,6 +9,7 @@
     "build": "vite build && node tests/build-check.mjs",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
+    "test:e2e:layout": "node tests/e2e/layout.mjs",
     "encrypt-data": "node scripts/encrypt-data.mjs",
     "guard:plaintext": "node tests/plaintext-guard.mjs",
     "verify": "npm run test && npm run guard:plaintext && npm run build"

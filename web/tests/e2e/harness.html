@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tagesplan E2E-Harness</title>
+  </head>
+  <body>
+    <script>
+      window.__tpError = null;
+      window.addEventListener('error', (event) => {
+        window.__tpError = String(event.error?.stack ?? event.message ?? 'Unbekannter Modulfehler');
+      });
+    </script>
+    <script type="module" src="./harness.js"></script>
+  </body>
+</html>

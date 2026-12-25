@@ -90,7 +90,41 @@ npm run preview           # Vorschau des produktions-Builds
 - **Tests:** `tests/weather-forecast.test.js`, `weather-cache.test.js` (inkl. Fake-
   IndexedDB), `weather-service.test.js`, `weather-ui.test.js` (jsdom) und die
   Wetter-Fälle in `service-worker.test.js` (SWR/Offline/Activate). `npm test`:
-  76 Tests grün.
+  98 Tests grün (76 Wetter + 15 Tagesplan + 7 Styles).
+
+## Tagesplan-UI & Alternativen (Phase 2)
+
+- **Daten:** 7 Tage × 3 Alternativen (21) aus `trip-data.json` (öffentlich, ohne
+  PNR/Buchung/Kontakte) via `src/tagesplan/days.js`. Liegt im entschlüsselten
+  Paket `days` vor, werden diese verwendet (`resolveDays`), sonst die öffentlichen
+  Tage. `sensitive-data.json` bleibt die Quelle für Safe-Daten und enthält keine
+  Tagespläne.
+- **UI:** `src/tagesplan/tagesplan.js` – Segmented Controls (Feldset + Legend) pro
+  Tag, 7-Tag-Navigation, Favorit (lokal), Reminder-Banner (Check-in/Bag-Drop/
+  Transfer), iOS-Hinweis (nicht Standalone), Checkliste (11 Punkte) + Fortschritt,
+  Notiz (IndexedDB), Taxi-Card (spanischer Text, Fokus-Falle, Esc/Overlay), Wetter-
+  leiste mit Schlechtwetter-Hervorhebung, Silvester-Fixpunkt mit als ungeprüft
+  markierter 21:00-Uhr (Entscheidung 3b).
+- **Schlechtwetter:** Schwellen aus dem Wetter-Modul (Regen ≥ 50 %, Wind ≥ 30 km/h,
+  Entscheidung 2a); jede der 21 Alternativen trägt eine konkrete Fallback-Alternative.
+- **Design-Entscheidungen:** 2a Schwellen, 3b Uhrzeit ungeprüft, 4a Warn-Tokens
+  (`--warn-text`/`--warn-soft`) für AA-Kontrast, 5a keine Karten-Links
+  (`MAP_LINKS_ENABLED = false` in `days.js`; mit Flag werden nur https-Ziele gerendert).
+- **Speicher:** `src/tagesplan/storage.js` – localStorage für UI-Präferenzen
+  (Tag/Option/Favorit/dismissed), IndexedDB für Checkliste/Notiz mit Memory-
+  Fallback (Private Mode). Der Tagesplan startet ohne Netzwerk (Wetter fallback).
+- **Tests:** `tests/tagesplan.test.js` (jsdom, 15 Tests: 21 Alternativen, Fallbacks,
+  Persistenz, Favorit, Checkliste/Notiz, Taxi, Reminder, iOS, Wetter, Silvester,
+  04.01, Maps-Flag, Tabs/Tastatur, Offline, entschlüsselte Tage) und
+  `tests/tagesplan-styles.test.js` (7 Tests: 44 px, Safe Areas, kein Overflow,
+  Breakpoints, Fokus, Warn-Tokens, Taxi-Kontrast).
+- **E2E-Layout:** `npm run test:e2e:layout` startet Vite-Dev + headless Chrome
+  (CDP) und prüft 375/430/1280: kein Horizontal-Overflow (Document/Body/Elemente),
+  Touch-Ziele ≥ 44 px (Checkbox-Ausnahme: Label-Zone), Segment-/Chip-Grid nicht
+  beschnitten, Taxi-Card voll im Viewport mit 56 px-Schließen. Harness:
+  `tests/e2e/harness.html` + `harness.js` (echt Daten/CSS, Key-Gate außen vor).
+- **Build:** `npm run build` inkl. Build-Check (keine Sourcemaps, keine Klartext-
+  Buchungsdaten). Insgesamt 98 Unit-Tests grün; E2E separat (Chrome nötig).
 
 ## Aufbau
 
@@ -105,6 +139,14 @@ npm run preview           # Vorschau des produktions-Builds
 - `src/weather/weather.js` – Service (online/cache/offline/fallback/error), Merge mit
   `weatherFallback`, Schlechtwetter-Schwellen, Formate („Stand: …“).
 - `src/weather/ui.js` – Wetterleiste/Tageskarten (accessible, kein innerHTML).
+- `src/tagesplan/tagesplan.js` – Tagesplan-UI (7×3, Steuerung, Checkliste, Notiz,
+  Reminder, iOS-Hinweis, Taxi-Card, Wetterleiste).
+- `src/tagesplan/days.js` – Datenladung (öffentlich/entschlüsselt), Formate,
+  `MAP_LINKS_ENABLED`.
+- `src/tagesplan/storage.js` – localStorage/IndexedDB/Memory-Stores.
+- `src/tagesplan/taxi-card.js` – Taxidialog (Fokus, Esc, Overlay).
+- `src/tagesplan/weather-strip.js` – kompakte Wetterzeile pro Tag.
+- `tests/e2e/layout.mjs` + `tests/e2e/harness.*` – E2E-Layout 375/430/1280.
 - `src/crypto/safe-crypto.js` – PBKDF2/AES-GCM und URL-Hash-Helfer
   (Browser/Node).
 - `scripts/encrypt-data.mjs` – CLI für die Verschlüsselung.
