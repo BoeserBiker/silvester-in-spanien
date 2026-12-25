@@ -69,7 +69,7 @@
 
 **Manuelle Geräteprüfung:** Offen. Der Worker kann keine echten iPhones bedienen. Die Checkliste ist in Abschnitt 6 aufgebaut; die frühere Abnahme `t_52841d0b` (25.12. 13:14, Desktop/iPhone 12 mini/iPhone 16 Plus) betraf den Stand **vor** den Tagesplan-/Wetter-Features. Eine frische Geräteprüfung für den aktuellen Build ist erforderlich (Review-Option 5a).
 
-**Anforderungsmatrix:** Abschnitt 4. Kernanforderungen sind überwiegend Pass; 3.2 ist nach Lauf 8 grün (95/95, 0/0) — die zwei frühen Fails waren Harness (D-02/D-14: Der Service Worker bediente die API außerhalb von `page.route`), und sind durch SW-Bypass/IDB-Seed geschlossen; D-18 ist erledigt (12a, kein Produkt-Change, Kaltstart-E2E grün); 3.4/5a ist nach Lauf 7 grün (keine Maps-Links; D-17 erledigt), `mapsUrl`/Koordinaten sind nach 3b/5a nicht implementiert (Open), 21:00/3b ist durch 4a als „nicht anzeigen“ umgesetzt (Lauf 6 `content-hour21` false), die manuellen Geräte-Checks sind offen. Keine Anforderung wird ohne Beleg als Pass geführt.
+**Anforderungsmatrix:** Abschnitt 4. Kernanforderungen sind überwiegend Pass; 3.2 ist nach Lauf 8 grün (95/95, 0/0) — die zwei frühen Fails waren Harness (D-02/D-14: Der Service Worker bediente die API außerhalb von `page.route`), und sind durch SW-Bypass/IDB-Seed geschlossen; D-18 ist erledigt (12a, kein Produkt-Change, Kaltstart-E2E grün); 3.4/5a ist nach Lauf 7 grün (keine Maps-Links; D-17 erledigt); die Kartenvorschau ist danach als interne OSM-Embed-Ansicht umgesetzt (t_0a0ba7f1, 26.12.) – weiterhin ohne externe Links (3b/5a), 21:00/3b ist durch 4a als „nicht anzeigen“ umgesetzt (Lauf 6 `content-hour21` false), die manuellen Geräte-Checks sind offen. Keine Anforderung wird ohne Beleg als Pass geführt.
 
 ---
 
@@ -135,7 +135,7 @@
 | Badge „≤ 3 km“ für Gehdistanzen | **Pass (Design/Code)** | Design-Review F-06: für alle 4 Verleihe und 6 Restaurants ergänzt. Der Smoke prüft keine Karten-Links und keine Badges; die Abgleich-Prüfung ist der Design-Review/Code, nicht der Smoke. |
 | Fahrradverleih mit Preis/WhatsApp | **Pass (Design/Code)** | Design-Review 3.4/Screen 08 (Mar Menor: Preis, WhatsApp); nicht im Smoke. |
 | Restaurants mit Öffnungs-Hinweisen 31.12./01.01. | **Pass (Design/Code)** | Design-Review 3.4: La Terracica offen, Venezuela ungeprüft, Angru geschlossen; nicht im Smoke. |
-| `mapsUrl`-Deep-Link und Koordinaten je POI | **Pass (5a/keine Links, Lauf 7) / Offen (mapsUrl)** | 3b/5a: Standard-Tagesplan ohne Karten-Links; Lauf 7 `content-no-map-links-late` PASS (`[]`), `layout-touch-targets-tagesplan` PASS. `mapsUrl`/Koordinaten bleiben nicht implementiert (Open). Der frühere `content-no-map-links` war ein false negative; die späte Prüfung ist jetzt grün. Design-Review F-07 offen; 11a umgesetzt (Commit 7d124b2). |
+| `mapsUrl`-Deep-Link und Koordinaten je POI | **Pass (5a/keine Links, Lauf 7) + interne OSM-Vorschau (t_0a0ba7f1, 26.12.; keine externen Links, Override `mapLinks:true`)** | 3b/5a: Standard-Tagesplan ohne Karten-Links; Lauf 7 `content-no-map-links-late` PASS (`[]`), `layout-touch-targets-tagesplan` PASS. `mapsUrl`/Koordinaten bleiben nicht implementiert (Open). Der frühere `content-no-map-links` war ein false negative; die späte Prüfung ist jetzt grün. Design-Review F-07 offen; 11a umgesetzt (Commit 7d124b2). |
 | Adressen nicht belegter Lokale | **Offen (Design)** | Design-Review: „Adresse ungeprüft“ für Casa el Huertano, Vista del Mar, El Rubio; nicht im Smoke. |
 
 ### 3.5 Checklisten & Notizen
@@ -179,7 +179,7 @@
 | D-03 | Testharness-Label | `gate-no-key-storage` labelt IndexedDB, scannt aber nur localStorage/sessionStorage (`scanAllStorageNoIDB`). | Smoke-Label/Lücke; Code-Check `web/key-gate.js` ohne Storage-API. | Label/Scan korrigieren; Key-Gate-Code-Check trägt die Aussage. Kein Produktfehler. |
 | D-04 | Offen (Design) | Notfallkontakte-Nummern nicht im Smoke/verifiziert; Design O-03. | Safe-View enthält „Notfall“ (5563 Zeichen), aber keine Nummernprüfung. | Nummern prüfen/füllen oder als nicht verfügbar dokumentieren. |
 | D-05 | Erledigt (4a) | 21:00 nicht im UI-Text; der Datensatz enthält `evening` 21:00 (3 Treffer); UI-Anzeige nicht ausgeführt. | `content-hour21` PASS (`21:00 im Text: false`, Lauf 6); Design F-03. | 4a umgesetzt (nicht anzeigen); 4b/4c nur falls die Anzeige später gewünscht ist. |
-| D-06 | Offen (Scope) / 5a erledigt (Lauf 7) | `mapsUrl`/Koordinaten nicht implementiert; der Tagesplan hat jetzt keine Standard-Maps-Links (D-17 erledigt). | `MAP_LINKS_ENABLED = false` gilt für POI-Daten und Standard-Badges; `content-no-map-links-late` PASS (Lauf 7, `[]`). | 3b/5a beibehalten; D-17-Fix/Entscheidung 11 erledigt (7d124b2); mapsUrl weiter Open. |
+| D-06 | 5a erledigt (Lauf 7) + Kartenvorschau umgesetzt (t_0a0ba7f1, 26.12.) | Interne OSM-Embed-Ansicht je Orte-Eintrag; keine Standard-Maps-Links (D-17 erledigt), Override `mapLinks:true` bleibt. | `MAP_LINKS_ENABLED = false` gilt für POI-Daten und Standard-Badges; `content-no-map-links-late` PASS (Lauf 7, `[]`). | 3b/5a beibehalten; D-17-Fix/Entscheidung 11 erledigt (7d124b2); mapsUrl weiter Open. |
 | D-07 | Offen (Gerät) | Safe Areas/Notch/Home-Indicator nur 0-px-Fallback; kein echtes iPhone. | Design F-15; Smoke `layout-*`-Overflow/Target nur headless. | 6a Gerätetest (mit 5a) oder 6b 0-px-Fallback mit Risiko akzeptieren. |
 | D-08 | Akzeptiert (7b) | 430-Bottom-Navigation statisch, nicht fixiert; ergonomische Daumenbedienung nicht geprüft. | Design F-14; Smoke `layout-iPhone 430-*` Breite/Targets grün. | 7b gewählt/akzeptiert; 7a/7c nur bei neuer Design-Anforderung. |
 | D-09 | Akzeptiert (9b) | Hover-Zustände für Desktop fehlen (F-16); niedrige Priorität. | Design F-16; Smoke prüft keine Hover. | 9b gewählt/akzeptiert; 9a/9c nur bei neuer Anforderung. |
@@ -234,7 +234,7 @@ Die Entscheidungen sind im Review-Format mit Kurzcodes; die Empfehlung ist mit �
 |---|---|---|---|
 | 1 | D-01 Min/Max-Labels | 1a Labels ergänzen; 1b Werte ohne Labels akzeptieren; 1c defer | ✅ 1a – umgesetzt/verifiziert: Lauf 6 `weather-temp-labels` PASS (Labels `Max 18 ° / Min 7 °`). |
 | 2 | D-02 Wetter-Mock/Harness | 2a Harness korrigieren; 2b mit Vorgänger-E2E schließen; 2c Live-Neustart | ✅ 2a – umgesetzt/verifiziert (Lauf 8): SW-Bypass/IDB-Seed, Mock auf 29.12–04.01, `weather-mock-active` ROUTE_HIT=1, `weather-bad-count` badCount=2, 95/95, 0/0. 2b/13b nicht gewählt. Kein Produktfehler. |
-| 3 | 3.4 `mapsUrl`/Koordinaten (5a) | 3a implementieren; 3b 5a beibehalten/3.4 als out of scope dokumentieren; 3c Anforderung klären | 3b gewählt/umgesetzt (Lauf 7): Standard ohne Maps-Links, D-17 erledigt; `mapsUrl`/Koordinaten weiter Open; Entscheidung 11/Follow-up coder erledigt (7d124b2). |
+| 3 | 3.4 `mapsUrl`/Koordinaten (5a) | 3a implementieren; 3b 5a beibehalten/3.4 als out of scope dokumentieren; 3c Anforderung klären | 3b gewählt/umgesetzt (Lauf 7): Standard ohne Maps-Links, D-17 erledigt; Kartenvorschau als interne OSM-Embed-Ansicht umgesetzt (t_0a0ba7f1, 26.12.), keine externen Links; Override `mapLinks:true` bleibt. |
 | 4 | 21:00/3b | 4a ungeprüft/nicht anzeigen; 4b 21:00 bestätigen/anzeigen; 4c Uhrzeit streichen | ✅ 4a – umgesetzt/verifiziert: Lauf 6 `content-hour21` PASS (`21:00 im Text: false`); Datensatz `evening` 21:00 (3 Treffer), UI nicht anzeigen. |
 | 5 | Manuelle Geräteprüfung | 5a Jörg/Hardware frische Checkliste; 5b frühere Abnahme + Risiko; 5c Release verschieben | ✅ 5a – gewählt; Checkliste Abschnitt 6 offen (Jörg/Hardware); keine echten Geräte durch Worker. |
 | 6 | Safe Areas/Notch | 6a mit 5a Gerätetest; 6b 0-px-Fallback mit Risiko akzeptieren; 6c Tests umsetzen | ✅ 6a – gewählt; mit 5a frischem Gerätetest offen (D-07); bisher 0-px-Fallback. |
@@ -251,6 +251,55 @@ Die Entscheidungen sind im Review-Format mit Kurzcodes; die Empfehlung ist mit �
 **Entscheidungen 14–17 (25.12., nach Lauf 7/8):** 14 – 12a ist **erledigt** (verifiziert, kein Produkt-Change; `t_bbf13522` geschlossen). 15b – jetzt umsetzbar: D-18 ist fertig und `7120cff` gepusht; der nächste Deploy sollte den aktuellen Stand (7120cff) verwenden. Der Arbeitsstand enthält nur diese Doku-Änderung (kein Commit); ein vorläufiger Deploy vor dem nächsten Feature wäre ein halbfertiger Arbeitsstand. 16a – iPhone-Checkliste nach dem Deploy auf dem neuen Stand. `t_d7bb4778` kann nach dem Deploy freigegeben werden; ein Deploy vorher wäre ein halbfertiger Arbeitsstand. 17 – 2a ist **erledigt** (Harness-Fix 2a, Lauf 8 95/95, 0/0; kein Produkt-Change; Karte t_82b2c870 mit dieser Aktualisierung geschlossen).
 
 **Deploy-Verifikation (25.12., nach 15b):** Push `7120cff` (`7d124b2..7120cff` main), CI-Run 51836533748 success, Live-URL https://boeserbiker.github.io/silvester-in-spanien/ 200, Bundle enthält die Max/Min-Labels und verweist auf `trip.enc.json`; servierte `trip.enc.json` 6.573 B (Envelope format/kdf/cipher/ciphertext), keine Klartext-Buchungsdaten, keine Sourcemaps im Build (0), `manifest.webmanifest` mit `start_url "./"`, Guard ok, Unit 98/98. Offen: Datenentschlüsselung/Offline/PWA im Headless-Check (`t_d7bb4778`) und die Gerätecheckliste (16a) bei Jörg.
+
+---
+
+## Kartenvorschau OSM (Karte t_0a0ba7f1, 26.12.2026)
+
+**Umsetzung.** `web/src/tagesplan/map-preview.js` rendert je Ort-Eintrag ein
+OSM-Embed-iframe (`www.openstreetmap.org/export/embed.html` mit BBox/Pin),
+Ladezustand, Fehler-/Timeout-Hinweis und online/offline-Umschaltung. Der
+Renderer setzt die Karte über dem Badge (Badges liegen im Slot-Body darunter);
+nicht-orte (Spaziergang, Spa, Transfer) bleiben kartefrei. Fehlen
+Koordinaten, ist das Netz weg oder antwortet die Karte nicht, zeigt es einen
+lesbaren Hinweis statt einer leeren/schwarzen Fläche.
+`trip-data.json` enthält jetzt Koordinaten für alle 26 Orte-Einträge (10
+eindeutige Orte), `mapApproximate` für Av. del Puerto 113 und Calle Las Palmas
+(badge „ungefähre Lage“) und `mapNote` für die beiden ungefahrenen Orte.
+La Terracica: Hausnummer 9 bestätigt, der Unsicherheits-Hinweis ist entfernt.
+
+**Entscheidungen 1a/2a/3 (Jörg, 26.12.).** 1a: Hotel-Koordinate in
+`meta.base` und alle Hotel-Pins auf 37.8259/-0.7763 (Calle Río Bidasoa 1)
+korrigiert. 2a: beide unsicheren Orte bekommen einen Pin und sind als
+„ungefähre Lage“ gekennzeichnet. 3: La Terracica-Hausnummer 9, kein
+Näherungs-Hinweis mehr.
+
+**3b/5a.** Standard ohne externe Karten-Links
+(`MAP_LINKS_ENABLED=false`), Override `mapLinks:true` bleibt für Tests/
+Freigaben. Der frühere Re-Enable aus `87d167d` wird für den Standard
+zurückgenommen, weil der Smoke-Check `content-no-map-links-late` (`[]`) und
+die Entscheidung 3b/5a kein externes Link-Ziel verlangen.
+
+**CSP / Service Worker.** `web/index.html` trägt eine meta-CSP
+`frame-src https://www.openstreetmap.org` (GitHub Pages kann keine
+Response-Header setzen); der Build-Check prüft sie. Der Service Worker bleibt
+unverändert: OSM ist cross-origin und wird weder vor- noch zur Laufzeit
+bedient/vorgecacht; der Offline-Fall wird von der Kartenkomponente abgedeckt.
+
+**Belege (26.12.).** `npm run verify`: 116/116 Unit, Build ok (14 Dateien,
+keine Sourcemaps/Klartext-Buchungsdaten), Guard ok (66 versionierte Dateien),
+Build-Check inkl. CSP. Layout-E2E (`tests/e2e/layout.mjs`): 375/430/1280 PASS,
+kein Overflow. Smoke (`s4vj-tools/smoke.mjs`): 95/95, 0 Fail,
+0 pageErrors/0 consoleErrors, inkl. `content-no-map-links-late` ([]).
+Einmal-E2E `s4vj-tools/map-check.mjs` gegen das fertige Build: 2/2 Maps
+ready, iframe-URL mit Marker `37.825900,-0.776300`, OSM-Inhalt lädt
+(“OpenStreetMap incrustado”), 31.12. Option 3: 2× „ungefähre Lage“, offline
+live/kalt: 0 iframes + 2 Offline-Hinweise, 0 page/console errors.
+
+**Status.** Lokal committet (Commit siehe Handoff), **nicht gepusht** –
+Push/Deploy erst nach ausdrücklicher Freigabe durch Jörg. Der uncommittete
+Layout-Fix `.tp__alerts { align-items: flex-start }` ist mit eingebunden.
+Offen: Push/Deploy nach Freigabe; Gerätecheck 16a weiter offen.
 
 ---
 

@@ -21,6 +21,7 @@ import {
 import { createLocalStorageStore, createPersistentStore, createPreferencesStore } from './storage.js';
 import { renderWeatherStrip } from './weather-strip.js';
 import { createTaxiCard } from './taxi-card.js';
+import { createMapPreview, isValidCoordinate } from './map-preview.js';
 import { buildFallbackDay, DEFAULT_BAD_WEATHER } from '../weather/weather.js';
 
 const SILVER_DATE = '2026-12-31';
@@ -115,13 +116,26 @@ function slotTime(slot) {
 }
 
 /**
+ * True, wenn der Slot einen Ort mit Karte/Verweis hat. Ohne Ort (Spaziergang,
+ * Spa, Transfer) bleibt der Slot kartefrei – kein Hinweis für jeden Block.
+ */
+function isPlaceSlot(slot) {
+  if (!slot) return false;
+  return isHttpsUrl(slot.mapsUrl) || isValidCoordinate(slot.lat, slot.lon);
+}
+
+function slotLabel(slot) {
+  return slot?.venue || slot?.activity || slot?.address || 'Ort';
+}
+
+/**
  * Baut einen Zeitblock (Vormittag/Nachmittag/Abend).
  *
  * @param {string} label
  * @param {object} slot
  * @param {{ evening?: boolean, links?: boolean }} [options]
  */
-function buildSlot(label, slot, { evening = false, links = false } = {}) {
+function buildSlot(label, slot, { evening = false, links = false, loadTimeoutMs = 10_000 } = {}) {
   const wrap = el('div', 'tp-slot');
   const body = el('div', 'tp-slot__body');
   body.append(el('p', 'tp-slot__label', label));
@@ -132,6 +146,17 @@ function buildSlot(label, slot, { evening = false, links = false } = {}) {
     if (slot?.note) body.append(el('p', 'tp-slot__note', slot.note));
   } else {
     body.append(el('p', 'tp-slot__activity', slot?.activity || '—'));
+  }
+
+  if (isPlaceSlot(slot)) {
+    body.append(createMapPreview({
+      lat: slot.lat,
+      lon: slot.lon,
+      label: slotLabel(slot),
+      note: slot.mapNote,
+      approximate: slot.mapApproximate === true,
+      loadTimeoutMs,
+    }));
   }
 
   wrap.append(slotTime(slot), body);
@@ -152,7 +177,7 @@ function buildSlot(label, slot, { evening = false, links = false } = {}) {
     badges.append(link);
   }
 
-  if (badges.childElementCount > 0) wrap.append(badges);
+  if (badges.childElementCount > 0) body.append(badges);
   return wrap;
 }
 
@@ -166,16 +191,16 @@ function buildBadWeather(fallback) {
   return box;
 }
 
-function buildOptionDetail(option, links = false) {
+function buildOptionDetail(option, links = false, loadTimeoutMs = 10_000) {
   const wrap = el('div', 'tp-option');
   const head = el('div', 'tp-option__head');
   head.append(el('h4', 'tp-option__title', option?.label || 'Option'));
   head.append(el('p', 'tp-option__summary', option?.summary || ''));
   wrap.append(head);
 
-  wrap.append(buildSlot('Vormittag', option?.morning, { links }));
-  wrap.append(buildSlot('Nachmittag', option?.afternoon, { links }));
-  wrap.append(buildSlot('Abend', option?.evening, { evening: true, links }));
+  wrap.append(buildSlot('Vormittag', option?.morning, { links, loadTimeoutMs }));
+  wrap.append(buildSlot('Nachmittag', option?.afternoon, { links, loadTimeoutMs }));
+  wrap.append(buildSlot('Abend', option?.evening, { evening: true, links, loadTimeoutMs }));
 
   if (option?.badWeatherFallback) wrap.append(buildBadWeather(option.badWeatherFallback));
   return wrap;
@@ -224,6 +249,7 @@ export function createTagesplan({
   dataStore = createPersistentStore(),
   thresholds = DEFAULT_BAD_WEATHER,
   mapLinks = MAP_LINKS_ENABLED,
+  mapLoadTimeoutMs = 10_000,
   showInstallHint,
   standalone,
 } = {}) {
@@ -416,7 +442,7 @@ export function createTagesplan({
     persistPreferences();
     for (const input of optionInputs) input.checked = input.value === option.id;
     updateFavoriteControls();
-    renderOptionDetail(option);
+    renderOptionDetail(option, mapLinks, mapLoadTimeoutMs);
   }
 
   function toggleFavorite() {
@@ -443,9 +469,17 @@ export function createTagesplan({
     });
   }
 
-  function renderOptionDetail(option) {
+  function disposeMapPreviews(container) {
+    if (!container) return;
+    for (const map of container.querySelectorAll('[data-map]')) {
+      if (typeof map.dispose === 'function') map.dispose();
+    }
+  }
+
+  function renderOptionDetail(option, links = false, loadTimeoutMs = 10_000) {
     if (!optionDetail) return;
-    optionDetail.replaceChildren(buildOptionDetail(option, mapLinks));
+    disposeMapPreviews(optionDetail);
+    optionDetail.replaceChildren(buildOptionDetail(option, links, loadTimeoutMs));
   }
 
   function renderPlan() {
@@ -455,6 +489,7 @@ export function createTagesplan({
     }
     activeOptionId = preferences.selectedOption[activeDate] ?? activeDay.options?.[0]?.id ?? null;
     activeOption = findOption(activeDay, activeOptionId) ?? activeDay.options?.[0] ?? null;
+    disposeMapPreviews(planPanel);
     planPanel.replaceChildren(buildDayCard(activeDay));
     updateWeather();
   }
@@ -523,7 +558,7 @@ export function createTagesplan({
 
     optionDetail = el('div', 'tp-option-detail');
     article.append(optionDetail);
-    renderOptionDetail(activeOption);
+    renderOptionDetail(activeOption, mapLinks, mapLoadTimeoutMs);
     updateFavoriteControls();
 
     return article;

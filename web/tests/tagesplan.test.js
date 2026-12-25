@@ -32,6 +32,10 @@ async function mount(env, options = {}) {
     configurable: true,
     value: options.standalone ? true : undefined,
   });
+  Object.defineProperty(dom.window.navigator, 'onLine', {
+    configurable: true,
+    get: () => options.online ?? true,
+  });
 
   const view = createTagesplan({
     days: options.days ?? DAYS,
@@ -41,6 +45,7 @@ async function mount(env, options = {}) {
     standalone: options.standalone ?? false,
     showInstallHint: options.showInstallHint ?? true,
     mapLinks: options.mapLinks ?? false,
+    mapLoadTimeoutMs: options.mapLoadTimeoutMs ?? 10_000,
   });
   document.querySelector('#app').append(view.element);
   await view.ready;
@@ -308,6 +313,136 @@ test('Tagesplan: Standard ohne Karten-Links (Entscheidung 3b/5a), aus per Overri
   }
 });
 
+test('Tagesplan: je Ort-Eintrag OSM-Kartenvorschau mit Pin über dem Badge', async () => {
+  const env = createEnv();
+  const view = await mount(env);
+
+  const slot = view.element.querySelector('.tp-slot');
+  const map = slot.querySelector('.tp-map');
+  const badges = slot.querySelector('.tp-badges');
+  assert.ok(map, 'Kartenvorschau fehlt am ersten Ort');
+  assert.ok(badges, 'Badge fehlt');
+  assert.ok(
+    map.compareDocumentPosition(badges) & window.Node.DOCUMENT_POSITION_FOLLOWING,
+    'Karte steht nicht über dem Badge',
+  );
+
+  const frame = map.querySelector('iframe');
+  assert.ok(frame, 'OSM-iframe fehlt');
+  assert.ok(frame.src.startsWith('https://www.openstreetmap.org/export/embed.html?'));
+  assert.ok(frame.src.includes('marker='), 'Marker fehlt in der Embed-URL');
+  assert.match(frame.title, /^OpenStreetMap-Karte: /);
+  assert.equal(frame.getAttribute('referrerpolicy'), 'no-referrer');
+  assert.equal(frame.getAttribute('loading'), 'eager');
+
+  // Standard (3b/5a): keine externen Karten-Links, trotzdem Kartenvorschau.
+  assert.equal(view.element.querySelectorAll('a[href*="maps.google"]').length, 0);
+
+  frame.dispatchEvent(new window.Event('load'));
+  assert.equal(map.querySelector('.tp-map__loading'), null, 'Ladezustand bleibt nach load');
+  assert.ok(map.classList.contains('tp-map--ready'));
+});
+
+test('Tagesplan: 26 Orte-Einträge – je Ort eine Kartenfläche mit genau einem Pin', async () => {
+  const env = createEnv();
+  const view = await mount(env, { mapLoadTimeoutMs: 1000 });
+
+  let placeSlots = 0;
+  let approximateSlots = 0;
+  for (let dayIndex = 0; dayIndex < DAYS.length; dayIndex += 1) {
+    selectDay(view, dayIndex);
+    for (let optionIndex = 0; optionIndex < DAYS[dayIndex].options.length; optionIndex += 1) {
+      selectOption(view, optionIndex);
+      const option = DAYS[dayIndex].options[optionIndex];
+      const slots = [option.morning, option.afternoon, option.evening].filter(Boolean);
+      const places = slots.filter((slot) => slot.mapsUrl);
+      placeSlots += places.length;
+
+      const maps = view.element.querySelectorAll('.tp-slot .tp-map');
+      assert.equal(maps.length, places.length, `${dayIndex}/${optionIndex}: Karte für jeden Ort`);
+      assert.equal(
+        view.element.querySelectorAll('.tp-slot .tp-map iframe').length,
+        places.length,
+        `${dayIndex}/${optionIndex}: genau ein Iframe pro Ort`,
+      );
+
+      for (const map of maps) {
+        const frame = map.querySelector('iframe');
+        assert.ok(frame, `${dayIndex}/${optionIndex}: iframe fehlt`);
+        assert.ok(frame.src.includes('marker='), `${dayIndex}/${optionIndex}: Marker fehlt`);
+        assert.ok(!map.querySelector('.tp-map__fallback'), `${dayIndex}/${optionIndex}: falscher Fallback`);
+        if (map.querySelector('.tp-map__approx')) approximateSlots += 1;
+      }
+    }
+  }
+  assert.equal(placeSlots, 26, '26 Orte-Einträge mit mapsUrl');
+  assert.equal(approximateSlots, 4, '4 unsichere Orte mit Kennzeichnung „ungefähre Lage“');
+
+  // Lade-Timer auflösen, damit der Testlauf nicht auf Timeouts wartet.
+  for (const frame of view.element.querySelectorAll('.tp-map iframe')) {
+    frame.dispatchEvent(new window.Event('load'));
+  }
+});
+
+test('Tagesplan: unsichere Orte tragen die Kennzeichnung „ungefähre Lage“', async () => {
+  const env = createEnv();
+  const view = await mount(env, { mapLoadTimeoutMs: 1000 });
+
+  // 31.12. Option 3: Wochenmarkt (Calle Las Palmas) + Reparación (Av. del Puerto 113)
+  selectDay(view, 2);
+  selectOption(view, 2);
+  const uncertainMaps = [...view.element.querySelectorAll('.tp-slot .tp-map')];
+  assert.equal(uncertainMaps.length, 2, 'Erwartet: Wochenmarkt + Reparación');
+  assert.ok(uncertainMaps.every((map) => map.querySelector('.tp-map__approx')), 'Unsicherheitskennzeichnung fehlt');
+
+  // 29.12. Option 1: Hotel + Casa el Huertano – keine Unsicherheitskennzeichnung
+  selectDay(view, 0);
+  selectOption(view, 0);
+  const calmMaps = [...view.element.querySelectorAll('.tp-slot .tp-map')];
+  assert.ok(calmMaps.length > 0, 'Kartenflächen fehlen');
+  assert.ok(calmMaps.every((map) => !map.querySelector('.tp-map__approx')), 'Falsche Unsicherheitskennzeichnung');
+
+  for (const frame of view.element.querySelectorAll('.tp-map iframe')) {
+    frame.dispatchEvent(new window.Event('load'));
+  }
+});
+
+test('Tagesplan: fehlende Koordinaten zeigen Hinweis statt leerer Karte', async () => {
+  const custom = [
+    {
+      date: '2027-02-01',
+      title: 'Testtag ohne Koordinaten',
+      options: [
+        {
+          id: 'custom-1',
+          label: 'Option A',
+          summary: 'Kurze Beschreibung',
+          morning: { activity: 'Restaurant ohne Koordinate', mapsUrl: 'https://maps.google.com/?q=Test' },
+          afternoon: { activity: 'Spaziergang' },
+          evening: { venue: 'Zu Hause' },
+          badWeatherFallback: { title: 'Hotel', note: 'Innen' },
+        },
+      ],
+    },
+  ];
+  const view = await mount(createEnv(), { days: custom, weatherDays: custom, mapLoadTimeoutMs: 1000 });
+
+  const maps = view.element.querySelectorAll('.tp-slot .tp-map');
+  assert.equal(maps.length, 1, 'Nur der Ort mit mapsUrl darf eine Kartenfläche haben');
+  assert.equal(maps[0].querySelector('iframe'), null, 'Trotzdem iframe vorhanden');
+  assert.match(maps[0].querySelector('.tp-map__fallback').textContent, /Koordinaten.*fehlen/);
+});
+
+test('Tagesplan: ohne Netz zeigt jede Karte den Offline-Hinweis statt iframe', async () => {
+  const view = await mount(createEnv(), { online: false });
+
+  const maps = view.element.querySelectorAll('.tp-map');
+  assert.ok(maps.length > 0, 'Kartenflächen fehlen');
+  assert.equal(view.element.querySelectorAll('.tp-map iframe').length, 0, 'iframe offline trotzdem vorhanden');
+  assert.ok(view.element.querySelectorAll('.tp-map__fallback').length > 0, 'Fallback fehlt');
+  assert.match(view.element.querySelector('.tp-map__fallback').textContent, /Offline/);
+});
+
 test('Tagesplan: Tabs per Klick und Pfeiltaste, Panels sind korrekt verknüpft', async () => {
   const env = createEnv();
   const view = await mount(env);
@@ -338,7 +473,7 @@ test('Tagesplan: Tabs per Klick und Pfeiltaste, Panels sind korrekt verknüpft',
 });
 
 test('Tagesplan: entschlüsselte Tage haben Vorrang, sonst die öffentlichen Daten', async () => {
-  assert.equal(MAP_LINKS_ENABLED, true, 'Standard ist laut Entscheidung 2b (25.12.2026) mit Karten-Links');
+  assert.equal(MAP_LINKS_ENABLED, false, 'Standard ist laut Entscheidung 3b/5a ohne Karten-Links (Override mapLinks:true bleibt)');
   assert.equal(countAlternatives(DAYS), 21);
   assert.equal(resolveDays(undefined), TRIP_DAYS);
   assert.equal(resolveDays([]), TRIP_DAYS);

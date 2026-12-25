@@ -65,6 +65,21 @@ test('Styles: Fokus-Ringe für Chips, Segmente, Tabs und Felder', async () => {
   assert.match(focus, /outline:\s*3px solid var\(--accent-primary\)/);
 });
 
+test('Styles: Kartenvorschau nutzt Theme-Tokens, 16:10 und volle Breite', () => {
+  assert.match(rule('.tp-map'), /min-width:\s*0/);
+  const viewport = rule('.tp-map__viewport');
+  assert.match(viewport, /aspect-ratio:\s*16\s*\/\s*10/);
+  assert.match(viewport, /background:\s*var\(--bg-canvas\)/);
+  assert.match(viewport, /border-radius:\s*12px/);
+  assert.match(rule('.tp-map iframe'), /position:\s*absolute/);
+  assert.match(rule('.tp-map iframe'), /width:\s*100%/);
+  assert.match(rule('.tp-map__fallback'), /background:\s*var\(--bg-surface\)/);
+  assert.match(rule('.tp-map__fallback'), /color:\s*var\(--ink-secondary\)/);
+  assert.match(rule('.tp-map__note'), /color:\s*var\(--ink-secondary\)/);
+  assert.match(rule('.tp-map__approx'), /background:\s*var\(--warn-soft\)/);
+  assert.match(rule('.tp-map__approx'), /color:\s*var\(--warn-text\)/);
+});
+
 test('Styles: Warn-Tokens in beiden Themen', async () => {
   const light = css.slice(css.indexOf(':root'), css.indexOf('@media (prefers-color-scheme: dark)'));
   const dark = css.slice(css.indexOf('@media (prefers-color-scheme: dark)'));

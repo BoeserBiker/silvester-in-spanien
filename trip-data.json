@@ -2,7 +2,7 @@
   "meta": {
     "title": "Alicante & San Pedro del Pinatar — Tagespläne 29.12.2026–04.01.2027",
     "source": "pflichtenheft-san-pedro-pwa-v1.6.md (V1.6, verifiziert 25.12.2026)",
-    "base": { "hotel": "Hotel Lodomar Spa & Talasoterapia", "hotelAddress": "Calle Río Bidasoa, 1, 30740 San Pedro del Pinatar", "lat": 37.8358, "lon": -0.7891 },
+    "base": { "hotel": "Hotel Lodomar Spa & Talasoterapia", "hotelAddress": "Calle Río Bidasoa, 1, 30740 San Pedro del Pinatar", "lat": 37.8259, "lon": -0.7763 },
     "notes": "Öffnungszeiten/Termine/Events gemäß Abschnitt 3.6 des Pflichtenhefts; nicht im Pflichtenheft belegte Details mit 'ungeprüft' markiert. Keine Buchungs-/PNR-Daten in dieser Datei."
   },
   "days": [
@@ -21,7 +21,7 @@
             "time": "10:50 – 14:00",
             "activity": "Ankunft ALC 10:50, Transfer zum Hotel Lodomar (~55 Min), Gepäckabgabe, Check-in ab 14:00",
             "walkDistanceKm": 0.3,
-            "mapsUrl": "https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar", "lat": 37.8259, "lon": -0.7763
           },
           "afternoon": {
             "time": "16:00 – 19:00",
@@ -34,7 +34,7 @@
             "address": "San Pedro del Pinatar (ca. 250 m vom Hotel)",
             "walkDistanceKm": 0.25,
             "note": "Kürzester Weg zum Abendessen; exakte Adresse im Pflichtenheft nicht angegeben (ungeprüft)",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+Casa+el+Huertano+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Casa+el+Huertano+San+Pedro+del+Pinatar", "lat": 37.8263, "lon": -0.7789
           },
           "badWeatherFallback": {
             "title": "Hotel & Thalasso-Spa Lodomar",
@@ -49,7 +49,7 @@
             "time": "10:50 – 14:00",
             "activity": "Ankunft ALC 10:50, Transfer zum Hotel (~55 Min), Check-in ab 14:00",
             "walkDistanceKm": 0.3,
-            "mapsUrl": "https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar", "lat": 37.8259, "lon": -0.7763
           },
           "afternoon": {
             "time": "15:30 – 17:00",
@@ -62,7 +62,7 @@
             "address": "Lo Pagán (ca. 900 m vom Hotel)",
             "walkDistanceKm": 0.9,
             "note": "Vorab oder danach Belén Viviente am Parkplatz Emilio Castelar (16:00–19:00, ca. 1,4 km von der Promenade); exakte Adresse/Vista del Mar ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Vista+del+Mar+Lo+Pagan"
+            "mapsUrl": "https://maps.google.com/?q=Vista+del+Mar+Lo+Pagan", "lat": 37.8203, "lon": -0.7768
           },
           "badWeatherFallback": {
             "title": "Abendessen um die Ecke (Casa el Huertano)",
@@ -77,7 +77,7 @@
             "time": "10:50 – 14:00",
             "activity": "Ankunft ALC 10:50, Transfer zum Hotel (~55 Min), Check-in ab 14:00",
             "walkDistanceKm": 0.3,
-            "mapsUrl": "https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar", "lat": 37.8259, "lon": -0.7763
           },
           "afternoon": {
             "time": "15:00 – 18:00",
@@ -90,7 +90,7 @@
             "address": "San Pedro del Pinatar (ca. 1,5 km vom Hotel)",
             "walkDistanceKm": 1.5,
             "note": "Auch 31.12./01.01. geöffnet (laut Pflichtenheft); exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar", "lat": 37.8146, "lon": -0.7857
           },
           "badWeatherFallback": {
             "title": "Spa & Zimmerabend",
@@ -115,7 +115,7 @@
             "activity": "Fahrradausleihe bei Tienda Bicicletas Mar Menor (Av. del Puerto 109, City-E-Bikes ca. 15–20 €) & flache Zwei-Meere-Runde (13,4 km, 11 hm) vorbei an Molino de Quintín bis Playa Punta de Algas",
             "walkDistanceKm": 0.9,
             "bikeDistanceKm": 13.4,
-            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar", "lat": 37.8211, "lon": -0.7761
           },
           "afternoon": {
             "time": "15:30 – 18:00",
@@ -128,7 +128,7 @@
             "address": "Calle Víctor Pradera 7, San Pedro del Pinatar",
             "walkDistanceKm": 2.0,
             "note": "Moderne mediterrane Küche (Reservierung empfohlen); am 01.01. geschlossen (laut Pflichtenheft)",
-            "mapsUrl": "https://maps.google.com/?q=Angru+Restaurante+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Angru+Restaurante+San+Pedro+del+Pinatar", "lat": 37.8363, "lon": -0.7922
           },
           "badWeatherFallback": {
             "title": "Thalasso-Spa & Einkaufszentrum Dos Mares",
@@ -155,7 +155,7 @@
             "address": "San Pedro del Pinatar (ca. 1,7 km vom Hotel)",
             "walkDistanceKm": 1.7,
             "note": "Tapas/Raum mit Aussicht; exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+El+Rubio+360+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+El+Rubio+360+San+Pedro+del+Pinatar", "lat": 37.8141, "lon": -0.7843
           },
           "badWeatherFallback": {
             "title": "CC Dos Mares & Freunde",
@@ -182,7 +182,7 @@
             "address": "San Pedro del Pinatar (ca. 1,6 km vom Hotel)",
             "walkDistanceKm": 1.6,
             "note": "Exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+Venezuela+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Venezuela+San+Pedro+del+Pinatar", "lat": 37.8183, "lon": -0.7859
           },
           "badWeatherFallback": {
             "title": "Spa den ganzen Tag",
@@ -206,7 +206,7 @@
             "time": "08:00 – 12:00",
             "activity": "Wochenmarkt Lo Pagán (Calle Las Palmas, ca. 1,4 km): frisches Obst, Käse, Oliven & 12 Uvas de la suerte kaufen; ab 12:00 Nochevieja Infantil auf der Plaza de la Constitución (Musik, Cotillón, Süßigkeiten)",
             "walkDistanceKm": 1.4,
-            "mapsUrl": "https://maps.google.com/?q=Calle+Las+Palmas+Lo+Pagan"
+            "mapsUrl": "https://maps.google.com/?q=Calle+Las+Palmas+Lo+Pagan", "lat": 37.823, "lon": -0.7899, "mapNote": "Koordinate ist die Straßenmitte von Calle Las Palmas; der exakte Marktstandort ist nicht verifiziert.", "mapApproximate": true
           },
           "afternoon": {
             "time": "14:00 – 17:00",
@@ -234,7 +234,7 @@
             "time": "08:00 – 12:00",
             "activity": "Wochenmarkt Lo Pagán besuchen, 12 Uvas de la suerte besorgen; anschließend Nochevieja Infantil (ab 12:00, Plaza de la Constitución)",
             "walkDistanceKm": 1.4,
-            "mapsUrl": "https://maps.google.com/?q=Calle+Las+Palmas+Lo+Pagan"
+            "mapsUrl": "https://maps.google.com/?q=Calle+Las+Palmas+Lo+Pagan", "lat": 37.823, "lon": -0.7899, "mapNote": "Koordinate ist die Straßenmitte von Calle Las Palmas; der exakte Marktstandort ist nicht verifiziert.", "mapApproximate": true
           },
           "afternoon": {
             "time": "13:30 – 16:30",
@@ -262,14 +262,14 @@
             "time": "08:00 – 12:00",
             "activity": "Wochenmarkt Lo Pagán (08:00–14:00) & 12 Uvas de la suerte kaufen; Nochevieja Infantil ab 12:00 auf der Plaza de la Constitución",
             "walkDistanceKm": 1.4,
-            "mapsUrl": "https://maps.google.com/?q=Calle+Las+Palmas+Lo+Pagan"
+            "mapsUrl": "https://maps.google.com/?q=Calle+Las+Palmas+Lo+Pagan", "lat": 37.823, "lon": -0.7899, "mapNote": "Koordinate ist die Straßenmitte von Calle Las Palmas; der exakte Marktstandort ist nicht verifiziert.", "mapApproximate": true
           },
           "afternoon": {
             "time": "15:00 – 17:00",
             "activity": "Kurze flache Fahrradrunde entlang der Salinas (z. B. ab Reparación y Alquiler de Bicicletas, Av. del Puerto 113, ca. 850 m)",
             "walkDistanceKm": 0.85,
             "bikeDistanceKm": 8.0,
-            "mapsUrl": "https://maps.google.com/?q=Reparacion+y+Alquiler+de+Bicicletas+Avenida+del+Puerto+113+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Reparacion+y+Alquiler+de+Bicicletas+Avenida+del+Puerto+113+San+Pedro+del+Pinatar", "lat": 37.8211, "lon": -0.7761, "mapNote": "Kein eigener POI verifiziert; Koordinate entspricht der Tienda Bicicletas Mar Menor (Av. del Puerto 109), dito Betrieb.", "mapApproximate": true
           },
           "evening": {
             "time": "21:00",
@@ -313,7 +313,7 @@
             "address": "San Pedro del Pinatar (ca. 1,5 km vom Hotel)",
             "walkDistanceKm": 1.5,
             "note": "Am 01.01. geöffnet (laut Pflichtenheft); exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar", "lat": 37.8146, "lon": -0.7857
           },
           "badWeatherFallback": {
             "title": "Spa & Zimmerruhe",
@@ -340,7 +340,7 @@
             "address": "San Pedro del Pinatar (ca. 1,5 km vom Hotel)",
             "walkDistanceKm": 1.5,
             "note": "Am 01.01. geöffnet (laut Pflichtenheft); auf geschlossene Lokale geprüft — Angru ist geschlossen",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar", "lat": 37.8146, "lon": -0.7857
           },
           "badWeatherFallback": {
             "title": "Freunde & Spa",
@@ -356,7 +356,7 @@
             "activity": "Fahrradausleihe bei Tienda Bicicletas Mar Menor (Av. del Puerto 109, ca. 900 m) & kurze flache Runde entlang Mar Menor/ Salinen (~8 km)",
             "walkDistanceKm": 0.9,
             "bikeDistanceKm": 8.0,
-            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar", "lat": 37.8211, "lon": -0.7761
           },
           "afternoon": {
             "time": "15:00 – 18:00",
@@ -369,7 +369,7 @@
             "address": "San Pedro del Pinatar (ca. 1,6 km vom Hotel)",
             "walkDistanceKm": 1.6,
             "note": "Neujahrs-Öffnung UNGEPRÜFT — bei geschlossen auf La Terracica (geöffnet) ausweichen",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+Venezuela+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Venezuela+San+Pedro+del+Pinatar", "lat": 37.8183, "lon": -0.7859
           },
           "badWeatherFallback": {
             "title": "Spa ganztags",
@@ -394,7 +394,7 @@
             "activity": "Fahrradausleihe bei Tienda Bicicletas Mar Menor (ca. 900 m) & Zwei-Meere-Runde (13,4 km, 11 hm) oder kürzere Salinas-Runde",
             "walkDistanceKm": 0.9,
             "bikeDistanceKm": 13.4,
-            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar", "lat": 37.8211, "lon": -0.7761
           },
           "afternoon": {
             "time": "16:00 – 18:00",
@@ -407,7 +407,7 @@
             "address": "San Pedro del Pinatar (ca. 1,7 km vom Hotel)",
             "walkDistanceKm": 1.7,
             "note": "Exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+El+Rubio+360+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+El+Rubio+360+San+Pedro+del+Pinatar", "lat": 37.8141, "lon": -0.7843
           },
           "badWeatherFallback": {
             "title": "Spa & Roscón zum Mitnehmen",
@@ -434,7 +434,7 @@
             "address": "Lo Pagán (ca. 900 m vom Hotel)",
             "walkDistanceKm": 0.9,
             "note": "Exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Vista+del+Mar+Lo+Pagan"
+            "mapsUrl": "https://maps.google.com/?q=Vista+del+Mar+Lo+Pagan", "lat": 37.8203, "lon": -0.7768
           },
           "badWeatherFallback": {
             "title": "CC Dos Mares & Roscón zum Mitnehmen",
@@ -461,7 +461,7 @@
             "address": "San Pedro del Pinatar (ca. 1,6 km vom Hotel)",
             "walkDistanceKm": 1.6,
             "note": "Exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+Venezuela+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Venezuela+San+Pedro+del+Pinatar", "lat": 37.8183, "lon": -0.7859
           },
           "badWeatherFallback": {
             "title": "Spa & Freunde",
@@ -491,7 +491,7 @@
             "activity": "Kurze flache Radrunde entlang Mar Menor/Salinas (Verleih z. B. Tienda Bicicletas Mar Menor, ca. 900 m) oder Sauna/Spa",
             "walkDistanceKm": 0.9,
             "bikeDistanceKm": 8.0,
-            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Tienda+Bicicletas+Mar+Menor+Avenida+del+Puerto+109+San+Pedro+del+Pinatar", "lat": 37.8211, "lon": -0.7761
           },
           "evening": {
             "time": "19:30",
@@ -499,7 +499,7 @@
             "address": "San Pedro del Pinatar (ca. 250 m vom Hotel)",
             "walkDistanceKm": 0.25,
             "note": "Vor der frühen Abreise am 04.01. gemütlich & nah; exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+Casa+el+Huertano+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+Casa+el+Huertano+San+Pedro+del+Pinatar", "lat": 37.8263, "lon": -0.7789
           },
           "badWeatherFallback": {
             "title": "Spa & CC Dos Mares",
@@ -526,7 +526,7 @@
             "address": "San Pedro del Pinatar (ca. 1,5 km vom Hotel)",
             "walkDistanceKm": 1.5,
             "note": "Exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Terracica+San+Pedro+del+Pinatar", "lat": 37.8146, "lon": -0.7857
           },
           "badWeatherFallback": {
             "title": "Spa & Freunde",
@@ -553,7 +553,7 @@
             "address": "San Pedro del Pinatar (ca. 1,7 km vom Hotel)",
             "walkDistanceKm": 1.7,
             "note": "Exakte Adresse ungeprüft",
-            "mapsUrl": "https://maps.google.com/?q=Restaurante+El+Rubio+360+San+Pedro+del+Pinatar"
+            "mapsUrl": "https://maps.google.com/?q=Restaurante+El+Rubio+360+San+Pedro+del+Pinatar", "lat": 37.8141, "lon": -0.7843
           },
           "badWeatherFallback": {
             "title": "Spa & Zimmerruhe",

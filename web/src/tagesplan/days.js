@@ -20,12 +20,12 @@ export const TRIP_META = tripData?.meta ?? {};
 export { DEFAULT_BAD_WEATHER as DEFAULT_THRESHOLDS } from '../weather/weather.js';
 
 /**
- * Karten-Links (F-07): Entscheidung 2b (Jörg, 25.12.2026) schaltet die
- * externen „Karte öffnen“-Links wieder ein (zuvor 3b/5a: aus). Der Renderer
- * prüft zusätzlich, dass das Ziel ein https-URL ist. Der Override
- * (`mapLinks`) bleibt für Tests verfügbar.
+ * Externe Karten-Links (F-07): Standard aus (Entscheidung 3b/5a: 5a beibehalten,
+ * interne OSM-Kartenvorschau statt externem Link). Der Renderer prüft zusätzlich,
+ * dass das Ziel ein https-URL ist. Der Override (`mapLinks`) bleibt für Tests
+ * und Freigaben verfügbar.
  */
-export const MAP_LINKS_ENABLED = true;
+export const MAP_LINKS_ENABLED = false;
 
 /** Formatierung einer Distanz im Deutschen (Komma, eine Nachkommastelle). */
 export function formatKm(kilometres) {

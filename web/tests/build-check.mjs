@@ -92,6 +92,11 @@ try {
   check((manifest.icons ?? []).some((icon) => icon.purpose === 'maskable'), 'Manifest braucht mindestens ein maskable-Icon.');
 
   const html = await readFile(path.join(distDirectory, 'index.html'), 'utf8');
+  check(
+    html.includes('http-equiv="Content-Security-Policy"')
+      && html.includes('frame-src https://www.openstreetmap.org'),
+    'dist/index.html fehlt die CSP für den OSM-Embed (frame-src https://www.openstreetmap.org).',
+  );
   for (const match of html.matchAll(/(?:src|href)="([^"]*)"/g)) {
     const value = match[1];
     if (!value || value.startsWith('#') || value.startsWith('data:') || value.startsWith('mailto:')) continue;
