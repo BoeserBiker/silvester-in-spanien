@@ -292,16 +292,16 @@ test('Tagesplan: Rückflugtag ohne Abendprogramm und ohne Uhrzeit', async () => 
   assert.ok(slots[2].textContent.includes('Kein Abendprogramm'));
 });
 
-test('Tagesplan: Standard ohne Karten-Links (F-07/5a), mit Flag aktiviert', async () => {
+test('Tagesplan: Standard ohne Karten-Links (Entscheidung 3b/5a), aus per Override', async () => {
   const env = createEnv();
   const off = await mount(env);
-  assert.equal(off.element.querySelectorAll('a[href*="maps.google"]').length, 0);
+  assert.equal(off.element.querySelectorAll('a[href*="maps.google"]').length, 0, 'Standard (Entscheidung 3b/5a) hat keine Karten-Links');
 
   const on = await mount(env, { mapLinks: true });
   selectDay(on, 1);
   selectOption(on, 0);
   const links = on.element.querySelectorAll('a[href*="maps.google"]');
-  assert.ok(links.length > 0, 'Karten-Links werden nicht gerendert');
+  assert.ok(links.length > 0, 'Override true rendert Karten-Links');
   for (const link of links) {
     assert.equal(link.getAttribute('target'), '_blank');
     assert.equal(link.getAttribute('rel'), 'noopener noreferrer');
@@ -338,7 +338,7 @@ test('Tagesplan: Tabs per Klick und Pfeiltaste, Panels sind korrekt verknüpft',
 });
 
 test('Tagesplan: entschlüsselte Tage haben Vorrang, sonst die öffentlichen Daten', async () => {
-  assert.equal(MAP_LINKS_ENABLED, false, 'Standard ist laut Entscheidung 5a ohne Karten-Links');
+  assert.equal(MAP_LINKS_ENABLED, false, 'Standard ist laut Entscheidung 3b/5a ohne Karten-Links');
   assert.equal(countAlternatives(DAYS), 21);
   assert.equal(resolveDays(undefined), TRIP_DAYS);
   assert.equal(resolveDays([]), TRIP_DAYS);

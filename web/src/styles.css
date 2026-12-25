@@ -1060,6 +1060,9 @@ svg {
   border-color: currentColor;
   background: var(--accent-primary-soft);
   text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .tp-badweather {

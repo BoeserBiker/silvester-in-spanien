@@ -21,9 +21,10 @@ export { DEFAULT_BAD_WEATHER as DEFAULT_THRESHOLDS } from '../weather/weather.js
 
 /**
  * Karten-Links (F-07): Die Koordinaten der Lokale sind nicht verifiziert.
- * Entscheidung 5a lautet „keine Links bis Verifikation“; ist später 5b/5c
- * freigegeben, hier auf true stellen – die Renderer prüfen zusätzlich, dass
- * das Ziel ein https-URL ist.
+ * Entscheidung 3b/5a lautet „keine Karten-Links“; der Standard ist daher
+ * false. Ist später 5b/5c freigegeben, hier auf true stellen – der Renderer
+ * prüft zusätzlich, dass das Ziel ein https-URL ist. Der Override
+ * (`mapLinks`) bleibt für Tests/Freigaben verfügbar, gilt aber nicht als Standard.
  */
 export const MAP_LINKS_ENABLED = false;
 
