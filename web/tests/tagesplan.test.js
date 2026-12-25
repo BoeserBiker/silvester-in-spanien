@@ -338,7 +338,7 @@ test('Tagesplan: Tabs per Klick und Pfeiltaste, Panels sind korrekt verknüpft',
 });
 
 test('Tagesplan: entschlüsselte Tage haben Vorrang, sonst die öffentlichen Daten', async () => {
-  assert.equal(MAP_LINKS_ENABLED, false, 'Standard ist laut Entscheidung 3b/5a ohne Karten-Links');
+  assert.equal(MAP_LINKS_ENABLED, true, 'Standard ist laut Entscheidung 2b (25.12.2026) mit Karten-Links');
   assert.equal(countAlternatives(DAYS), 21);
   assert.equal(resolveDays(undefined), TRIP_DAYS);
   assert.equal(resolveDays([]), TRIP_DAYS);
