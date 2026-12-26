@@ -313,7 +313,7 @@ test('Tagesplan: Standard ohne Karten-Links (Entscheidung 3b/5a), aus per Overri
   }
 });
 
-test('Tagesplan: je Ort-Eintrag OSM-Kartenvorschau im Zeitblock links neben der Beschreibung', async () => {
+test('Tagesplan: je Ort-Eintrag OSM-Kartenvorschau am Ende der Beschreibung', async () => {
   const env = createEnv();
   const view = await mount(env);
 
@@ -321,9 +321,12 @@ test('Tagesplan: je Ort-Eintrag OSM-Kartenvorschau im Zeitblock links neben der 
 
   const slot = view.element.querySelector('.tp-slot');
   assert.ok(slot, 'Zeitblock fehlt');
-  const map = slot.querySelector(':scope > .tp-map');
-  assert.ok(map, 'Kartenvorschau fehlt im Zeitblock des ersten Ortes');
-  assert.ok(slot.querySelector(':scope > .tp-slot__body'), 'Beschreibung fehlt im Zeitblock');
+  const body = slot.querySelector(':scope > .tp-slot__body');
+  assert.ok(body, 'Beschreibung fehlt im Zeitblock');
+  const map = body.querySelector(':scope > .tp-map');
+  assert.ok(map, 'Kartenvorschau fehlt am Ende der Beschreibung');
+  assert.equal(slot.querySelector(':scope > .tp-map'), null, 'Karte steht direkt im Zeitblock');
+  assert.equal(body.lastElementChild, map, 'Karte ist nicht das letzte Element der Beschreibung');
   assert.equal(view.element.querySelectorAll('.tp__sidebar .tp-map').length, 0, 'Karte steht in der Seitenleiste');
 
   const frame = map.querySelector('iframe');
@@ -375,6 +378,8 @@ test('Tagesplan: 26 Orte-Einträge – je Ort eine Kartenfläche mit genau einem
         assert.ok(frame, `${dayIndex}/${optionIndex}: iframe fehlt`);
         assert.ok(frame.src.includes('marker='), `${dayIndex}/${optionIndex}: Marker fehlt`);
         assert.ok(!map.querySelector('.tp-map__fallback'), `${dayIndex}/${optionIndex}: falscher Fallback`);
+        assert.equal(map.parentElement?.classList.contains('tp-slot__body'), true, `${dayIndex}/${optionIndex}: Karte nicht in der Beschreibung`);
+        assert.equal(map.parentElement?.lastElementChild, map, `${dayIndex}/${optionIndex}: Karte nicht am Ende der Beschreibung`);
         if (map.querySelector('.tp-map__approx')) approximateSlots += 1;
       }
     }
@@ -388,7 +393,7 @@ test('Tagesplan: 26 Orte-Einträge – je Ort eine Kartenfläche mit genau einem
   }
 });
 
-test('Tagesplan: 31.12. Vormittag trägt die Karte unter der Zeitangabe im Zeitblock', async () => {
+test('Tagesplan: 31.12. Vormittag trägt die Karte am Ende der Beschreibung', async () => {
   const env = createEnv();
   const view = await mount(env, { mapLoadTimeoutMs: 1000 });
 
@@ -400,13 +405,16 @@ test('Tagesplan: 31.12. Vormittag trägt die Karte unter der Zeitangabe im Zeitb
     (el) => el.querySelector(':scope > .tp-slot__time')?.textContent === '08:00 – 12:00',
   );
   assert.ok(slot, 'Zeitblock "08:00 – 12:00" fehlt');
+  assert.equal(slot.classList.contains('tp-slot--map'), false, 'Zeitblock hat noch den alten Kartenzustand');
 
-  assert.ok(slot.classList.contains('tp-slot--map'), 'Zeitblock ist nicht als Kartenzustand markiert');
-  assert.equal(slot.querySelectorAll(':scope > .tp-map').length, 1, 'Genau eine Karte im Zeitblock');
-  assert.ok(slot.querySelector(':scope > .tp-slot__body'), 'Beschreibung fehlt im Zeitblock');
+  const body = slot.querySelector(':scope > .tp-slot__body');
+  assert.ok(body, 'Beschreibung fehlt im Zeitblock');
+  assert.equal(slot.querySelector(':scope > .tp-map'), null, 'Karte steht direkt im Zeitblock');
+  const map = body.querySelector(':scope > .tp-map');
+  assert.ok(map, 'Karte fehlt am Ende der Beschreibung');
+  assert.equal(body.lastElementChild, map, 'Karte ist nicht das letzte Element der Beschreibung');
   assert.equal(slot.querySelectorAll('.tp__map-panel').length, 0, 'Karte steht wieder in der Seitenleiste');
 
-  const map = slot.querySelector(':scope > .tp-map');
   assert.ok(map.querySelector('iframe'), 'OSM-iframe fehlt');
   assert.match(map.querySelector('.tp-map__approx')?.textContent ?? '', /ungefähre Lage/i, 'Unsicherheit fehlt');
 

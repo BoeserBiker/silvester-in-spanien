@@ -148,22 +148,6 @@ function buildSlot(label, slot, { evening = false, links = false, loadTimeoutMs 
     body.append(el('p', 'tp-slot__activity', slot?.activity || '—'));
   }
 
-  wrap.append(slotTime(slot), body);
-
-  if (isPlaceSlot(slot)) {
-    wrap.classList.add('tp-slot--map');
-    wrap.append(
-      createMapPreview({
-        lat: slot.lat,
-        lon: slot.lon,
-        label: slotLabel(slot),
-        note: slot.mapNote,
-        approximate: slot.mapApproximate === true,
-        loadTimeoutMs,
-      }),
-    );
-  }
-
   const badges = el('div', 'tp-badges');
   const walk = walkBadge(slot?.walkDistanceKm);
   if (walk) badges.append(walk);
@@ -181,6 +165,21 @@ function buildSlot(label, slot, { evening = false, links = false, loadTimeoutMs 
   }
 
   if (badges.childElementCount > 0) body.append(badges);
+
+  if (isPlaceSlot(slot)) {
+    body.append(
+      createMapPreview({
+        lat: slot.lat,
+        lon: slot.lon,
+        label: slotLabel(slot),
+        note: slot.mapNote,
+        approximate: slot.mapApproximate === true,
+        loadTimeoutMs,
+      }),
+    );
+  }
+
+  wrap.append(slotTime(slot), body);
   return wrap;
 }
 

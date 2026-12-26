@@ -1009,39 +1009,12 @@ svg {
 }
 
 .tp-slot__time {
-  grid-column: 1;
   font-weight: 600;
   font-size: 0.9rem;
 }
 
 .tp-slot__body {
-  grid-column: 1;
   min-width: 0;
-}
-
-/* Kartenvorschau steht im Zeitblock: Karte links neben der Beschreibung,
-   unter der Zeitangabe. */
-.tp-slot--map {
-  grid-template-columns: 9rem minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-items: start;
-}
-
-.tp-slot--map .tp-slot__time {
-  grid-column: 1 / -1;
-  grid-row: 1;
-}
-
-.tp-slot--map .tp-slot__body {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.tp-slot--map .tp-map {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: start;
-  margin-top: 0;
 }
 
 .tp-slot__label {

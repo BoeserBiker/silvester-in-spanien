@@ -98,7 +98,7 @@ const MEASURE = `(() => {
   }));
 
   const mapSlots = [...document.querySelectorAll('.tp-slot:has(.tp-map)')].map((slot) => {
-    const map = slot.querySelector(':scope > .tp-map');
+    const map = slot.querySelector(':scope > .tp-slot__body > .tp-map');
     const time = slot.querySelector(':scope > .tp-slot__time');
     const body = slot.querySelector(':scope > .tp-slot__body');
     if (!map || !time || !body) return null;
@@ -113,7 +113,9 @@ const MEASURE = `(() => {
       mapHeight: Math.round(m.height),
       timeBottom: Math.round(t.bottom),
       bodyLeft: Math.round(b.left),
-      mapLeftOfBody: m.left < b.left - 1,
+      bodyRight: Math.round(b.right),
+      mapFullWidth: Math.abs(m.left - b.left) <= 1 && Math.abs(m.right - b.right) <= 1,
+      mapLastChild: body.lastElementChild === map,
       mapBelowTime: m.top >= t.bottom - 8,
       inDay: !!map.closest('.tp-day'),
       inMain: !!map.closest('.tp__main'),
@@ -251,7 +253,7 @@ const main = async () => {
 
       const mapSlotsOk =
         data.mapSlots.length > 0
-        && data.mapSlots.every((slot) => slot.mapLeftOfBody && slot.mapBelowTime && slot.inDay && slot.inMain && !slot.sidebar);
+        && data.mapSlots.every((slot) => slot.mapFullWidth && slot.mapLastChild && slot.mapBelowTime && slot.inDay && slot.inMain && !slot.sidebar);
 
       const result = {
         width,
@@ -276,7 +278,7 @@ const main = async () => {
       };
       results.push(result);
 
-      // 31.12. Vormittag: Karte unter der Zeitangabe und links neben der Beschreibung
+      // 31.12. Vormittag: Karte am Ende der Beschreibung, volle Breite
       await cdp.send('Runtime.evaluate', {
         expression: `(() => {
           const chip = [...document.querySelectorAll('.tp-day-chip')].find((el) => el.textContent.includes('31.12'));
@@ -293,7 +295,7 @@ const main = async () => {
             (el) => el.querySelector(':scope > .tp-slot__time')?.textContent === '08:00 – 12:00',
           );
           if (!slot) return { found: false };
-          const map = slot.querySelector(':scope > .tp-map');
+          const map = slot.querySelector(':scope > .tp-slot__body > .tp-map');
           const time = slot.querySelector(':scope > .tp-slot__time');
           const body = slot.querySelector(':scope > .tp-slot__body');
           if (!map || !time || !body) return { found: true, missing: 'Karte, Zeit oder Beschreibung fehlt' };
@@ -307,8 +309,10 @@ const main = async () => {
             mapRight: Math.round(m.right),
             mapWidth: Math.round(m.width),
             bodyLeft: Math.round(b.left),
+            bodyRight: Math.round(b.right),
             timeBottom: Math.round(t.bottom),
-            mapLeftOfBody: m.left < b.left - 1,
+            mapFullWidth: Math.abs(m.left - b.left) <= 1 && Math.abs(m.right - b.right) <= 1,
+            mapLastChild: body.lastElementChild === map,
             mapBelowTime: m.top >= t.bottom - 8,
             inSidebar: !!map.closest('.tp__sidebar'),
           };
@@ -316,7 +320,7 @@ const main = async () => {
         returnByValue: true,
       });
       const slot = slotData.result.value;
-      const slotPass = slot.found && slot.mapLeftOfBody && slot.mapBelowTime && !slot.inSidebar;
+      const slotPass = slot.found && slot.mapFullWidth && slot.mapLastChild && slot.mapBelowTime && !slot.inSidebar;
       result.slot3112 = slot;
       result.slot3112Pass = slotPass;
       result.pass = result.pass && slotPass;
