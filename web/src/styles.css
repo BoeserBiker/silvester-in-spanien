@@ -683,31 +683,6 @@ svg {
   font-size: 0.85rem;
 }
 
-.tp__map-panel {
-  display: grid;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-.tp__map-panel:empty {
-  display: none;
-}
-
-.tp__map-title {
-  margin: 0.25rem 0 0;
-  color: var(--ink-secondary);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.tp__map-item {
-  display: grid;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
 .tp-day-chip,
 .tp-segment__item {
   position: relative;
@@ -1024,7 +999,7 @@ svg {
 
 .tp-slot {
   display: grid;
-  grid-template-columns: minmax(5.5rem, 9rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem 0.75rem;
   padding: 0.6rem 0;
 }
@@ -1034,12 +1009,39 @@ svg {
 }
 
 .tp-slot__time {
+  grid-column: 1;
   font-weight: 600;
   font-size: 0.9rem;
 }
 
 .tp-slot__body {
+  grid-column: 1;
   min-width: 0;
+}
+
+/* Kartenvorschau steht im Zeitblock: Karte links neben der Beschreibung,
+   unter der Zeitangabe. */
+.tp-slot--map {
+  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+}
+
+.tp-slot--map .tp-slot__time {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.tp-slot--map .tp-slot__body {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.tp-slot--map .tp-map {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  margin-top: 0;
 }
 
 .tp-slot__label {

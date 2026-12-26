@@ -97,6 +97,30 @@ const MEASURE = `(() => {
     clientWidth: el.clientWidth,
   }));
 
+  const mapSlots = [...document.querySelectorAll('.tp-slot:has(.tp-map)')].map((slot) => {
+    const map = slot.querySelector(':scope > .tp-map');
+    const time = slot.querySelector(':scope > .tp-slot__time');
+    const body = slot.querySelector(':scope > .tp-slot__body');
+    if (!map || !time || !body) return null;
+    const m = map.getBoundingClientRect();
+    const t = time.getBoundingClientRect();
+    const b = body.getBoundingClientRect();
+    return {
+      time: time.textContent,
+      mapTop: Math.round(m.top),
+      mapLeft: Math.round(m.left),
+      mapRight: Math.round(m.right),
+      mapHeight: Math.round(m.height),
+      timeBottom: Math.round(t.bottom),
+      bodyLeft: Math.round(b.left),
+      mapLeftOfBody: m.left < b.left - 1,
+      mapBelowTime: m.top >= t.bottom - 8,
+      inDay: !!map.closest('.tp-day'),
+      inMain: !!map.closest('.tp__main'),
+      sidebar: !!map.closest('.tp__sidebar'),
+    };
+  }).filter(Boolean);
+
   const layout = document.querySelector('.tp__layout');
   const dayGrid = document.querySelector('.tp-day-grid');
   return {
@@ -111,6 +135,7 @@ const MEASURE = `(() => {
     dayColumns: dayGrid ? getComputedStyle(dayGrid).gridTemplateColumns : null,
     dayCount: document.querySelectorAll('.tp-day-chip').length,
     optionCount: document.querySelectorAll('.tp-segment__item').length,
+    mapSlots,
   };
 })()`;
 
@@ -224,6 +249,10 @@ const main = async () => {
       const segmentsClipped = data.segmentRows.some((row) => row.scrollWidth > row.clientWidth + 1);
       const chipsClipped = data.dayChips.some((chip) => chip.scrollWidth > chip.clientWidth + 1);
 
+      const mapSlotsOk =
+        data.mapSlots.length > 0
+        && data.mapSlots.every((slot) => slot.mapLeftOfBody && slot.mapBelowTime && slot.inDay && slot.inMain && !slot.sidebar);
+
       const result = {
         width,
         dayCount: data.dayCount,
@@ -235,16 +264,74 @@ const main = async () => {
         smallTargets: data.small,
         segmentsClipped,
         chipsClipped,
-        pass: !horizontalOverflow && !offenders && !smallTargets && !segmentsClipped && !chipsClipped,
+        mapSlots: data.mapSlots.length,
+        mapSlotsOk,
+        pass:
+          !horizontalOverflow
+          && !offenders
+          && !smallTargets
+          && !segmentsClipped
+          && !chipsClipped
+          && mapSlotsOk,
       };
       results.push(result);
-      console.log(`${result.pass ? 'PASS' : 'FAIL'} ${width}px – Tage ${data.dayCount}/21 Optionen, Layout: ${data.layoutColumns}, Overflow: ${data.docScrollWidth}/${data.width}`);
+
+      // 31.12. Vormittag: Karte unter der Zeitangabe und links neben der Beschreibung
+      await cdp.send('Runtime.evaluate', {
+        expression: `(() => {
+          const chip = [...document.querySelectorAll('.tp-day-chip')].find((el) => el.textContent.includes('31.12'));
+          chip?.click();
+          document.querySelector('.tp-segment__item')?.click();
+          return true;
+        })()`,
+        returnByValue: true,
+      });
+      await delay(100);
+      const slotData = await cdp.send('Runtime.evaluate', {
+        expression: `(() => {
+          const slot = [...document.querySelectorAll('.tp-slot')].find(
+            (el) => el.querySelector(':scope > .tp-slot__time')?.textContent === '08:00 – 12:00',
+          );
+          if (!slot) return { found: false };
+          const map = slot.querySelector(':scope > .tp-map');
+          const time = slot.querySelector(':scope > .tp-slot__time');
+          const body = slot.querySelector(':scope > .tp-slot__body');
+          if (!map || !time || !body) return { found: true, missing: 'Karte, Zeit oder Beschreibung fehlt' };
+          const m = map.getBoundingClientRect();
+          const t = time.getBoundingClientRect();
+          const b = body.getBoundingClientRect();
+          return {
+            found: true,
+            mapLeft: Math.round(m.left),
+            mapTop: Math.round(m.top),
+            mapRight: Math.round(m.right),
+            mapWidth: Math.round(m.width),
+            bodyLeft: Math.round(b.left),
+            timeBottom: Math.round(t.bottom),
+            mapLeftOfBody: m.left < b.left - 1,
+            mapBelowTime: m.top >= t.bottom - 8,
+            inSidebar: !!map.closest('.tp__sidebar'),
+          };
+        })()`,
+        returnByValue: true,
+      });
+      const slot = slotData.result.value;
+      const slotPass = slot.found && slot.mapLeftOfBody && slot.mapBelowTime && !slot.inSidebar;
+      result.slot3112 = slot;
+      result.slot3112Pass = slotPass;
+      result.pass = result.pass && slotPass;
+
       if (!result.pass) {
         if (offenders) console.log('  Overflow-Elemente:', JSON.stringify(data.offenders));
         if (smallTargets) console.log('  Zu kleine Ziele:', JSON.stringify(data.small));
         if (segmentsClipped) console.log('  Segment-Rows:', JSON.stringify(data.segmentRows));
         if (chipsClipped) console.log('  Chips:', JSON.stringify(data.dayChips));
+        if (!mapSlotsOk) console.log('  Kartenzahl/Geometrie:', JSON.stringify(data.mapSlots));
+        if (!slotPass) console.log('  31.12.-Karte:', JSON.stringify(slot));
       }
+      console.log(
+        `${result.pass ? 'PASS' : 'FAIL'} ${width}px – Tage ${data.dayCount}/21 Optionen, Kartenzahl ${data.mapSlots.length}, 31.12. Vormittag: ${slotPass ? 'OK' : 'FEHLT'} (Karte left ${slot.mapLeft ?? '-'} / top ${slot.mapTop ?? '-'}, Zeit bottom ${slot.timeBottom ?? '-'}, Beschreibung left ${slot.bodyLeft ?? '-'}), Layout: ${data.layoutColumns}, Overflow: ${data.docScrollWidth}/${data.width}`,
+      );
 
       if (width < 500) {
         await cdp.send('Runtime.evaluate', { expression: "document.querySelector('.tp__taxi')?.click()", returnByValue: true });

@@ -44,7 +44,9 @@ test('Styles: Kein Horizontal-Scroll – flexible Spalten und min-width: 0', asy
   assert.match(css, /body[^{]*\{[^}]*overflow-x:\s*visible[^}]*\}/s);
   assert.match(rule('.tp__layout'), /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   assert.match(rule('.tp-segment__row'), /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(rule('.tp-slot'), /grid-template-columns:\s*minmax\(5\.5rem,\s*9rem\)\s*minmax\(0,\s*1fr\)/);
+  assert.match(rule('.tp-slot'), /grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(css, /\.tp-slot--map\s*\{[^}]*grid-template-columns:\s*9rem\s*minmax\(0,\s*1fr\)/s);
+  assert.match(rule('.tp-slot--map'), /grid-template-rows:\s*auto\s+auto/);
   assert.match(rule('.tp-slot__body'), /min-width:\s*0/);
   assert.match(rule('.tp__main'), /min-width:\s*0/);
   assert.match(rule('.tp-notes textarea'), /max-width:\s*100%/);
