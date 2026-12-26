@@ -2,11 +2,25 @@
 
 **Projekt:** Reiseführer-PWA „Silvester in Spanien“ (Alicante / San Pedro del Pinatar)
 **Kanban-Karte:** t_74c01473 – Phase 2: Tests & Geräteprüfung
-**Stand:** 25.12.2026
+**Stand:** 25.12.2026; Aktualstand 26.12.2026 (Nachlauf §0)
 **Erstellt von:** @default (Phase-2-Worker)
-**Zieldatei:** `docs/phase2-testreport.md` (in `7120cff` versioniert; nach Vorgänger-Karte nicht erneut committen)
+**Zieldatei:** `docs/phase2-testreport.md` (in `7120cff` versioniert; Abschluss-Nachlauf 26.12.2026 als separater Doku-Commit, nur diese Notiz)
 
 > **Lesehinweis:** Diese Notiz trennt **Pass**, **Fail** und **Offen/Teilweise**. Ein Pass steht nur, wenn ein konkreter Beleg (Smoke-Log, Unit-Test, Build/Guard, Design-Review oder Code-Check) vorliegt. Manuelle Prüfungen auf echten iPhones wurden vom Worker nicht durchgeführt und sind als offen markiert. Es werden keine Zugangsdaten, Keys oder Klartext-Buchungsdaten ausgegeben.
+
+---
+
+## 0. Stand 26.12.2026 – Nachlauf (aktueller Build)
+
+> Der Nachlauf ergänzt den historischen Abschnitt; die Pass-/Fail-/Offen-Ergebnisse in den Abschnitten 1–7 bleiben unverändert. Er ist kein Ersatz für frühere Läufe, sondern der aktuelle Stand.
+
+- App-Build `27b5f9e` (`fix(tagesplan): Kartenvorschau am Ende der Beschreibung`); Live `https://boeserbiker.github.io/silvester-in-spanien/` lädt `assets/index-C8wUZPRf.js`; CI-Run `51872282977` success.
+- `npm test`: **117 Tests, 117 pass, 0 fail** (Exit 0). `npm run build`, `npm run verify`, `npm run guard:plaintext`: Exit 0; Klartext-Guard ok.
+- Smoke Lauf 9 (aktueller Build): **95/95 Pass, 0 Fail, 0 page/console errors** (Lauf 8 95/95 auf `7d124b2`; Lauf 9 nach D-17/D-18).
+- Kartenvorschau aktuell: `map-check-current.mjs` auf `web/dist` + Testfixture/Testschlüssel: **63/63** Kombinationen (375/430/1280 × 21 Tag/Option) sauber; max. 2 `.tp-map` je Kombination, 78 Map-Previews gesamt; Cold-Offline 2 Fallbacks, 0 iframe/ready; Overflow 0 px; kein `[object HTML…]`-Text.
+- Abgrenzung: Der frühere Panel-Check 63/63 (`map-check-prod.mjs`, Lauf 8) gilt für `000d477` mit Kartenvorschau im linken Panel. Ab `5f33283`/`27b5f9e` steht die Kartenvorschau am Ende der Beschreibung; der alte Check ist dort nicht direkt übertragbar. Der neue Check oben deckt den aktuellen Build ab.
+- Manuelle Geräteprüfung iPhone 12 mini / 16 Plus: weiterhin offen (Checkliste in §7/„Offen“); der Worker kann echte iPhones nicht bedienen.
+- Keine Secrets, Keys oder Klartext-Buchungsdaten in dieser Notiz.
 
 ---
 
@@ -23,7 +37,7 @@
 **Abgrenzung:**
 - Die manuellen Geräte-Checks sind nicht im Smoke enthalten; ein headless-Lauf ersetzt keine echte iOS-/Standalone-Prüfung.
 - Der Smoke nutzt einen lokalen Testfixture und einen kontrollierten Wetter-Mock. Der Mock-Mapping-Zwischenfall ist in D-02/D-14 dokumentiert und durch den Harness-Fix 2a geschlossen (Lauf 8: badCount=2, ROUTE_HIT=1, 0 page/console errors); die produktiven Wetterdaten werden nicht als Smoke-Evidence ausgegeben.
-- `design/` und `docs/` sind in `7120cff` versioniert; dieser Follow-up committet nichts. Der verschlüsselte Datenbestand `web/public/data/trip.enc.json` wird nur referenziert, nicht exponiert.
+- `design/` und `docs/` sind in `7120cff` versioniert; der Abschluss-Nachlauf committet nur diesen Bericht. Der verschlüsselte Datenbestand `web/public/data/trip.enc.json` wird nur referenziert, nicht exponiert.
 
 **Belege/Quellen:**
 - Smoke: `node smoke.mjs` (Playwright, `chromium_headless_shell`), Build aus `web/dist`, lokaler Server `http://127.0.0.1:4180/silvester-in-spanien/` (Lauf 8; vorher 4173).
