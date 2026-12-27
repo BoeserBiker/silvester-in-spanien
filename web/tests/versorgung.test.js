@@ -40,11 +40,18 @@ test('Versorgung: Anreisezeiten und Statusmarkierungen', () => {
   assert.ok(texts.some((text) => text.includes('16:30')));
   assert.ok(texts.some((text) => text.includes('07:15')));
   assert.ok(texts.some((text) => text.includes('2 h 10 Min.')));
-  assert.ok(section.textContent.includes('BAM (angegeben)'));
+  assert.ok(section.textContent.includes('Bus BAM'));
+  assert.ok(section.textContent.includes('VAC-228/250'));
+  assert.ok(section.textContent.includes('Globalia Autocares'));
+  assert.ok(section.textContent.includes('El Altet'));
+  assert.ok(section.textContent.includes('12:20'));
+  assert.ok(section.textContent.includes('17:20'));
 
-  for (const row of rows) {
-    assert.equal(row.lastElementChild.textContent, 'ungeprüft');
-  }
+  const statuses = rows.map((row) => row.lastElementChild.textContent);
+  assert.ok(statuses[0].includes('bestätigt'), '29.12.-Zeile muss Linie/Anbieter als bestätigt markieren');
+  assert.ok(statuses[1].includes('bestätigt'), '30.12.-Zeile muss Linie/Anbieter als bestätigt markieren');
+  assert.equal(statuses[2], 'ungeprüft');
+  assert.equal(statuses[3], 'ungeprüft');
 });
 
 test('Versorgung: Einkaufen mit sieben Orten und Warnhinweis', () => {
@@ -64,7 +71,10 @@ test('Versorgung: Einkaufen mit sieben Orten und Warnhinweis', () => {
 test('Versorgung: Portale sind externe Links ohne gegenseitige Weiterleitung', () => {
   const section = mount();
   const links = [...section.querySelectorAll('.vportal')];
-  assert.equal(links.length, 4);
+  assert.equal(links.length, 9);
+  const hrefs = links.map((link) => link.href);
+  assert.ok(hrefs.some((href) => href.includes('busbam.com/horarios/almeria-cartagena-alicante')));
+  assert.ok(hrefs.some((href) => href.includes('busbam.com/taquillas')));
 
   for (const link of links) {
     assert.ok(link.href.startsWith('https://'));
@@ -78,8 +88,10 @@ test('Versorgung: offene Prüfpunkte und Plausibilität', () => {
   const section = mount();
   const points = [...section.querySelectorAll('ol.vlist--ordered li')].map((li) => li.textContent);
 
-  assert.equal(points.length, 4);
+  assert.equal(points.length, 6);
   assert.ok(points.some((text) => text.includes('11:55 und 16:30')));
   assert.ok(points.some((text) => text.includes('31.12. und 1.1.')));
+  assert.ok(points.some((text) => text.includes('Gepäckregel')));
+  assert.ok(points.some((text) => text.includes('Globalia')));
   assert.ok(!section.textContent.includes('[object Object]'));
 });

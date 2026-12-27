@@ -152,6 +152,35 @@ export function createVersorgung() {
   transportCard.append(el('p', 'vnote', data.anreise.hinweis));
   section.append(transportCard);
 
+  const bamCard = card('BAM vor Ort: Betrieb, Fahrplan und Anschlüsse');
+  bamCard.append(el('p', 'vnote', data.bam_vor_ort.hinweis));
+  bamCard.append(el('p', 'vnote__label', 'Betrieb und Buchung:'));
+  bamCard.append(list(data.bam_vor_ort.betrieb, 'vlist'));
+  bamCard.append(
+    el(
+      'p',
+      'vnote',
+      `Mo–Sa: ${data.bam_vor_ort.fahrplan.mo_sa} So/Feiertag: ${data.bam_vor_ort.fahrplan.so_feiertag} ${data.bam_vor_ort.fahrplan.dienstleistung}`,
+    ),
+  );
+  bamCard.append(el('p', 'vnote__label', 'Taquilla:'));
+  bamCard.append(
+    el(
+      'p',
+      'vnote',
+      `Mo–Sa: ${data.bam_vor_ort.taquilla.mo_sa}; So/Feiertag: ${data.bam_vor_ort.taquilla.so_feiertag}. ${data.bam_vor_ort.taquilla.hinweis}`,
+    ),
+  );
+  bamCard.append(el('p', 'vnote__label', 'Beispielreise (Vorlage):'));
+  bamCard.append(list(data.bam_vor_ort.beispielreise, 'vlist vlist--context'));
+  bamCard.append(el('p', 'vnote__label', 'Nach Ankunft am BAM:'));
+  bamCard.append(list(data.bam_vor_ort.nach_ankunft, 'vlist vlist--context'));
+  bamCard.append(el('p', 'vnote', `Anzug-Regel: ${data.bam_vor_ort.regel_anzuege}`));
+  bamCard.append(el('p', 'vnote', `Gepäck: ${data.bam_vor_ort.regel_gepaeck}`));
+  bamCard.append(el('p', 'vnote__label', 'Quellen zum Prüfen:'));
+  bamCard.append(list(data.bam_vor_ort.quellen.map(portalLink), 'vlist vlist--portals'));
+  section.append(bamCard);
+
   const shoppingCard = card('Einkaufen im Hotel- und Ortunumfeld');
   shoppingCard.append(
     table(

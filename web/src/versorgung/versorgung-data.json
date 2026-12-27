@@ -8,29 +8,41 @@
   "anreise": {
     "kontext": [
       "Ankunft ALC 10:50 (Vorlage).",
-      "Bemerkung im Notiz: „Bam wohl noch 11:55 ab Aena?“ (ungeprüft); davor kein Lokalabfahrt vor dem Anflug.",
+      "Bemerkung im Notiz: „Bam wohl noch 11:55 ab Aena?“ (ungeprüft).",
       "Ankunft am BAM ca. 11:50 (ungeprüft).",
-      "Nach Ankunft am BAM: Taxi oder Nachbus zum Hotel, ca. 3,5–4 km Luftlinie, ca. 10 Min. Fahrzeit; Gesamttravel inkl. Puffer ca. 55 Min.",
-      "Busnummer/Anbieter nicht verfügbar; in manchen Quellen auch nicht behandelt."
+      "Nach Ankunft am BAM: Taxi oder Nachbus zum Hotel; Verbindung, Fahrzeit und Kosten vor Ort klären. Die Vorlage nennt ca. 3,5–4 km Luftlinie und ca. 10 Min. Fahrzeit; das ist eine Annahme.",
+      "Vorlage nannte keine Busnummer und keinen Anbieter; geprüft sind VAC-228/250 und Bus BAM S.L. (Busbam)."
     ],
     "rows": [
       {
         "option": "Linie San Pedro del Pinatar (Vorlage, 29.12.)",
-        "ab": "Aena (ALC), 11:55",
+        "ab": "11:55 (Vorlage; nicht im Fahrplan)",
         "an": "San Pedro del Pinatar",
-        "dauer": "nicht angegeben",
-        "nummer": "nicht verfügbar",
-        "anbieter": "BAM (angegeben)",
-        "status": "ungeprüft"
+        "dauer": "95–100 Min. (BAM-Schema); Aena nennt ca. 90 Min.",
+        "nummer": "VAC-228/250 (Aeropuerto–Cartagena)",
+        "anbieter": "Bus BAM S.L. (Busbam)",
+        "status": "Linie/Anbieter bestätigt; 11:55 nicht im Fahrplan",
+        "konflikt": "11:55 fehlt im Busbam-Fahrplan; nächste Abfahrt ab EL ALTET AEROPUERTO 12:20 (Mo–Sa).",
+        "sondertag": "29.12.2026 = Dienstag (Werktag, kein Feiertag in Spanien); Mo–Sa-Spalte gilt.",
+        "konflikt_zusatz": "Taquilla: 12:15; Fahrplan: 12:20 (5 Min. Abstand; Ursache nicht offiziell dokumentiert).",
+        "geprueft": "27.12.2026",
+        "quelle": "https://www.busbam.com/horarios/almeria-cartagena-alicante/",
+        "quelle_vor_ort": "https://www.busbam.com/taquillas/ ; https://aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html"
       },
       {
         "option": "Linie San Pedro del Pinatar (Vorlage, 30.12.)",
-        "ab": "Aena (ALC), 16:30",
+        "ab": "16:30 (Vorlage; nicht im Fahrplan)",
         "an": "San Pedro del Pinatar",
-        "dauer": "nicht angegeben",
-        "nummer": "nicht verfügbar",
-        "anbieter": "BAM (angegeben)",
-        "status": "ungeprüft"
+        "dauer": "95–100 Min. (BAM-Schema); Aena nennt ca. 90 Min.",
+        "nummer": "VAC-228/250 (Aeropuerto–Cartagena)",
+        "anbieter": "Bus BAM S.L. (Busbam)",
+        "status": "Linie/Anbieter bestätigt; 16:30 nicht im Fahrplan",
+        "konflikt": "16:30 fehlt im Busbam-Fahrplan; nächste Abfahrt ab EL ALTET AEROPUERTO 17:20 (täglich).",
+        "sondertag": "30.12.2026 = Mittwoch (Werktag, kein Feiertag in Spanien); Mo–Sa-Spalte gilt.",
+        "konflikt_zusatz": "Taquilla: 17:15; Fahrplan: 17:20 (5 Min. Abstand; Ursache nicht offiziell dokumentiert).",
+        "geprueft": "27.12.2026",
+        "quelle": "https://www.busbam.com/horarios/almeria-cartagena-alicante/",
+        "quelle_vor_ort": "https://www.busbam.com/taquillas/ ; https://aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html"
       },
       {
         "option": "Fremdquelle checkmybus (Beispiel 27.12.)",
@@ -55,12 +67,20 @@
       "quelle": "checkmybus.es/alicante-elche-aeropuerto/san-pedro-del-pinatar",
       "beispiel": "27.12.2026",
       "zeiten": "07:15, 12:15, 17:15",
-      "hinweis": "Beispieltageszeitung; nicht identisch mit der Vorlage 11:55/16:30. Widersprüche bewusst nicht aufgelöst."
+      "hinweis": "Beispieltageszeitung; nicht identisch mit der Vorlage 11:55/16:30. Widersprüche bewusst nicht aufgelöst. checkmybus bestätigt für 29.12. und 30.12.2026 dieselben drei Abfahrten (07:15/12:15/17:15 ab Flughafen). Taquilla: 12:15/17:15; Fahrplantabelle: 12:20/17:20; 5 Min. Abstand, Ursache nicht offiziell dokumentiert."
     },
     "portale": [
       {
         "label": "Aena – Anreise per Bus (Alicante–Elche–El Altet)",
         "url": "https://aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html"
+      },
+      {
+        "label": "Bus BAM – Fahrplan VAC-228/250",
+        "url": "https://www.busbam.com/horarios/almeria-cartagena-alicante/"
+      },
+      {
+        "label": "Bus BAM – Taquillas / Bahnhöfe",
+        "url": "https://www.busbam.com/taquillas/"
       },
       {
         "label": "Alsa – App / Startseite",
@@ -75,7 +95,53 @@
         "url": "https://www.rome2rio.com/Bus/Alicante-Elche-Airport-ALC/San-Pedro-del-Pinatar-Station"
       }
     ],
-    "hinweis": "Alle Zeiten und Verbindungen sind Beispiel-/Rechercheangaben; die Datenlage bleibt ungeprüft und ersetzt die offiziellen Portale erst nach Prüfung."
+    "hinweis": "Linie/Anbieter geprüft am 27.12.2026 (VAC-228/250, Bus BAM S.L., busbam.com; Aena nennt Globalia Autocares). Abfahrten 29.12. (Di) und 30.12. (Mi) geprüft: beide Werktage, kein Feiertag; Mo–Sa-Spalte gilt. Ab EL ALTET AEROPUERTO: 07:15/12:20/17:20 (Mo–Sa), 09:20/17:20 (So/Feiertag); Anfahrt San Pedro: 08:55/13:55/18:55 (Mo–Sa), 10:55/18:55 (So/Feiertag). Taquilla: 07:15/12:15/17:15 (Mo–Sa), 09:15/17:15 (So/Feiertag); 5 Min. Abstand zur Fahrplantabelle, Ursache nicht offiziell dokumentiert. Vorlage-Zeiten 11:55/16:30 stehen nicht im offiziellen Fahrplan. Alle Zeiten bleiben Beispiel-/Rechercheangaben; vor der Reise und vor Ort prüfen."
+  },
+  "bam_vor_ort": {
+    "betrieb": [
+      "Linie VAC-228/250 (Aeropuerto–Cartagena–Alicante), Bus BAM S.L. laut busbam.com.",
+      "Abfahrtsstation: EL ALTET AEROPUERTO; Ziel: San Pedro del Pinatar.",
+      "Ticketkauf: online über movelia.es, an der Taquilla (busbam.com/taquillas) oder im Bus, sujeto a disponibilidad de plazas.",
+      "Betreiberangabe nicht abgeglichen: busbam.com nennt Bus BAM S.L.; die Aena-Seite nennt Globalia Autocares."
+    ],
+    "fahrplan": {
+      "mo_sa": "07:15 / 12:20 / 17:20 ab EL ALTET AEROPUERTO; Ankunft San Pedro del Pinatar 08:55 / 13:55 / 18:55.",
+      "so_feiertag": "09:20 / 17:20 ab EL ALTET AEROPUERTO; Ankunft 10:55 / 18:55.",
+      "dienstleistung": "Mo–Sa 07:15/12:20/17:20; So/Feiertag 09:20/17:20. Zwischenzeiten sind nicht angegeben."
+    },
+    "taquilla": {
+      "mo_sa": "07:15 / 12:15 / 17:15",
+      "so_feiertag": "09:15 / 17:15",
+      "hinweis": "5 Min. früher als die Fahrplantabelle (12:15/17:15 vs. 12:20/17:20); Ursache nicht offiziell dokumentiert."
+    },
+    "beispielreise": [
+      "10:50 Ankunft ALC (Vorlage; ungeprüft).",
+      "ca. 11:50 Ankunft am BAM (ungeprüft).",
+      "12:20 Abfahrt ab EL ALTET AEROPUERTO (Mo–Sa; Taquilla 12:15), Ziel San Pedro del Pinatar.",
+      "13:55 Ankunft San Pedro del Pinatar.",
+      "ca. 55 Min. ins Hotel (Vorlage; Entfernung/Fahrzeit nicht geprüft)."
+    ],
+    "nach_ankunft": [
+      "Von BAM zum Hotel: Taxi oder Nachbus; Verbindung, Fahrzeit und Kosten vor Ort klären.",
+      "Die Vorlage nennt ca. 3,5–4 km Luftlinie und ca. 10 Min. Fahrzeit; das ist eine Annahme, keine geprüfte Verbindung."
+    ],
+    "regel_anzuege": "Es existiert keinen offiziellen Anzug-Regel-Raum; der Bereich ist eine Rechercheannahme und vor Ort zu prüfen.",
+    "regel_gepaeck": "Gepäckregel für VAC-228/250 wurde in busbam.com und auf der Aena-Seite nicht gefunden; vor Ort/bei der Buchung klären.",
+    "quellen": [
+      {
+        "label": "Bus BAM – Fahrplan VAC-228/250",
+        "url": "https://www.busbam.com/horarios/almeria-cartagena-alicante/"
+      },
+      {
+        "label": "Bus BAM – Taquillas / Bahnhöfe",
+        "url": "https://www.busbam.com/taquillas/"
+      },
+      {
+        "label": "Aena – Bus-Anreise aus dem Flughafen",
+        "url": "https://aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html"
+      }
+    ],
+    "hinweis": "Alle Angaben sind Recherche vom 27.12.2026 und vor Ort zu prüfen. Die 11:55-/16:30-Zeiten der Vorlage stehen nicht im Fahrplan; die 12:15/17:15 aus der Taquilla und 12:20/17:20 aus der Fahrplantabelle weichen um 5 Min. voneinander ab."
   },
   "einkaufen": {
     "rows": [
@@ -83,51 +149,53 @@
         "ort": "Gourmet food",
         "sortiment": "Delikatessen, Brot, Käse, Wurst, Frischkäse",
         "luftlinie": "ca. 600 m",
-        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+        "oeffnungszeiten": "laut Notiz (ungeprüft) — 31.12./01.01. nicht bestätigt (27.12.2026)"
       },
       {
         "ort": "Mercadona",
         "sortiment": "Grundbedarf, Getränke",
         "luftlinie": "ca. 200 m",
-        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+        "oeffnungszeiten": "laut Notiz (ungeprüft) — bestätigt: 31.12. 09:00–18:00 Uhr, 01.01. geschlossen (27.12.2026)"
       },
       {
         "ort": "Maxi Market",
         "sortiment": "Tiefkühl, Konserven",
         "luftlinie": "ca. 150 m",
-        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+        "oeffnungszeiten": "laut Notiz (ungeprüft) — 31.12./01.01. nicht bestätigt (27.12.2026)"
       },
       {
         "ort": "San Pedro",
         "sortiment": "Währung/Wechsel, kleine Einkäufe",
         "luftlinie": "ca. 500 m",
-        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+        "oeffnungszeiten": "laut Notiz (ungeprüft) — 31.12./01.01. nicht bestätigt (27.12.2026)"
       },
       {
         "ort": "Zeulenroda",
         "sortiment": "Grundbedarf",
         "luftlinie": "ca. 700 m",
-        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+        "oeffnungszeiten": "laut Notiz (ungeprüft) — nicht identifizierbar, nicht bestätigt (27.12.2026)"
       },
       {
         "ort": "Campos",
         "sortiment": "Grundbedarf",
         "luftlinie": "ca. 900 m",
-        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+        "oeffnungszeiten": "laut Notiz (ungeprüft) — 31.12./01.01. nicht bestätigt (27.12.2026)"
       },
       {
         "ort": "La Manga",
         "sortiment": "Grundbedarf",
         "luftlinie": "ca. 1,2 km",
-        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+        "oeffnungszeiten": "laut Notiz (ungeprüft) — 31.12./01.01. nicht bestätigt (27.12.2026)"
       }
     ],
-    "hinweis": "Die in der Notiz genannten Orte zeigen die Öffnungszeiten nicht verbindlich. Speziell für 31.12. und 1.1. ist die Öffnung vor der Reise zu prüfen. Keine Telefonnummern."
+    "hinweis": "Die in der Notiz genannten Orte zeigen die Öffnungszeiten nicht verbindlich. Geprüft am 27.12.2026: Mercadona bestätigt (31.12. 09:00–18:00 Uhr, 01.01. geschlossen); die übrigen sechs Orte sind für 31.12./01.01. nicht bestätigt (keine belastbare Quelle). Vor Ort prüfen. Keine Telefonnummern."
   },
   "offene_punkte": [
-    "Busnummer/Anbieter für 11:55 und 16:30 prüfen (BAM-Officialseite, ALSA, checkmybus).",
-    "Abfahrten am 29.12. und 30.12. prüfen (Sondertage/Feiertag, nicht nur der Beispieltag).",
-    "Öffnungszeiten der sieben Orte am 31.12. und 1.1. prüfen.",
-    "BAM-Offizialseite und Verbindungsdetails vor Ort prüfen."
+    "Vorlage-Zeiten 11:55 und 16:30 sind im BAM-Fahrplan (VAC-228/250) nicht enthalten; korrekte Abfahrten vor der Reise bestätigen.",
+    "Abfahrtszeit am Flughafen klären: 12:15/17:15 (Taquilla/checkmybus) vs. 12:20/17:20 (Fahrplantabelle); vor der Reise bestätigen.",
+    "Öffnungszeiten der sieben Orte am 31.12. und 1.1. geprüft (Mercadona bestätigt; übrige nicht bestätigt).",
+    "BAM-Offizialseite und Verbindungsdetails vor Ort prüfen.",
+    "Gepäckregel für VAC-228/250: in busbam.com und auf der Aena-Seite nicht gefunden; vor Ort oder bei der Buchung klären.",
+    "Betreiberangabe nicht abgeglichen: busbam.com nennt Bus BAM S.L.; die Aena-Seite nennt Globalia Autocares; vor Ort/bei der Buchung klären."
   ]
 }
