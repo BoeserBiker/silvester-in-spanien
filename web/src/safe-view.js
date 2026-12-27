@@ -5,6 +5,8 @@
  * werden. Der Schlüssel steht hier nicht; der Klartext lebt nur im Speicher.
  */
 
+import { APP_VERSION, VERSION_HISTORY_URL } from './version.js';
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -225,6 +227,15 @@ export function renderSafeView(data) {
     el('h1', '', 'Silvester in Spanien'),
     el('p', 'safe__dates', '29. Dezember 2026 bis 4. Januar 2027'),
   );
+
+  const metaRow = el('p', 'app__meta');
+  metaRow.append(
+    el('span', 'app__version', `Version ${APP_VERSION}`),
+  );
+  const versionLink = el('a', 'app__version-link', 'Versionshistorie');
+  versionLink.setAttribute('href', VERSION_HISTORY_URL);
+  metaRow.append(versionLink);
+  header.append(metaRow);
 
   const main = el('main');
   const title = el('div', 'safe__head');

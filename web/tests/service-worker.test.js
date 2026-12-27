@@ -44,6 +44,7 @@ const BUILD_MANIFEST = {
 const REQUIRED_URLS = [
   './',
   './index.html',
+  './versions.html',
   './manifest.webmanifest',
   './favicon.svg',
   './icons/icon-192.png',
@@ -183,9 +184,10 @@ test('Install vorgecached Shell, Manifest, Icons und Build-Einträge', async () 
   const harness = createHarness();
   await harness.runEvent('install');
 
-  const shell = await harness.cacheKeys('silvester-shell-v2');
+  const shell = await harness.cacheKeys('silvester-shell-v3');
   assert.ok(shell.includes(absolute('./')), './ fehlt im Precache');
   assert.ok(shell.includes(absolute('./index.html')), './index.html fehlt im Precache');
+  assert.ok(shell.includes(absolute('./versions.html')), './versions.html fehlt im Precache');
   assert.ok(shell.includes(absolute('./manifest.webmanifest')), 'manifest fehlt im Precache');
   assert.ok(shell.includes(absolute('./favicon.svg')), 'favicon fehlt im Precache');
   assert.ok(shell.includes(absolute('./icons/icon-512.png')), 'Icon fehlt im Precache');
@@ -211,6 +213,16 @@ test('Offline-Navigation liefert die gecachte Shell', async () => {
   const offline = await harness.dispatchFetch(`${SCOPE}anzwei/`, { mode: 'navigate' });
   assert.equal(offline.status, 200);
   assert.equal(await offline.text(), 'body ./', 'Offline-Antwort sollte die frische Shell sein.');
+});
+
+test('Offline-Navigation auf Versionshistorie liefert die gecachte Seite', async () => {
+  const harness = createHarness();
+  await harness.runEvent('install');
+
+  harness.setOnline(false);
+  const offline = await harness.dispatchFetch(absolute('./versions.html'), { mode: 'navigate' });
+  assert.equal(offline.status, 200);
+  assert.equal(await offline.text(), 'body ./versions.html');
 });
 
 test('Offline-Navigation ohne Cache lehnt ab', async () => {

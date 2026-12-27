@@ -51,6 +51,7 @@ const collectAssets = (manifest, entryKey, visited = new Set(), assets = new Set
 
 try {
   check(await exists('index.html'), 'dist/index.html fehlt.');
+  check(await exists('versions.html'), 'dist/versions.html fehlt.');
   check(await exists('manifest.webmanifest'), 'dist/manifest.webmanifest fehlt.');
   check(await exists('service-worker.js'), 'dist/service-worker.js fehlt.');
   check(await exists('favicon.svg'), 'dist/favicon.svg fehlt.');

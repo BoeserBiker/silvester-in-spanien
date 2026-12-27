@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf5ec">
+    <title>Versionshistorie · Silvester in Spanien</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #faf5ec;
+        --surface: #fffdf9;
+        --ink: #1b262b;
+        --muted: #55626a;
+        --accent: #b84222;
+        --accent-ink: #7a2b17;
+        --line: #d9cdbd;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.55;
+      }
+
+      main {
+        width: min(46rem, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 3rem) 0 3rem;
+      }
+
+      header {
+        margin-bottom: 1.5rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.5rem;
+        color: var(--accent-ink);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 6vw, 2.6rem);
+        line-height: 1.15;
+      }
+
+      .lead {
+        margin: 0.5rem 0 0;
+        color: var(--muted);
+      }
+
+      section {
+        margin-top: 1.75rem;
+      }
+
+      h2 {
+        margin: 0 0 0.65rem;
+        font-size: 1.15rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      caption {
+        text-align: left;
+        padding: 0 0 0.65rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      th,
+      td {
+        padding: 0.8rem 0.9rem;
+        border-top: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      thead th {
+        border-top: 0;
+        background: #f2e8db;
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      tbody tr:first-child th,
+      tbody tr:first-child td {
+        border-top: 0;
+      }
+
+      tbody th {
+        width: 5.5rem;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      a {
+        color: var(--accent-ink);
+        font-weight: 600;
+      }
+
+      .note {
+        margin: 0.9rem 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      footer a {
+        margin-right: 0.9rem;
+      }
+
+      @media (max-width: 34rem) {
+        thead {
+          display: none;
+        }
+
+        table,
+        tbody,
+        tr,
+        th,
+        td {
+          display: block;
+          width: 100%;
+        }
+
+        tr {
+          padding: 0.75rem 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        tr:last-child {
+          border-bottom: 0;
+        }
+
+        td {
+          padding: 0.15rem 0 0;
+          border-top: 0;
+        }
+
+        tbody th {
+          width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Silvester in Spanien</p>
+        <h1>Versionshistorie</h1>
+        <p class="lead">Version 0.1.1 · Stand 27. Dezember 2026</p>
+      </header>
+
+      <section>
+        <h2>Versionen</h2>
+        <table>
+          <caption>Bisherige Builds und die zugehörigen Änderungen.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Version</th>
+              <th scope="col">Datum</th>
+              <th scope="col">Änderungen</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">0.1.1</th>
+              <td>27.12.2026</td>
+              <td>Versionsanzeige mit Link auf diese Seite, Versorgung/Anreise (ÖPNV, Shopping und Ticketkauf) zu Ende hinter dem Wetter, Tagesplan als erstes Inhaltsfeld.</td>
+            </tr>
+            <tr>
+              <th scope="row">0.1.0</th>
+              <td>25.12.2026</td>
+              <td>PWA-Skelett, verschlüsselte Reisedaten, Key-Gate, Tagesplan mit Alternativen und Wetter-Modul mit Offline-Cache.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Die Anzeige im Reiseführer zeigt die aktuelle Version. Diese Seite führt die bisherigen Versionen nach und ist auch ohne Reiseführer erreichbar.</p>
+      </section>
+
+      <footer>
+        <a href="./">Zum Reiseführer</a>
+        <a href="https://github.com/BoeserBiker/silvester-in-spanien/commits/main">Commit-Historie</a>
+      </footer>
+    </main>
+  </body>
+</html>

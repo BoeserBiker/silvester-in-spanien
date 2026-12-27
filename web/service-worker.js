@@ -9,7 +9,7 @@
  * fehlt es, startet der Worker trotzdem.
  */
 
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const SHELL_CACHE = `silvester-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = 'silvester-runtime-v2';
 const NETWORK_TIMEOUT_MS = 3000;
@@ -26,6 +26,7 @@ const KEEP_CACHE_NAMES = new Set([SHELL_CACHE, RUNTIME_CACHE, WEATHER_CACHE, WEA
 const REQUIRED_PRECACHE_URLS = [
   './',
   './index.html',
+  './versions.html',
   './manifest.webmanifest',
   './favicon.svg',
   './icons/icon-192.png',
@@ -219,12 +220,19 @@ async function handleWeatherRequest(request) {
 
 async function handleRequest(request) {
   const isNavigation = request.mode === 'navigate';
+  const url = new URL(request.url);
+  const isVersionsNavigation = isNavigation && url.pathname.endsWith('/versions.html');
+  const scope = self.registration.scope;
+  const indexUrl = new URL('./index.html', scope).href;
+  const versionsUrl = new URL('./versions.html', scope).href;
   const shell = await caches.open(SHELL_CACHE);
   const runtime = await caches.open(RUNTIME_CACHE);
-  const cacheKey = isNavigation ? './index.html' : request;
-  const fallback = isNavigation
-    ? await shell.match(cacheKey)
-    : (await runtime.match(cacheKey)) ?? (await shell.match(cacheKey));
+  const cacheKey = isVersionsNavigation ? versionsUrl : isNavigation ? indexUrl : request;
+  const fallback = isVersionsNavigation
+    ? (await shell.match(versionsUrl)) ?? (await shell.match(indexUrl))
+    : isNavigation
+      ? await shell.match(indexUrl)
+      : (await runtime.match(cacheKey)) ?? (await shell.match(cacheKey));
 
   try {
     const response = await fetchWithTimeout(request);
@@ -235,7 +243,7 @@ async function handleRequest(request) {
   } catch (error) {
     if (fallback) return fallback;
     if (isNavigation) {
-      const offline = await shell.match('./index.html');
+      const offline = await shell.match(indexUrl);
       if (offline) return offline;
     }
     throw error;
