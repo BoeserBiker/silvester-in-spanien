@@ -126,6 +126,22 @@ npm run preview           # Vorschau des produktions-Builds
 - **Build:** `npm run build` inkl. Build-Check (keine Sourcemaps, keine Klartext-
   Buchungsdaten). Insgesamt 98 Unit-Tests grün; E2E separat (Chrome nötig).
 
+## Versorgung & Anreise (Recherche)
+
+- **Daten:** `src/versorgung/versorgung-data.json` – öffentliche Recherche vom
+  26.12.2026 aus dem Vault-Notizspiegel. Enthält die Bus-Vorlage (11:55/16:30),
+  die Fremdquelle checkmybus (07:15/12:15/17:15, Beispiel 27.12.), rome2rio
+  (Beispiel), die sieben Einkaufsorte mit Luftlinie sowie vier offene Prüfpunkte.
+  Keine Telefonnummern, keine Buglines, keine verbindlichen Fahrpläne.
+- **UI:** `src/versorgung/versorgung.js` – Sektion `#versorgung` direkt nach dem
+  Tagesplan. Zwei Tabellen (Anreise, Einkaufen), Warnbanner, Kontextliste,
+  externe Portale (`target=_blank`, `rel=noopener noreferrer`), offene Punkte.
+  Alles über `textContent`; Status „ungeprüft“ ist Pflicht bestand.
+- **Tests:** `tests/versorgung.test.js` (jsdom, 5 Tests: Struktur/2 Tabellen,
+  Zeiten/Status, 7 Orte, Link-Härtung, Prüfpunkte).
+- **Build:** `npm run build` inkl. Build-Check; `npm test` (122 Tests) und
+  `tests/plaintext-guard.mjs` grün.
+
 ## Aufbau
 
 - `index.html` – Einstiegspunkt, Metadaten, Base-Path-Platzhalter `%BASE_URL%`.
@@ -146,6 +162,8 @@ npm run preview           # Vorschau des produktions-Builds
 - `src/tagesplan/storage.js` – localStorage/IndexedDB/Memory-Stores.
 - `src/tagesplan/taxi-card.js` – Taxidialog (Fokus, Esc, Overlay).
 - `src/tagesplan/weather-strip.js` – kompakte Wetterzeile pro Tag.
+- `src/versorgung/versorgung-data.json` – Recherche zu Anreise/Einkaufen (öffentlich).
+- `src/versorgung/versorgung.js` – Versorgungssektion nach dem Tagesplan.
 - `tests/e2e/layout.mjs` + `tests/e2e/harness.*` – E2E-Layout 375/430/1280.
 - `src/crypto/safe-crypto.js` – PBKDF2/AES-GCM und URL-Hash-Helfer
   (Browser/Node).

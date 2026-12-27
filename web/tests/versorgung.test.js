@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { JSDOM } from 'jsdom';
+import { createVersorgung } from '../src/versorgung/versorgung.js';
+
+function mount() {
+  const dom = new JSDOM('<!doctype html><html><body><div id="app"></div></body></html>', {
+    url: 'https://silvester.test/',
+  });
+  globalThis.window = dom.window;
+  globalThis.document = dom.window.document;
+
+  const app = document.querySelector('#app');
+  const { element } = createVersorgung();
+  app.append(element);
+  return element;
+}
+
+function tbodyRows(table) {
+  return [...table.tBodies[0].rows];
+}
+
+test('Versorgung: Sektion, Überschrift und zwei Tabellen', () => {
+  const section = mount();
+  assert.equal(section.id, 'versorgung');
+  assert.equal(section.querySelector('h2').textContent, 'Versorgung & Anreise');
+
+  const tables = [...section.querySelectorAll('table')];
+  assert.equal(tables.length, 2);
+  assert.equal(tbodyRows(tables[0]).length, 4);
+  assert.equal(tbodyRows(tables[1]).length, 7);
+});
+
+test('Versorgung: Anreisezeiten und Statusmarkierungen', () => {
+  const section = mount();
+  const rows = tbodyRows(section.querySelectorAll('table')[0]);
+  const texts = rows.map((row) => row.textContent);
+
+  assert.ok(texts.some((text) => text.includes('11:55')));
+  assert.ok(texts.some((text) => text.includes('16:30')));
+  assert.ok(texts.some((text) => text.includes('07:15')));
+  assert.ok(texts.some((text) => text.includes('2 h 10 Min.')));
+  assert.ok(section.textContent.includes('BAM (angegeben)'));
+
+  for (const row of rows) {
+    assert.equal(row.lastElementChild.textContent, 'ungeprüft');
+  }
+});
+
+test('Versorgung: Einkaufen mit sieben Orten und Warnhinweis', () => {
+  const section = mount();
+  const rows = tbodyRows(section.querySelectorAll('table')[1]);
+  const orte = rows.map((row) => row.cells[0].textContent);
+
+  for (const ort of ['Gourmet food', 'Mercadona', 'Maxi Market', 'San Pedro', 'Zeulenroda', 'Campos', 'La Manga']) {
+    assert.ok(orte.includes(ort), `Ort fehlt: ${ort}`);
+  }
+  for (const row of rows) {
+    assert.ok(row.lastElementChild.textContent.includes('ungeprüft'));
+  }
+  assert.ok(section.textContent.includes('keine Telefonnummern'));
+});
+
+test('Versorgung: Portale sind externe Links ohne gegenseitige Weiterleitung', () => {
+  const section = mount();
+  const links = [...section.querySelectorAll('.vportal')];
+  assert.equal(links.length, 4);
+
+  for (const link of links) {
+    assert.ok(link.href.startsWith('https://'));
+    assert.equal(link.target, '_blank');
+    assert.match(link.rel, /noopener/);
+    assert.match(link.rel, /noreferrer/);
+  }
+});
+
+test('Versorgung: offene Prüfpunkte und Plausibilität', () => {
+  const section = mount();
+  const points = [...section.querySelectorAll('ol.vlist--ordered li')].map((li) => li.textContent);
+
+  assert.equal(points.length, 4);
+  assert.ok(points.some((text) => text.includes('11:55 und 16:30')));
+  assert.ok(points.some((text) => text.includes('31.12. und 1.1.')));
+  assert.ok(!section.textContent.includes('[object Object]'));
+});

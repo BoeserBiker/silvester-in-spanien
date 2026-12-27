@@ -1339,3 +1339,130 @@ svg {
   background: #f5c400;
   border-color: #f5c400;
 }
+
+/* Versorgung & Anreise (Recherche vom 26.12.2026) */
+.versorgung {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.versorgung__head {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.versorgung__title {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.5vw, 1.8rem);
+}
+
+.versorgung__basis,
+.versorgung__hinweis {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+.vbanner {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--warn-text);
+  border-left: 4px solid var(--warn-text);
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--warn-text);
+}
+
+.vbanner__title {
+  font-weight: 700;
+}
+
+.vbanner__text {
+  font-size: 0.9rem;
+}
+
+.vlist {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.vlist--ordered {
+  list-style: decimal;
+}
+
+.vlist--context {
+  font-size: 0.92rem;
+}
+
+.vlist--portals {
+  list-style: none;
+  padding-left: 0;
+  gap: 0.25rem;
+}
+
+.vportal {
+  color: var(--accent-primary-ink);
+  text-decoration: underline;
+}
+
+.vtable {
+  width: 100%;
+  margin: 0.5rem 0 0.25rem;
+  overflow-x: auto;
+}
+
+.vtable__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.vtable__caption {
+  caption-side: top;
+  padding-bottom: 0.4rem;
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+.vtable__table th,
+.vtable__table td {
+  padding: 0.5rem 0.6rem 0.5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.vtable__table thead th {
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vtable__table tbody tr:last-child th,
+.vtable__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vnote {
+  margin: 0.5rem 0 0;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+.vnote__label {
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+}
+
+@media (max-width: 40rem) {
+  .vtable__table {
+    font-size: 0.82rem;
+  }
+}

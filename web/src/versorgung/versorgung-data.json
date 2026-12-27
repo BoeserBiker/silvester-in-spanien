@@ -1,0 +1,133 @@
+{
+  "title": "Versorgung & Anreise",
+  "basis": {
+    "zustand": "26.12.2026",
+    "entscheidung": "Entscheidung Jörg am 26.12.2026: 1a/2a (Kombination BAM + Taxi/Nachbus)",
+    "hinweis": "Recherche, keine verbindlichen Fahrpläne. Keine Telefonnummern, keine Buglines. Vor der Reise und vor Ort prüfen."
+  },
+  "anreise": {
+    "kontext": [
+      "Ankunft ALC 10:50 (Vorlage).",
+      "Bemerkung im Notiz: „Bam wohl noch 11:55 ab Aena?“ (ungeprüft); davor kein Lokalabfahrt vor dem Anflug.",
+      "Ankunft am BAM ca. 11:50 (ungeprüft).",
+      "Nach Ankunft am BAM: Taxi oder Nachbus zum Hotel, ca. 3,5–4 km Luftlinie, ca. 10 Min. Fahrzeit; Gesamttravel inkl. Puffer ca. 55 Min.",
+      "Busnummer/Anbieter nicht verfügbar; in manchen Quellen auch nicht behandelt."
+    ],
+    "rows": [
+      {
+        "option": "Linie San Pedro del Pinatar (Vorlage, 29.12.)",
+        "ab": "Aena (ALC), 11:55",
+        "an": "San Pedro del Pinatar",
+        "dauer": "nicht angegeben",
+        "nummer": "nicht verfügbar",
+        "anbieter": "BAM (angegeben)",
+        "status": "ungeprüft"
+      },
+      {
+        "option": "Linie San Pedro del Pinatar (Vorlage, 30.12.)",
+        "ab": "Aena (ALC), 16:30",
+        "an": "San Pedro del Pinatar",
+        "dauer": "nicht angegeben",
+        "nummer": "nicht verfügbar",
+        "anbieter": "BAM (angegeben)",
+        "status": "ungeprüft"
+      },
+      {
+        "option": "Fremdquelle checkmybus (Beispiel 27.12.)",
+        "ab": "07:15 / 12:15 / 17:15",
+        "an": "San Pedro del Pinatar",
+        "dauer": "nicht angegeben",
+        "nummer": "nicht verfügbar",
+        "anbieter": "checkmybus (Metasuche)",
+        "status": "ungeprüft"
+      },
+      {
+        "option": "rome2rio (Beispiel, Metasuche)",
+        "ab": "ca. 6:30–16:30",
+        "an": "San Pedro del Pinatar",
+        "dauer": "ca. 2 h 10 Min.",
+        "nummer": "nicht verfügbar",
+        "anbieter": "rome2rio (Metasuche)",
+        "status": "ungeprüft"
+      }
+    ],
+    "fremdquelle": {
+      "quelle": "checkmybus.es/alicante-elche-aeropuerto/san-pedro-del-pinatar",
+      "beispiel": "27.12.2026",
+      "zeiten": "07:15, 12:15, 17:15",
+      "hinweis": "Beispieltageszeitung; nicht identisch mit der Vorlage 11:55/16:30. Widersprüche bewusst nicht aufgelöst."
+    },
+    "portale": [
+      {
+        "label": "Aena – Anreise per Bus (Alicante–Elche–El Altet)",
+        "url": "https://aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html"
+      },
+      {
+        "label": "Alsa – App / Startseite",
+        "url": "https://www.alsa.com/en/download-app"
+      },
+      {
+        "label": "checkmybus – Strecke ALC → San Pedro del Pinatar",
+        "url": "https://checkmybus.es/alicante-elche-aeropuerto/san-pedro-del-pinatar"
+      },
+      {
+        "label": "rome2rio – Bus ALC → San Pedro del Pinatar",
+        "url": "https://www.rome2rio.com/Bus/Alicante-Elche-Airport-ALC/San-Pedro-del-Pinatar-Station"
+      }
+    ],
+    "hinweis": "Alle Zeiten und Verbindungen sind Beispiel-/Rechercheangaben; die Datenlage bleibt ungeprüft und ersetzt die offiziellen Portale erst nach Prüfung."
+  },
+  "einkaufen": {
+    "rows": [
+      {
+        "ort": "Gourmet food",
+        "sortiment": "Delikatessen, Brot, Käse, Wurst, Frischkäse",
+        "luftlinie": "ca. 600 m",
+        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+      },
+      {
+        "ort": "Mercadona",
+        "sortiment": "Grundbedarf, Getränke",
+        "luftlinie": "ca. 200 m",
+        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+      },
+      {
+        "ort": "Maxi Market",
+        "sortiment": "Tiefkühl, Konserven",
+        "luftlinie": "ca. 150 m",
+        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+      },
+      {
+        "ort": "San Pedro",
+        "sortiment": "Währung/Wechsel, kleine Einkäufe",
+        "luftlinie": "ca. 500 m",
+        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+      },
+      {
+        "ort": "Zeulenroda",
+        "sortiment": "Grundbedarf",
+        "luftlinie": "ca. 700 m",
+        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+      },
+      {
+        "ort": "Campos",
+        "sortiment": "Grundbedarf",
+        "luftlinie": "ca. 900 m",
+        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+      },
+      {
+        "ort": "La Manga",
+        "sortiment": "Grundbedarf",
+        "luftlinie": "ca. 1,2 km",
+        "oeffnungszeiten": "laut Notiz (ungeprüft)"
+      }
+    ],
+    "hinweis": "Die in der Notiz genannten Orte zeigen die Öffnungszeiten nicht verbindlich. Speziell für 31.12. und 1.1. ist die Öffnung vor der Reise zu prüfen. Keine Telefonnummern."
+  },
+  "offene_punkte": [
+    "Busnummer/Anbieter für 11:55 und 16:30 prüfen (BAM-Officialseite, ALSA, checkmybus).",
+    "Abfahrten am 29.12. und 30.12. prüfen (Sondertage/Feiertag, nicht nur der Beispieltag).",
+    "Öffnungszeiten der sieben Orte am 31.12. und 1.1. prüfen.",
+    "BAM-Offizialseite und Verbindungsdetails vor Ort prüfen."
+  ]
+}

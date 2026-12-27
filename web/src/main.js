@@ -4,6 +4,7 @@ import { mountKeyGate } from './key-gate.js';
 import { renderSafeView } from './safe-view.js';
 import { mountWeather } from './weather/ui.js';
 import { createTagesplan } from './tagesplan/tagesplan.js';
+import { createVersorgung } from './versorgung/versorgung.js';
 import { resolveDays } from './tagesplan/days.js';
 import { createLocalStorageStore, createPersistentStore } from './tagesplan/storage.js';
 
@@ -43,10 +44,13 @@ function createApp() {
         dataStore: createPersistentStore(),
       });
 
-      // Tagesplan direkt unter der Kopfzeile, bevor der Safe-Bereich folgt.
+      // Tagesplan direkt unter der Kopfzeile, dann die Recherche zu Versorgung/Anreise.
       const header = view.querySelector('.app__header');
       if (header) header.after(tagesplan.element);
       else view.prepend(tagesplan.element);
+
+      const versorgung = createVersorgung();
+      tagesplan.element.after(versorgung.element);
 
       const weather = mountWeather(view, days);
       weather.ready.then((result) => tagesplan.setWeatherDays(result.days));
