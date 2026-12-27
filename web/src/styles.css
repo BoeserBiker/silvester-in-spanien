@@ -1492,8 +1492,18 @@ svg {
 }
 
 .pois {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--gap);
+}
+
+.pois__filters {
+  order: 1;
+}
+
+.pois__grid {
+  order: 2;
+  flex: 0 0 auto;
 }
 
 .pois__head {
@@ -1715,11 +1725,16 @@ svg {
     font-size: 0.82rem;
   }
 
+  .pois__filters {
+    order: 2;
+  }
+
   .pois__grid {
+    order: 1;
     grid-template-columns: 1fr;
   }
 
   .pois__map {
-    height: 300px;
+    height: 260px;
   }
 }

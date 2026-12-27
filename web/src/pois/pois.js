@@ -184,7 +184,7 @@ export function createPoiOverview({ data = poiData, initMap = true } = {}) {
   const mapHint = el(
     'p',
     'pois__map-hint',
-    'Kartenkacheln werden bei Bedarf aus CARTO/OpenStreetMap geladen; offline bleibt die Liste nutzbar.',
+    'Kartenkacheln werden bei Bedarf aus CARTO Voyager geladen; offline bleibt die Liste nutzbar.',
   );
   const mapEl = el('div', 'pois__map', '', {
     role: 'region',
@@ -261,7 +261,7 @@ export function createPoiOverview({ data = poiData, initMap = true } = {}) {
           14,
         );
         leaflet
-          .tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+          .tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
             maxZoom: 19,
             subdomains: ['a', 'b', 'c'],
             detectRetina: true,
