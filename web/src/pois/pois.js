@@ -184,7 +184,7 @@ export function createPoiOverview({ data = poiData, initMap = true } = {}) {
   const mapHint = el(
     'p',
     'pois__map-hint',
-    'Kartenkacheln werden bei Bedarf aus OpenStreetMap geladen; offline bleibt die Liste nutzbar.',
+    'Kartenkacheln werden bei Bedarf aus CARTO/OpenStreetMap geladen; offline bleibt die Liste nutzbar.',
   );
   const mapEl = el('div', 'pois__map', '', {
     role: 'region',
@@ -261,11 +261,17 @@ export function createPoiOverview({ data = poiData, initMap = true } = {}) {
           14,
         );
         leaflet
-          .tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          .tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
             maxZoom: 19,
-            attribution: '&copy; OpenStreetMap-Mitwirkende',
+            subdomains: ['a', 'b', 'c'],
+            detectRetina: true,
+            attribution: '&copy; OpenStreetMap-Mitwirkende &copy; CARTO',
           })
           .addTo(map);
+        map.on('tileerror', () => {
+          mapNote.textContent =
+            'Kartenkacheln nicht ladebar (Netzwerk oder Anbieter). Die Liste bleibt nutzbar.';
+        });
         markerLayer = leaflet.layerGroup().addTo(map);
         mapEl.setAttribute('aria-label', 'Karte der POI; Karte wird geladen.');
         requestAnimationFrame(() => map.invalidateSize());
