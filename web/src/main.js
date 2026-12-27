@@ -5,7 +5,9 @@ import { renderSafeView } from './safe-view.js';
 import { mountWeather } from './weather/ui.js';
 import { createTagesplan } from './tagesplan/tagesplan.js';
 import { createVersorgung } from './versorgung/versorgung.js';
+import 'leaflet/dist/leaflet.css';
 import { attachContent } from './layout.js';
+import { createPoiOverview } from './pois/pois.js';
 import { resolveDays } from './tagesplan/days.js';
 import { createLocalStorageStore, createPersistentStore } from './tagesplan/storage.js';
 
@@ -48,6 +50,7 @@ function createApp() {
       });
       const versorgung = createVersorgung();
       const weather = mountWeather(view, days);
+      const pois = createPoiOverview();
       weather.ready.then((result) => tagesplan.setWeatherDays(result.days));
       attachContent({
         view,
@@ -55,6 +58,7 @@ function createApp() {
         weather,
         versorgung,
         footer: view.querySelector('.app__footer'),
+        pois,
       });
     },
   });
