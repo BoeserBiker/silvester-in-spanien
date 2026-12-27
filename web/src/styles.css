@@ -1558,6 +1558,7 @@ svg {
 }
 
 .pois__map {
+  position: relative;
   height: 340px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
@@ -1567,6 +1568,24 @@ svg {
 
 .pois__map.leaflet-container {
   font: inherit;
+}
+
+.pois__map-status {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.9rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.pois__map-status[hidden] {
+  display: none;
 }
 
 .pois__map-note {

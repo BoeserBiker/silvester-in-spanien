@@ -184,7 +184,7 @@ export function createPoiOverview({ data = poiData, initMap = true } = {}) {
   const mapHint = el(
     'p',
     'pois__map-hint',
-    'Kartenkacheln werden bei Bedarf aus CARTO Voyager geladen; offline bleibt die Liste nutzbar.',
+    'Kartenkacheln werden bei Bedarf aus Esri oder CARTO Voyager geladen; offline bleibt die Liste nutzbar.',
   );
   const mapEl = el('div', 'pois__map', '', {
     role: 'region',
@@ -205,6 +205,19 @@ export function createPoiOverview({ data = poiData, initMap = true } = {}) {
   let leaflet = null;
   let map = null;
   let markerLayer = null;
+  let mapStatus = null;
+  let mapStatusTimer = null;
+  let tileErrors = 0;
+  let tilesLoaded = 0;
+  let activeTileLayer = null;
+
+  const CARTO_TILE_URL =
+    'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+  const ESRI_TILE_URL =
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
+  const MAP_LOADING_TEXT = 'Karte wird geladen …';
+  const MAP_ERROR_TEXT =
+    'Kartenkacheln nicht ladebar (Netzwerk oder Anbieter). Die Liste bleibt nutzbar.';
 
   function updateMap(activePois) {
     if (!map || !markerLayer) return;
@@ -260,22 +273,88 @@ export function createPoiOverview({ data = poiData, initMap = true } = {}) {
           [37.825, -0.785],
           14,
         );
-        leaflet
-          .tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            maxZoom: 19,
-            subdomains: ['a', 'b', 'c'],
-            detectRetina: true,
-            attribution: '&copy; OpenStreetMap-Mitwirkende &copy; CARTO',
-          })
-          .addTo(map);
-        map.on('tileerror', () => {
-          mapNote.textContent =
-            'Kartenkacheln nicht ladebar (Netzwerk oder Anbieter). Die Liste bleibt nutzbar.';
+        mapStatus = el('div', 'pois__map-status', MAP_LOADING_TEXT, {
+          role: 'status',
+          'aria-live': 'polite',
         });
+        mapStatus.hidden = false;
+        mapEl.append(mapStatus);
+
+        const finishTileLoad = () => {
+          tilesLoaded += 1;
+          if (mapStatus) mapStatus.hidden = true;
+          if (mapStatusTimer !== null) {
+            window.clearTimeout(mapStatusTimer);
+            mapStatusTimer = null;
+          }
+        };
+
+        const showMapError = () => {
+          if (mapStatus) {
+            mapStatus.hidden = false;
+            mapStatus.textContent = MAP_ERROR_TEXT;
+          }
+          mapNote.textContent = MAP_ERROR_TEXT;
+          mapEl.setAttribute('aria-label', `Karte der POI: ${MAP_ERROR_TEXT}`);
+        };
+
+        const esri = leaflet.tileLayer(ESRI_TILE_URL, {
+          maxZoom: 19,
+          attribution:
+            '&copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, &copy; OpenStreetMap contributors',
+        }).addTo(map);
+        const carto = leaflet.tileLayer(CARTO_TILE_URL, {
+          maxZoom: 19,
+          subdomains: ['a', 'b', 'c'],
+          detectRetina: true,
+          attribution: '&copy; OpenStreetMap-Mitwirkende &copy; CARTO',
+        });
+        activeTileLayer = esri;
+
+        esri.on('tileload', finishTileLoad);
+        esri.on('tileerror', () => {
+          tileErrors += 1;
+          if (tileErrors >= 2 && activeTileLayer === esri) {
+            esri.remove();
+            carto.addTo(map);
+            activeTileLayer = carto;
+            if (mapStatus) {
+              mapStatus.hidden = false;
+              mapStatus.textContent = 'CARTO Voyager wird geladen …';
+            }
+          }
+        });
+        carto.on('tileload', finishTileLoad);
+        carto.on('tileerror', () => {
+          tileErrors += 1;
+          if (tileErrors >= 4) showMapError();
+        });
+
+        mapStatusTimer = window.setTimeout(() => {
+          if (tilesLoaded === 0) showMapError();
+        }, 8000);
         markerLayer = leaflet.layerGroup().addTo(map);
         mapEl.setAttribute('aria-label', 'Karte der POI; Karte wird geladen.');
-        requestAnimationFrame(() => map.invalidateSize());
-        window.setTimeout(() => map.invalidateSize(), 200);
+
+        const invalidateSize = () => map.invalidateSize();
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(invalidateSize).observe(mapEl);
+        }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) invalidateSize();
+            },
+            { threshold: 0.01 },
+          ).observe(mapEl);
+        }
+        window.addEventListener('resize', invalidateSize);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) invalidateSize();
+        });
+        requestAnimationFrame(invalidateSize);
+        window.setTimeout(invalidateSize, 200);
+        window.setTimeout(invalidateSize, 1500);
         render();
       })
       .catch(() => {
