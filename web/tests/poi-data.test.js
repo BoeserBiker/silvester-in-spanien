@@ -16,6 +16,27 @@ test('POI-Datenstand: 12 POIs in vier Kategorien, ohne Duplikate', () => {
   assert.equal(poiData.pois.filter((poi) => poi.category === 'bike').length, 4);
 });
 
+test('POI-Datenstand: alle sechs Restaurants haben Beschreibung, Lage und Essen', () => {
+  const restaurants = poiData.pois.filter((poi) => poi.category === 'restaurants');
+  assert.equal(restaurants.length, 6);
+  assert.ok(
+    restaurants.every(
+      (poi) =>
+        typeof poi.description === 'string' &&
+        poi.description.length >= 20 &&
+        typeof poi.location === 'string' &&
+        poi.location.length >= 20 &&
+        typeof poi.food === 'string' &&
+        poi.food.length >= 20,
+    ),
+    'jede Restaurantbeschreibung soll Lage und Essen enthalten',
+  );
+  const byId = new Map(restaurants.map((poi) => [poi.id, poi]));
+  assert.match(byId.get('la-terracica').description, /31\.12\. und 01\.01\./);
+  assert.match(byId.get('la-terracica').location, /Hausnummer 9/);
+  assert.match(byId.get('angru').food, /mediterran/);
+});
+
 test('POI-Datenstand: 8 POIs mit Koordinate, 4 Karte offen', () => {
   assert.equal(countWithCoordinates(poiData.pois), 8);
   assert.equal(poiData.pois.filter((poi) => poi.coordinateStatus === 'open').length, 4);

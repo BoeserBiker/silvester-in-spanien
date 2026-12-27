@@ -1606,6 +1606,40 @@ svg {
   font-size: 0.92rem;
 }
 
+.poi-item__description {
+  margin: 0;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--accent-primary-soft);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.poi-item__details {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.poi-item__detail {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.poi-item__detail-label {
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.poi-item__detail-text {
+  overflow-wrap: anywhere;
+}
+
 .poi-item__meta {
   display: flex;
   flex-wrap: wrap;
@@ -1668,6 +1702,12 @@ svg {
 
 .poi-popup__note {
   color: var(--ink-secondary);
+}
+
+.poi-popup__link {
+  color: var(--accent-primary);
+  font-size: 0.85rem;
+  text-decoration: underline;
 }
 
 @media (max-width: 40rem) {

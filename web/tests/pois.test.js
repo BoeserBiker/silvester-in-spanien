@@ -32,7 +32,10 @@ test('POI-Übersicht: startet mit allen 12 POIs und 8 Karten', () => {
   const overview = setupOverview();
 
   assert.equal(overview.element.querySelectorAll('.poi-item').length, 12);
-  assert.equal(overview.element.querySelectorAll('.poi-item a[href]').length, 8);
+  assert.equal(overview.element.querySelectorAll('.poi-item a[href]').length, 12);
+  const mapLinks = [...overview.element.querySelectorAll('.poi-item a[href*="maps.google.com"]')];
+  assert.equal(mapLinks.length, 12);
+  assert.ok(mapLinks.every((link) => link.textContent === 'Google Maps öffnen'));
   assert.equal(summary(overview), '12 POIs · 8 mit Karte · 4 ohne Koordinate');
   assert.equal(
     overview.element.querySelector('.pois__map-note').textContent,
@@ -56,13 +59,39 @@ test('POI-Übersicht: nur Restaurants anzeigen', () => {
   );
 });
 
+test('POI-Übersicht: Restaurants zeigen eine Beschreibung', () => {
+  const overview = setupOverview();
+  filterTo(overview, 'Restaurants');
+
+  assert.equal(overview.element.querySelectorAll('.poi-item__description').length, 6);
+  assert.equal(overview.element.querySelectorAll('.poi-item__details').length, 6);
+  assert.ok(
+    overview.element.querySelectorAll('.poi-item__detail').length === 12,
+    'jeder Restaurant-Eintrag soll Lage und Essen enthalten',
+  );
+  assert.ok(
+    overview.element.textContent.includes('San Pedro del Pinatar, ca. 250 m'),
+    'die Lage soll in der POI-Übersicht erscheinen',
+  );
+  assert.ok(
+    overview.element.textContent.includes('Venezolanische Küche'),
+    'die Essen-Information soll im Kartenbereich erscheinen',
+  );
+  assert.ok(
+    overview.element.textContent.includes('Küche/Essen: im Pflichtenheft nicht dokumentiert'),
+    'fehlende Essen-Informationen sollen ausdrücklich markiert sein',
+  );
+});
+
 test('POI-Übersicht: nur Busbahnhof anzeigen', () => {
   const overview = setupOverview();
   filterTo(overview, 'Busbahnhof');
 
   assert.equal(overview.element.querySelectorAll('.poi-item').length, 1);
   assert.equal(summary(overview), '1 POI · 0 mit Karte · 1 ohne Koordinate');
-  assert.equal(overview.element.querySelector('.poi-item').textContent.includes('Karte offen'), true);
+  const busLink = overview.element.querySelector('.poi-item a[href*="maps.google.com"]');
+  assert.ok(busLink, 'der Busbahnhof soll einen Google-Maps-Link haben');
+  assert.equal(busLink.textContent, 'Google Maps öffnen');
 });
 
 test('POI-Übersicht: alle Kategorien aus lassen die Liste leer', () => {

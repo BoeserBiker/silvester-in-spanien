@@ -34,6 +34,13 @@ function summaryText(activePois) {
   return text;
 }
 
+function poiDetailRow(label, value) {
+  const row = el('div', 'poi-item__detail');
+  row.append(el('span', 'poi-item__detail-label', label));
+  row.append(el('span', 'poi-item__detail-text', value));
+  return row;
+}
+
 function poiItem(poi, data) {
   const category = data.categories.find((entry) => entry.id === poi.category);
   const item = el('li', 'poi-item');
@@ -44,6 +51,13 @@ function poiItem(poi, data) {
   item.append(head);
 
   item.append(el('p', 'poi-item__address', poi.address));
+  if (poi.description) item.append(el('p', 'poi-item__description', poi.description));
+  if (poi.location || poi.food) {
+    const details = el('div', 'poi-item__details');
+    if (poi.location) details.append(poiDetailRow('Lage', poi.location));
+    if (poi.food) details.append(poiDetailRow('Essen', poi.food));
+    item.append(details);
+  }
 
   const meta = el('div', 'poi-item__meta');
   const coordinate = el(
@@ -62,7 +76,7 @@ function poiItem(poi, data) {
       el(
         'a',
         'btn btn--small',
-        'Karte öffnen',
+        'Google Maps öffnen',
         {
           href: poi.mapsUrl,
           target: '_blank',
@@ -82,6 +96,15 @@ function poiPopup(poi) {
   box.append(el('strong', 'poi-popup__title', poi.name));
   box.append(el('p', 'poi-popup__address', poi.address));
   if (poi.note) box.append(el('p', 'poi-popup__note', poi.note));
+  if (poi.mapsUrl) {
+    box.append(
+      el('a', 'poi-popup__link', 'Google Maps öffnen', {
+        href: poi.mapsUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      }),
+    );
+  }
   return box;
 }
 
