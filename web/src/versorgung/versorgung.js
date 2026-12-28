@@ -181,6 +181,32 @@ export function createVersorgung() {
   bamCard.append(list(data.bam_vor_ort.quellen.map(portalLink), 'vlist vlist--portals'));
   section.append(bamCard);
 
+  const appsCard = card('ÖPNV Apps');
+  appsCard.append(el('p', 'vnote', data.opnv_apps.hinweis));
+  appsCard.append(
+    table(
+      'Anbieter- und Allround-Apps',
+      ['App', 'Plattform', 'Einsatz', 'Abdeckung / Hinweis'],
+      data.opnv_apps.apps.map((app) => [
+        app.name,
+        app.plattform,
+        app.einsatz,
+        app.abdeckung,
+      ]),
+    ),
+  );
+  appsCard.append(el('p', 'vnote__label', 'Letzte Meile:'));
+  appsCard.append(el('p', 'vnote', data.opnv_apps.letzte_meile));
+  appsCard.append(el('p', 'vnote__label', 'Kurzempfehlung:'));
+  appsCard.append(list(data.opnv_apps.empfehlung, 'vlist vlist--context'));
+  if (data.opnv_apps.portale) {
+    appsCard.append(el('p', 'vnote__label', 'Portale zum Prüfen:'));
+    appsCard.append(
+      list(data.opnv_apps.portale.map(portalLink), 'vlist vlist--portals'),
+    );
+  }
+  section.append(appsCard);
+
   const shoppingCard = card('Einkaufen im Hotel- und Ortunumfeld');
   shoppingCard.append(
     table(

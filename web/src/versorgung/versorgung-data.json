@@ -143,6 +143,66 @@
     ],
     "hinweis": "Alle Angaben sind Recherche vom 27.12.2026 und vor Ort zu prüfen. Die 11:55-/16:30-Zeiten der Vorlage stehen nicht im Fahrplan; die 12:15/17:15 aus der Taquilla und 12:20/17:20 aus der Fahrplantabelle weichen um 5 Min. voneinander ab."
   },
+  "opnv_apps": {
+    "zustand": "29.12.2026",
+    "hinweis": "Recherche vom 29.12.2026. App-Funktionen, Preise und Verfügbarkeit können sich ändern. Keine verbindlichen Fahrpläne; vor der Reise und vor Ort prüfen. Keine Telefonnummern.",
+    "apps": [
+      {
+        "name": "Moovit",
+        "plattform": "iOS/Android",
+        "einsatz": "Routenplanung, Haltestellen und Echtzeit-Abfahrten in Murcia und Alicante",
+        "abdeckung": "Interbus Murcia; Movibus–ALSA (Cartagena) inkl. lokaler Busse rund um San Pedro del Pinatar (46, 47, 48, 48A/B, 410); Costa Azul–Avanza (z. B. Flughafen Alicante ↔ Torrevieja)."
+      },
+      {
+        "name": "Movelia",
+        "plattform": "iOS/Android",
+        "einsatz": "Offizielle Buchungs-App für den Direktbus mit BusBAM (Flughafen Alicante → San Pedro del Pinatar)",
+        "abdeckung": "BusBAM übernimmt den Online-Ticketverkauf direkt über Movelia."
+      },
+      {
+        "name": "ALSA",
+        "plattform": "iOS/Android",
+        "einsatz": "Direktverbindung Flughafen ALC → Murcia; regionale Movibus–ALSA-City-Verbindungen",
+        "abdeckung": "Z. B. San Pedro del Pinatar – Pilar de la Horadada. Anbieter-App für Umstiegs- oder Regionalstrecken."
+      },
+      {
+        "name": "Autocares Costa Azul",
+        "plattform": "iOS/Android",
+        "einsatz": "Offizielle App für Flughafen Alicante ↔ Torrevieja",
+        "abdeckung": "Haltestellenkarte und Live-Wartezeiten. Backup: costazul.net oder Moovit; in Nutzerbewertungen gelegentlich Hinweise auf Ausfälle der App."
+      },
+      {
+        "name": "Busbud",
+        "plattform": "App",
+        "einsatz": "Backup-App mit deutscher Oberfläche für mobile Einzeltickets",
+        "abdeckung": "BusBAM, ALSA und Interbus (Murcia → San Pedro del Pinatar)."
+      },
+      {
+        "name": "Omio",
+        "plattform": "App",
+        "einsatz": "Backup-App mit deutscher Oberfläche für mobile Einzeltickets",
+        "abdeckung": "BusBAM, ALSA und Interbus (Murcia → San Pedro del Pinatar)."
+      },
+      {
+        "name": "PideTaxi",
+        "plattform": "iOS/Android",
+        "einsatz": "Offizielle Funktaxi-App ohne Aufpreise, vor allem in Alicante/Umgebung",
+        "abdeckung": "Letzte Meile vom Busbahnhof San Pedro del Pinatar zum Hotel Lodomar. Lokal in San Pedro del Pinatar (Taxi San Pedro) geht es oft schneller telefonisch; die Telefonnummer wird bewusst nicht angezeigt (App-Richtlinie: keine Telefonnummern)."
+      }
+    ],
+    "letzte_meile": "Für die letzten ca. 2 km vom Busbahnhof San Pedro del Pinatar zum Hotel Lodomar: PideTaxi (offizielle Funktaxi-App ohne Aufpreise, vor allem in Alicante/Umgebung aktiv). Lokal in San Pedro del Pinatar (Taxi San Pedro) geht es oft am schnellsten telefonisch; die Telefonnummer wird bewusst nicht angezeigt (App-Richtlinie: keine Telefonnummern).",
+    "empfehlung": [
+      "Installiere für morgen auf jeden Fall Moovit (Orientierung/Echtzeit) und Movelia (Direktbus-Ticket mit BusBAM).",
+      "Wenn du über Torrevieja oder Murcia ausweichen willst, ergänze noch ALSA und Costa Azul.",
+      "Interbus Murcia: Live-Zeiten am zuverlässigsten in Moovit; Einzeltickets alternativ an den Bahnhöfen in Murcia/Cartagena oder über Apps wie Busbud/Omio."
+    ],
+    "portale": [
+      {
+        "label": "Costa Azul – Ticketkauf/Backup",
+        "url": "https://costazul.net/compra-billete-autobus-aeropuerto-alicante-elche/"
+      }
+    ]
+  },
   "einkaufen": {
     "rows": [
       {
