@@ -107,4 +107,48 @@ test('Transfer-Karte: Flughafen-Hotel-Info vollständig und ohne Duplikate', () 
   assert.equal((text.match(/965 427 777/g) || []).length, 1, 'offizielle Taxonummer nur einmal');
   assert.equal((text.match(/630 054 934/g) || []).length, 1, 'lokale Taxonummer nur einmal');
   assert.equal((text.match(/Bag-Drop-Frist 60 Min\./g) || []).length, 1, 'Bag-Drop-Frist nur einmal');
+  assert.match(text, /Parkplatz Weeze \(NRN\): P2 überdacht \/ P3 Budget/);
+  assert.match(text, /Buchung vor Abflug abschließen/);
+});
+
+test('Transfer-Karte: bestehende Parkplatzbuchung mit Stornofrist und Preis', () => {
+  const view = renderSafeView({
+    days: [],
+    hotel: { name: 'Hotel Lodomar', address: 'Musterstraße 1' },
+    contacts: { emergencyContacts: [] },
+    transfers: {
+      parking: {
+        airport: 'Weeze (NRN)',
+        note: 'Buchung vor Abflug abschließen',
+        booking: {
+          provider: 'Parkplatz Test',
+          bookingNumber: 'TESTBOOKING01',
+          bookingDate: '2026-10-27',
+          entry: { date: '2027-01-01', time: '05:00', approx: true },
+          exit: { date: '2027-01-02', time: '14:00', approx: true },
+          zone: 'P2',
+          plate: 'TESTPLATE',
+          price: {
+            netEUR: 10,
+            vatEUR: 2,
+            totalEUR: 12,
+            currency: 'EUR',
+          },
+          cancellation: 'Kostenfrei bis 24:00 am Vortag des Anreisedatums (31.12.2026); danach 12,00 € in voller Höhe.',
+          conditions: 'Eine Ein- und Ausfahrt pro Buchung; Mehrfachbesuche und anteilige Rückerstattung sind ausgeschlossen.',
+        },
+      },
+    },
+    reminders: [],
+    silvester: null,
+  });
+
+  const text = view.textContent;
+  assert.match(text, /Parkplatz Test · Buchung TESTBOOKING01 · P2/);
+  assert.match(text, /Einfahrt .*01\.01\.2027 ca\. 05:00/);
+  assert.match(text, /Ausfahrt .*02\.01\.2027 ca\. 14:00/);
+  assert.match(text, /Nummernschild TESTPLATE · Gesamt 12,00 € \(netto 10,00 € \+ MwSt\. 2,00 €\)/);
+  assert.match(text, /Kostenfrei bis 24:00/);
+  assert.match(text, /Eine Ein- und Ausfahrt pro Buchung/);
+  assert.doesNotMatch(text, /Buchung vor Abflug abschließen/, 'Altbuchungshinweis nicht doppelt anzeigen');
 });

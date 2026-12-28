@@ -26,6 +26,11 @@ function formatDate(value) {
   }).format(date);
 }
 
+function formatPrice(value) {
+  if (typeof value === 'number') return `${value.toFixed(2).replace('.', ',')} €`;
+  return String(value);
+}
+
 function card(title, ...children) {
   const node = el('article', 'card');
   node.append(el('h3', '', title));
@@ -177,10 +182,49 @@ function transfersCard(data) {
 
   const parking = transfers.parking;
   if (parking) {
-    children.push(meta(
-      `Parkplatz ${parking.airport}: ${parking.recommendations?.join(' / ') ?? '—'}`,
-    ));
-    if (parking.note) children.push(meta(parking.note));
+    if (parking.booking) {
+      const booking = parking.booking;
+      const entry = booking.entry ?? {};
+      const exit = booking.exit ?? {};
+      children.push(el(
+        'p',
+        'safe__option',
+        `${booking.provider ?? 'Parkplatz'} · Buchung ${booking.bookingNumber ?? '—'} · ${booking.zone ?? '—'}`,
+      ));
+
+      const arrival = entry.date
+        ? `${formatDate(entry.date)} ${entry.time ? `${entry.approx ? 'ca. ' : ''}${entry.time}` : ''}`
+        : '';
+      const departure = exit.date
+        ? `${formatDate(exit.date)} ${exit.time ? `${exit.approx ? 'ca. ' : ''}${exit.time}` : ''}`
+        : '';
+      if (arrival || departure) {
+        children.push(meta(
+          [arrival && `Einfahrt ${arrival}`, departure && `Ausfahrt ${departure}`]
+            .filter(Boolean)
+            .join(' · '),
+        ));
+      }
+
+      const details = [];
+      if (booking.plate) details.push(`Nummernschild ${booking.plate}`);
+      if (booking.price?.totalEUR != null) {
+        let price = `Gesamt ${formatPrice(booking.price.totalEUR)}`;
+        if (booking.price.netEUR != null && booking.price.vatEUR != null) {
+          price += ` (netto ${formatPrice(booking.price.netEUR)} + MwSt. `
+            + `${formatPrice(booking.price.vatEUR)})`;
+        }
+        details.push(price);
+      }
+      if (details.length) children.push(meta(details.join(' · ')));
+      if (booking.cancellation) children.push(meta(booking.cancellation));
+      if (booking.conditions) children.push(meta(booking.conditions));
+    } else {
+      children.push(meta(
+        `Parkplatz ${parking.airport}: ${parking.recommendations?.join(' / ') ?? '—'}`,
+      ));
+      if (parking.note) children.push(meta(parking.note));
+    }
   }
 
   return card('Transfer', ...children);
