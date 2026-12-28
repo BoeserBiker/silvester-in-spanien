@@ -194,6 +194,19 @@ export const poiData = {
       coordinateStatus: 'open',
     },
   ],
+
+  // Das Hotel ist bewusst kein Kategorie-POI: Es wird immer als eigener
+  // Marker eingebunden, unabhängig von der Kategoriefilterung.
+  hotel: {
+    id: 'hotel-lodomar',
+    name: 'Hotel Lodomar Spa & Talasoterapia',
+    shortName: 'Hotel Lodomar',
+    address: 'Calle Río Bidasoa, 1, 30740 San Pedro del Pinatar',
+    note: 'Unser Hotel in San Pedro del Pinatar; Adresse im Pflichtenheft.',
+    mapsUrl: 'https://maps.google.com/?q=Hotel+Lodomar+San+Pedro+del+Pinatar',
+    lat: 37.8259,
+    lon: -0.7763,
+  },
 };
 
 export function filterPois(pois, activeCategoryIds) {

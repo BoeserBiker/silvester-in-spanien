@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { createPoiOverview } from '../src/pois/pois.js';
+import { hasCoordinates, poiData } from '../src/pois/poi-data.js';
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>');
 globalThis.window = dom.window;
@@ -41,6 +42,12 @@ test('POI-Übersicht: startet mit allen 12 POIs und 8 Karten', () => {
     overview.element.querySelector('.pois__map-note').textContent,
     'Karte zeigt 8 von 12 aktiven POIs; 4 ohne Koordinate.',
   );
+});
+
+test('POI-Datenstand: Hotel ist eigener Marker mit Koordinate', () => {
+  assert.ok(poiData.hotel);
+  assert.equal(poiData.hotel.shortName, 'Hotel Lodomar');
+  assert.ok(hasCoordinates(poiData.hotel));
 });
 
 test('POI-Übersicht: nur Restaurants anzeigen', () => {

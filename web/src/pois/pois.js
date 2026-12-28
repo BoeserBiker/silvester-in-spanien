@@ -91,8 +91,9 @@ function poiItem(poi, data) {
   return item;
 }
 
-function poiPopup(poi) {
-  const box = el('div', 'poi-popup');
+function poiPopup(poi, isHotel = false) {
+  const box = el('div', `poi-popup${isHotel ? ' poi-popup--hotel' : ''}`);
+  if (isHotel) box.append(el('span', 'poi-popup__kicker', 'Unser Hotel'));
   box.append(el('strong', 'poi-popup__title', poi.name));
   box.append(el('p', 'poi-popup__address', poi.address));
   if (poi.note) box.append(el('p', 'poi-popup__note', poi.note));
@@ -109,6 +110,8 @@ function poiPopup(poi) {
 }
 
 export function createPoiOverview({ data = poiData, initMap = true } = {}) {
+  const hotel = data.hotel ?? null;
+  const hasHotel = Boolean(hotel) && hasCoordinates(hotel);
   const active = new Set(data.categories.map((category) => category.id));
   const filterButtons = new Map();
 
@@ -181,11 +184,10 @@ export function createPoiOverview({ data = poiData, initMap = true } = {}) {
 
   const grid = el('div', 'pois__grid');
   const mapColumn = el('div', 'pois__map-column');
-  const mapHint = el(
-    'p',
-    'pois__map-hint',
-    'Kartenkacheln werden bei Bedarf aus Esri oder CARTO Voyager geladen; offline bleibt die Liste nutzbar.',
-  );
+  const mapHintText = hasHotel
+    ? `Kartenkacheln werden bei Bedarf aus Esri oder CARTO Voyager geladen; ${hotel.shortName} ist immer als Hotel-Marker sichtbar. Offline bleibt die Liste nutzbar.`
+    : 'Kartenkacheln werden bei Bedarf aus Esri oder CARTO Voyager geladen; offline bleibt die Liste nutzbar.';
+  const mapHint = el('p', 'pois__map-hint', mapHintText);
   const mapEl = el('div', 'pois__map', '', {
     role: 'region',
     'aria-label': 'Karte der POI',
@@ -232,12 +234,36 @@ export function createPoiOverview({ data = poiData, initMap = true } = {}) {
       points.push([poi.lat, poi.lon]);
     }
 
+    if (hasHotel) {
+      points.push([hotel.lat, hotel.lon]);
+      const hotelMarker = leaflet.marker([hotel.lat, hotel.lon], {
+        title: hotel.name,
+        zIndexOffset: 1000,
+      });
+      hotelMarker.setIcon(
+        leaflet.divIcon({
+          className: 'poi-hotel-marker-wrap',
+          html: `
+            <span class="poi-hotel-marker">
+              <span class="poi-hotel-marker__pin" aria-hidden="true">🏨</span>
+              <span class="poi-hotel-marker__label">${hotel.shortName}</span>
+            </span>
+          `,
+          iconSize: [126, 42],
+          iconAnchor: [63, 42],
+          popupAnchor: [0, -42],
+        }),
+      );
+      hotelMarker.bindPopup(poiPopup(hotel, true));
+      hotelMarker.addTo(markerLayer);
+    }
+
     if (points.length === 0) {
       map.setView([37.825, -0.785], 14);
     } else if (points.length === 1) {
       map.setView(points[0], 15);
     } else {
-      map.fitBounds(leaflet.latLngBounds(points), { padding: [24, 24] });
+      map.fitBounds(leaflet.latLngBounds(points), { padding: [64, 48] });
     }
   }
 
