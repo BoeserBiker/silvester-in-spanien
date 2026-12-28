@@ -151,6 +151,7 @@ function transfersCard(data) {
     children.push(meta(
       `ALC ↔ Hotel: ${airportHotel.distanceKm} km, ca. ${airportHotel.drivingMinutes} Min.`,
     ));
+    if (airportHotel.note) children.push(meta(airportHotel.note));
   }
 
   for (const option of transfers.options ?? []) {
